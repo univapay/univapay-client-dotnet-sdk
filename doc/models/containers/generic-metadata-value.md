@@ -12,9 +12,10 @@ Allowed values for metadata properties. Values may be a string, number, boolean,
 | Type | Factory Method |
 |  --- | --- |
 | `string` | GenericMetadataValue.FromString(string mString) |
+| `int` | GenericMetadataValue.FromNumber(int number) |
 | `double` | GenericMetadataValue.FromPrecision(double precision) |
 | `bool` | GenericMetadataValue.FromBoolean(bool boolean) |
-| `object` | GenericMetadataValue.FromListOfObject(object listOfObject) |
+| [`List<GenericMetadataArrayItem>`](../../../doc/models/containers/generic-metadata-array-item.md) | GenericMetadataValue.FromListOfGenericMetadataArrayItem(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem) |
 
 ## string
 
@@ -26,6 +27,16 @@ Allowed values for metadata properties. Values may be a string, number, boolean,
 GenericMetadataValue value = GenericMetadataValue.FromString("sale");
 ```
 
+## int
+
+### Initialization Code
+
+#### Example
+
+```csharp
+GenericMetadataValue value = GenericMetadataValue.FromNumber(10);
+```
+
 ## double
 
 ### Initialization Code
@@ -33,7 +44,7 @@ GenericMetadataValue value = GenericMetadataValue.FromString("sale");
 #### Example
 
 ```csharp
-GenericMetadataValue value = GenericMetadataValue.FromPrecision(10);
+GenericMetadataValue value = GenericMetadataValue.FromPrecision(10.5);
 ```
 
 ## bool
@@ -46,18 +57,18 @@ GenericMetadataValue value = GenericMetadataValue.FromPrecision(10);
 GenericMetadataValue value = GenericMetadataValue.FromBoolean(true);
 ```
 
-## object
+## List<GenericMetadataArrayItem>
 
 ### Initialization Code
 
 #### Example
 
 ```csharp
-GenericMetadataValue value = GenericMetadataValue.FromListOfObject(
-    new List<object>
+GenericMetadataValue value = GenericMetadataValue.FromListOfGenericMetadataArrayItem(
+    new List<GenericMetadataArrayItem>
     {
-        ApiHelper.JsonDeserialize<object>("\"sale\""),
-        ApiHelper.JsonDeserialize<object>("\"promo\""),
+        GenericMetadataArrayItem.FromString("sale"),
+        GenericMetadataArrayItem.FromString("promo"),
     }
 );
 ```

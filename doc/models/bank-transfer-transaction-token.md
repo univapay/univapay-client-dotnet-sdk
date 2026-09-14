@@ -21,7 +21,7 @@ Stored transaction token resource for a `bank_transfer` payment type.
 | `Type` | [`TransactionTokenType?`](../../doc/models/transaction-token-type.md) | Optional | Transaction Token Type schema. |
 | `UsageLimit` | `string` | Optional | Usage limit applied to the token. |
 | `Confirmed` | `bool?` | Optional | Whether the token has been confirmed. |
-| `Metadata` | [`Dictionary<string, TransactionTokenMetadataAdditionalProperties>`](../../doc/models/containers/transaction-token-metadata-additional-properties.md) | Optional | Transaction Token Metadata Additional Properties schema. |
+| `Metadata` | [`Dictionary<string, TransactionTokenMetadataAdditionalProperties>`](../../doc/models/containers/transaction-token-metadata-additional-properties.md) | Optional | Alias of GenericMetadataValue, retained because this schema name is part of the published SDK surface. Do not narrow it — see GenericMetadataValue for the contract. |
 | `CreatedOn` | `DateTime?` | Optional | Timestamp when the resource was created. |
 | `UpdatedOn` | `DateTime?` | Optional | Timestamp when the resource was last updated. |
 | `LastUsedOn` | `DateTime?` | Optional | Timestamp when the token was last used. |

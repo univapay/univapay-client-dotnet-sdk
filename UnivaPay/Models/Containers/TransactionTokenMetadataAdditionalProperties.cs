@@ -7,6 +7,7 @@ using APIMatic.Core.Utilities.Converters;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
+using System.Collections.Generic;
 
 namespace UnivaPay.Models.Containers
 {
@@ -17,8 +18,10 @@ namespace UnivaPay.Models.Containers
         typeof(UnionTypeConverter<TransactionTokenMetadataAdditionalProperties>),
         new[] {
             typeof(MStringCase),
+            typeof(NumberCase),
             typeof(PrecisionCase),
-            typeof(BooleanCase)
+            typeof(BooleanCase),
+            typeof(ListOfGenericMetadataArrayItemCase)
         },
         false
     )]
@@ -33,6 +36,17 @@ namespace UnivaPay.Models.Containers
         public static TransactionTokenMetadataAdditionalProperties FromString(string mString)
         {
             return new MStringCase().Set(mString);
+        }
+
+        /// <summary>
+        /// This is Number case.
+        /// </summary>
+        /// <returns>
+        /// The TransactionTokenMetadataAdditionalProperties instance, wrapping the provided int value.
+        /// </returns>
+        public static TransactionTokenMetadataAdditionalProperties FromNumber(int number)
+        {
+            return new NumberCase().Set(number);
         }
 
         /// <summary>
@@ -58,6 +72,17 @@ namespace UnivaPay.Models.Containers
         }
 
         /// <summary>
+        /// This is List of GenericMetadataArrayItem case.
+        /// </summary>
+        /// <returns>
+        /// The TransactionTokenMetadataAdditionalProperties instance, wrapping the provided List&lt;GenericMetadataArrayItem&gt; value.
+        /// </returns>
+        public static TransactionTokenMetadataAdditionalProperties FromListOfGenericMetadataArrayItem(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem)
+        {
+            return new ListOfGenericMetadataArrayItemCase().Set(listOfGenericMetadataArrayItem);
+        }
+
+        /// <summary>
         /// Method to match from the provided any-of cases. Here parameters
         /// represents the callback functions for any-of type cases. All
         /// callback functions must have the same return type T. This typeparam T
@@ -67,8 +92,10 @@ namespace UnivaPay.Models.Containers
         /// <typeparam name="T"></typeparam>
         public abstract T Match<T>(
             Func<string, T> mString,
+            Func<int, T> number,
             Func<double, T> precision,
-            Func<bool, T> boolean);
+            Func<bool, T> boolean,
+            Func<List<GenericMetadataArrayItem>, T> listOfGenericMetadataArrayItem);
 
         /// <summary>
         /// Method to match from the provided any-of cases. The parameters represent
@@ -81,9 +108,11 @@ namespace UnivaPay.Models.Containers
         /// <typeparam name="T"></typeparam>
         public T MatchSome<T>(
             Func<string, T> mString = null,
+            Func<int, T> number = null,
             Func<double, T> precision = null,
-            Func<bool, T> boolean = null) =>
-                Match(mString, precision, boolean);
+            Func<bool, T> boolean = null,
+            Func<List<GenericMetadataArrayItem>, T> listOfGenericMetadataArrayItem = null) =>
+                Match(mString, number, precision, boolean, listOfGenericMetadataArrayItem);
 
         [JsonConverter(typeof(UnionTypeCaseConverter<MStringCase, string>), JTokenType.String, JTokenType.Null)]
         private sealed class MStringCase : TransactionTokenMetadataAdditionalProperties, ICaseValue<MStringCase, string>
@@ -92,8 +121,10 @@ namespace UnivaPay.Models.Containers
 
             public override T Match<T>(
                 Func<string, T> mString,
+                Func<int, T> number,
                 Func<double, T> precision,
-                Func<bool, T> boolean) =>
+                Func<bool, T> boolean,
+                Func<List<GenericMetadataArrayItem>, T> listOfGenericMetadataArrayItem) =>
                    mString != null ? mString(Value) : default;
 
             public MStringCase Set(string value)
@@ -113,6 +144,36 @@ namespace UnivaPay.Models.Containers
             }
         }
 
+        [JsonConverter(typeof(UnionTypeCaseConverter<NumberCase, int>), JTokenType.Integer)]
+        private sealed class NumberCase : TransactionTokenMetadataAdditionalProperties, ICaseValue<NumberCase, int>
+        {
+            public int Value;
+
+            public override T Match<T>(
+                Func<string, T> mString,
+                Func<int, T> number,
+                Func<double, T> precision,
+                Func<bool, T> boolean,
+                Func<List<GenericMetadataArrayItem>, T> listOfGenericMetadataArrayItem) =>
+                   number != null ? number(Value) : default;
+
+            public NumberCase Set(int value)
+            {
+                Value = value;
+                return this;
+            }
+
+            public int Get()
+            {
+                return Value;
+            }
+
+            public override string ToString()
+            {
+                return Value.ToString();
+            }
+        }
+
         [JsonConverter(typeof(UnionTypeCaseConverter<PrecisionCase, double>), JTokenType.Float)]
         private sealed class PrecisionCase : TransactionTokenMetadataAdditionalProperties, ICaseValue<PrecisionCase, double>
         {
@@ -120,8 +181,10 @@ namespace UnivaPay.Models.Containers
 
             public override T Match<T>(
                 Func<string, T> mString,
+                Func<int, T> number,
                 Func<double, T> precision,
-                Func<bool, T> boolean) =>
+                Func<bool, T> boolean,
+                Func<List<GenericMetadataArrayItem>, T> listOfGenericMetadataArrayItem) =>
                    precision != null ? precision(Value) : default;
 
             public PrecisionCase Set(double value)
@@ -148,8 +211,10 @@ namespace UnivaPay.Models.Containers
 
             public override T Match<T>(
                 Func<string, T> mString,
+                Func<int, T> number,
                 Func<double, T> precision,
-                Func<bool, T> boolean) =>
+                Func<bool, T> boolean,
+                Func<List<GenericMetadataArrayItem>, T> listOfGenericMetadataArrayItem) =>
                    boolean != null ? boolean(Value) : default;
 
             public BooleanCase Set(bool value)
@@ -166,6 +231,39 @@ namespace UnivaPay.Models.Containers
             public override string ToString()
             {
                 return Value.ToString();
+            }
+        }
+        // PATCHED (saved customization): the generator names this case positionally,
+        // `Case4`, because the list element is a $ref'd type rather than a primitive.
+        // Renamed for consistency with the sibling cases. Private — no consumer impact.
+
+        [JsonConverter(typeof(UnionTypeCaseConverter<ListOfGenericMetadataArrayItemCase, List<GenericMetadataArrayItem>>))]
+        private sealed class ListOfGenericMetadataArrayItemCase : TransactionTokenMetadataAdditionalProperties, ICaseValue<ListOfGenericMetadataArrayItemCase, List<GenericMetadataArrayItem>>
+        {
+            public List<GenericMetadataArrayItem> Value;
+
+            public override T Match<T>(
+                Func<string, T> mString,
+                Func<int, T> number,
+                Func<double, T> precision,
+                Func<bool, T> boolean,
+                Func<List<GenericMetadataArrayItem>, T> listOfGenericMetadataArrayItem) =>
+                   listOfGenericMetadataArrayItem != null ? listOfGenericMetadataArrayItem(Value) : default;
+
+            public ListOfGenericMetadataArrayItemCase Set(List<GenericMetadataArrayItem> value)
+            {
+                Value = value;
+                return this;
+            }
+
+            public List<GenericMetadataArrayItem> Get()
+            {
+                return Value;
+            }
+
+            public override string ToString()
+            {
+                return Value?.ToString();
             }
         }
     }

@@ -36,11 +36,11 @@ We will assume that all requests are going to originate from a backend server th
 If you are building with .NET CLI tools then you can also use the following command:
 
 ```bash
-dotnet add package Univapay.ClientSdk --version 1.2.2
+dotnet add package Univapay.ClientSdk --version 1.2.3
 ```
 
 You can also view the package at:
-https://www.nuget.org/packages/Univapay.ClientSdk/1.2.2
+https://www.nuget.org/packages/Univapay.ClientSdk/1.2.3
 
 ## Test the SDK
 

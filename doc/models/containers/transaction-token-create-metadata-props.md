@@ -1,7 +1,7 @@
 
 # Transaction Token Create Metadata Props
 
-Transaction Token Create Metadata Props schema.
+Alias of GenericMetadataValue, retained because this schema name is part of the published SDK surface. Do not narrow it — see GenericMetadataValue for the contract.
 
 ## Class Name
 
@@ -12,8 +12,10 @@ Transaction Token Create Metadata Props schema.
 | Type | Factory Method |
 |  --- | --- |
 | `string` | TransactionTokenCreateMetadataProps.FromString(string mString) |
-| `bool` | TransactionTokenCreateMetadataProps.FromBoolean(bool boolean) |
+| `int` | TransactionTokenCreateMetadataProps.FromNumber(int number) |
 | `double` | TransactionTokenCreateMetadataProps.FromPrecision(double precision) |
+| `bool` | TransactionTokenCreateMetadataProps.FromBoolean(bool boolean) |
+| [`List<GenericMetadataArrayItem>`](../../../doc/models/containers/generic-metadata-array-item.md) | TransactionTokenCreateMetadataProps.FromListOfGenericMetadataArrayItem(List<GenericMetadataArrayItem> listOfGenericMetadataArrayItem) |
 
 ## string
 
@@ -23,6 +25,26 @@ Transaction Token Create Metadata Props schema.
 
 ```csharp
 TransactionTokenCreateMetadataProps value = TransactionTokenCreateMetadataProps.FromString("sale");
+```
+
+## int
+
+### Initialization Code
+
+#### Example
+
+```csharp
+TransactionTokenCreateMetadataProps value = TransactionTokenCreateMetadataProps.FromNumber(10);
+```
+
+## double
+
+### Initialization Code
+
+#### Example
+
+```csharp
+TransactionTokenCreateMetadataProps value = TransactionTokenCreateMetadataProps.FromPrecision(10.5);
 ```
 
 ## bool
@@ -35,13 +57,19 @@ TransactionTokenCreateMetadataProps value = TransactionTokenCreateMetadataProps.
 TransactionTokenCreateMetadataProps value = TransactionTokenCreateMetadataProps.FromBoolean(true);
 ```
 
-## double
+## List<GenericMetadataArrayItem>
 
 ### Initialization Code
 
 #### Example
 
 ```csharp
-TransactionTokenCreateMetadataProps value = TransactionTokenCreateMetadataProps.FromPrecision(10);
+TransactionTokenCreateMetadataProps value = TransactionTokenCreateMetadataProps.FromListOfGenericMetadataArrayItem(
+    new List<GenericMetadataArrayItem>
+    {
+        GenericMetadataArrayItem.FromString("sale"),
+        GenericMetadataArrayItem.FromString("promo"),
+    }
+);
 ```
 
