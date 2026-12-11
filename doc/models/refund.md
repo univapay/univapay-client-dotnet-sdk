@@ -23,7 +23,7 @@ Represents a refund issued against a charge.
 | `Reason` | [`RefundReasonResponse?`](../../doc/models/refund-reason-response.md) | Optional | Refund reason returned by the API, or `null` when unset. |
 | `Message` | `string` | Optional | Optional free-text note about the refund. |
 | `Error` | [`PaymentError`](../../doc/models/payment-error.md) | Optional | Payment error details, or null if successful. |
-| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
+| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `Mode` | [`ChargeMode?`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. |
 | `CreatedOn` | `DateTime?` | Optional | Timestamp when the resource was created. |
 | `UpdatedOn` | `DateTime?` | Optional | Timestamp when the resource was last updated. |
@@ -57,9 +57,9 @@ Refund refund = new Refund
     },
     Metadata = new GenericMetadata
     {
-        OrderId = "12345",
-        UnivapayName = "univapay-name8",
-        UnivapayPhoneNumber = "univapay-phone-number2",
+        OrderId = GenericMetadataValue.FromString("12345"),
+        UnivapayName = GenericMetadataValue.FromString("String9"),
+        UnivapayPhoneNumber = GenericMetadataValue.FromString("String3"),
         ["exampleAdditionalProperty"] = GenericMetadataValue.FromString("String4"),
     },
     Mode = ChargeMode.Live,

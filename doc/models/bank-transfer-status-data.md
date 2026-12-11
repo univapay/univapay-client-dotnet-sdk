@@ -23,8 +23,8 @@ Data payload for `bank_transfer_status_updated` webhook events. Contains the ban
 | `Currency` | `string` | Optional | ISO 4217 currency code. |
 | `Amount` | `int?` | Optional | Total charge amount in minor currency units. |
 | `AmountDifference` | `int?` | Optional | Difference between paid and expected amount (positive = over, negative = under). |
-| `TokenMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
-| `ChargeMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
+| `TokenMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
+| `ChargeMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 
 ## Example
@@ -32,6 +32,7 @@ Data payload for `bank_transfer_status_updated` webhook events. Contains the ban
 ```csharp
 using System.Globalization;
 using UnivaPay.Models;
+using UnivaPay.Models.Containers;
 
 BankTransferStatusData bankTransferStatusData = new BankTransferStatusData
 {
@@ -51,11 +52,11 @@ BankTransferStatusData bankTransferStatusData = new BankTransferStatusData
     AmountDifference = 0,
     TokenMetadata = new GenericMetadata
     {
-        OrderId = "12345",
+        OrderId = GenericMetadataValue.FromString("12345"),
     },
     ChargeMetadata = new GenericMetadata
     {
-        OrderId = "order_12345",
+        OrderId = GenericMetadataValue.FromString("order_12345"),
     },
 };
 ```

@@ -58,13 +58,13 @@ namespace UnivaPay.Models
         /// </summary>
         /// <param name="merchantBankAccountTransferDate">merchant_bank_account_transfer_date.</param>
         /// <param name="merchantBankAccountRegistrationDeadline">merchant_bank_account_registration_deadline.</param>
-        /// <param name="merchantBankTransferUploadDeadline">merchant_bank_transfer_upload_deadline.</param>
+        /// <param name="merchantBankAccountUploadDeadline">merchant_bank_account_upload_deadline.</param>
         /// <param name="platformResultRegistrationDate">platform_result_registration_date.</param>
         /// <param name="platformScheduledPayout">platform_scheduled_payout.</param>
         public DirectDebitSchedule(
             DateTime? merchantBankAccountTransferDate = null,
             DateTime? merchantBankAccountRegistrationDeadline = null,
-            DateTime? merchantBankTransferUploadDeadline = null,
+            DateTime? merchantBankAccountUploadDeadline = null,
             DateTime? platformResultRegistrationDate = null,
             DateTime? platformScheduledPayout = null)
         {
@@ -72,7 +72,7 @@ namespace UnivaPay.Models
             this.propertyName = this.GetPropertyNames();
             this.MerchantBankAccountTransferDate = merchantBankAccountTransferDate;
             this.MerchantBankAccountRegistrationDeadline = merchantBankAccountRegistrationDeadline;
-            this.MerchantBankTransferUploadDeadline = merchantBankTransferUploadDeadline;
+            this.MerchantBankAccountUploadDeadline = merchantBankAccountUploadDeadline;
             this.PlatformResultRegistrationDate = platformResultRegistrationDate;
             this.PlatformScheduledPayout = platformScheduledPayout;
         }
@@ -95,8 +95,8 @@ namespace UnivaPay.Models
         /// The last date transfers can be registered or edited for this cycle (振替データアップロード期限). After this, transfers lock.
         /// </summary>
         [JsonConverter(typeof(CustomDateTimeConverter), "yyyy'-'MM'-'dd")]
-        [JsonProperty("merchant_bank_transfer_upload_deadline", NullValueHandling = NullValueHandling.Ignore)]
-        public DateTime? MerchantBankTransferUploadDeadline { get; set; }
+        [JsonProperty("merchant_bank_account_upload_deadline", NullValueHandling = NullValueHandling.Ignore)]
+        public DateTime? MerchantBankAccountUploadDeadline { get; set; }
 
         /// <summary>
         /// The date transfer results are reflected on the platform (振替結果反映日).
@@ -128,7 +128,7 @@ namespace UnivaPay.Models
         {
             toStringOutput.Add($"MerchantBankAccountTransferDate = {(this.MerchantBankAccountTransferDate == null ? "null" : this.MerchantBankAccountTransferDate.ToString())}");
             toStringOutput.Add($"MerchantBankAccountRegistrationDeadline = {(this.MerchantBankAccountRegistrationDeadline == null ? "null" : this.MerchantBankAccountRegistrationDeadline.ToString())}");
-            toStringOutput.Add($"MerchantBankTransferUploadDeadline = {(this.MerchantBankTransferUploadDeadline == null ? "null" : this.MerchantBankTransferUploadDeadline.ToString())}");
+            toStringOutput.Add($"MerchantBankAccountUploadDeadline = {(this.MerchantBankAccountUploadDeadline == null ? "null" : this.MerchantBankAccountUploadDeadline.ToString())}");
             toStringOutput.Add($"PlatformResultRegistrationDate = {(this.PlatformResultRegistrationDate == null ? "null" : this.PlatformResultRegistrationDate.ToString())}");
             toStringOutput.Add($"PlatformScheduledPayout = {(this.PlatformScheduledPayout == null ? "null" : this.PlatformScheduledPayout.ToString())}");
 

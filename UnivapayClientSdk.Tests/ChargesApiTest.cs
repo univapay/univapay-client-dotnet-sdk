@@ -306,7 +306,7 @@ namespace UnivaPay
         }
 
         /// <summary>
-        /// Captures a previously authorized charge (where `capture` was set to false during creation).  The capture amount must be less than or equal to the authorized amount, and the currency must match. The request body — and both of its fields — is optional: if omitted entirely, the full outstanding authorized amount (in the originally requested currency) is captured..
+        /// Captures a previously authorized charge (where `capture` was set to false during creation).  The capture amount must be less than or equal to the authorized amount, and the currency must match. The request body — and both of its fields — is optional: if omitted entirely, the full outstanding authorized amount (in the originally requested currency) is captured. Partial capture (an amount lower than the authorized amount) is available only where it is enabled; otherwise the request is rejected with `PARTIAL_CAPTURE_NOT_ALLOWED` on the `amount` field. Bank transfer charges always allow it..
         /// </summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
         [Test]

@@ -27,7 +27,7 @@ namespace UnivaPay.Apis
         internal SubscriptionsApi(GlobalConfiguration globalConfiguration) : base(globalConfiguration) { }
 
         /// <summary>
-        /// Creates a new subscription.
+        /// Creates a new subscription. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
         /// </summary>
         /// <param name="idempotencyKey">Optional parameter: An optional idempotency key to prevent double charges and duplicate operations. We recommend a randomly generated UUID (v4)..</param>
         /// <param name="body">Optional parameter: Create Subscription request.</param>
@@ -38,7 +38,7 @@ namespace UnivaPay.Apis
             => CoreHelper.RunTask(CreateSubscriptionAsync(idempotencyKey, body));
 
         /// <summary>
-        /// Creates a new subscription.
+        /// Creates a new subscription. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
         /// </summary>
         /// <param name="idempotencyKey">Optional parameter: An optional idempotency key to prevent double charges and duplicate operations. We recommend a randomly generated UUID (v4)..</param>
         /// <param name="body">Optional parameter: Create Subscription request.</param>
@@ -57,12 +57,12 @@ namespace UnivaPay.Apis
                       .Header(header => header.Setup("Content-Type", "application/json"))
                       .Header(header => header.Setup("Idempotency-Key", idempotencyKey))))
               .ResponseHandler(responseHandler => responseHandler
-                  .ErrorCase("400", CreateErrorCase("HTTP 400 Bad Request: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("401", CreateErrorCase("HTTP 401 Unauthorized: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("403", CreateErrorCase("HTTP 403 Forbidden: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
+                  .ErrorCase("400", CreateErrorCase("HTTP 400 Bad Request: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
+                  .ErrorCase("401", CreateErrorCase("HTTP 401 Unauthorized: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
+                  .ErrorCase("403", CreateErrorCase("HTTP 403 Forbidden: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
+                  .ErrorCase("429", CreateErrorCase("HTTP 429 Rate Limited: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("404", CreateErrorCase("HTTP 404 Not Found: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("409", CreateErrorCase("HTTP 409 Conflict: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("429", CreateErrorCase("HTTP 429 Rate Limited: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("500", CreateErrorCase("HTTP 500 Server Error: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("503", CreateErrorCase("HTTP 503 Unavailable: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("504", CreateErrorCase("HTTP 504 Timeout: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
@@ -119,12 +119,12 @@ namespace UnivaPay.Apis
                       .Query(query => query.Setup("cursor", cursor))
                       .Query(query => query.Setup("cursor_direction", (cursorDirection.HasValue) ? CoreHelper.JsonSerialize(cursorDirection.Value).Trim('\"') : "desc"))))
               .ResponseHandler(responseHandler => responseHandler
-                  .ErrorCase("400", CreateErrorCase("HTTP 400 Bad Request: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("401", CreateErrorCase("HTTP 401 Unauthorized: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("403", CreateErrorCase("HTTP 403 Forbidden: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
+                  .ErrorCase("400", CreateErrorCase("HTTP 400 Bad Request: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
+                  .ErrorCase("401", CreateErrorCase("HTTP 401 Unauthorized: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
+                  .ErrorCase("403", CreateErrorCase("HTTP 403 Forbidden: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
+                  .ErrorCase("429", CreateErrorCase("HTTP 429 Rate Limited: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("404", CreateErrorCase("HTTP 404 Not Found: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("409", CreateErrorCase("HTTP 409 Conflict: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("429", CreateErrorCase("HTTP 429 Rate Limited: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("500", CreateErrorCase("HTTP 500 Server Error: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("503", CreateErrorCase("HTTP 503 Unavailable: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("504", CreateErrorCase("HTTP 504 Timeout: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
@@ -229,12 +229,12 @@ namespace UnivaPay.Apis
                       .Query(query => query.Setup("cursor", cursor))
                       .Query(query => query.Setup("cursor_direction", (cursorDirection.HasValue) ? CoreHelper.JsonSerialize(cursorDirection.Value).Trim('\"') : "desc"))))
               .ResponseHandler(responseHandler => responseHandler
-                  .ErrorCase("400", CreateErrorCase("HTTP 400 Bad Request: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("401", CreateErrorCase("HTTP 401 Unauthorized: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("403", CreateErrorCase("HTTP 403 Forbidden: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
+                  .ErrorCase("400", CreateErrorCase("HTTP 400 Bad Request: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
+                  .ErrorCase("401", CreateErrorCase("HTTP 401 Unauthorized: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
+                  .ErrorCase("403", CreateErrorCase("HTTP 403 Forbidden: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
+                  .ErrorCase("429", CreateErrorCase("HTTP 429 Rate Limited: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("404", CreateErrorCase("HTTP 404 Not Found: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("409", CreateErrorCase("HTTP 409 Conflict: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("429", CreateErrorCase("HTTP 429 Rate Limited: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("500", CreateErrorCase("HTTP 500 Server Error: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("503", CreateErrorCase("HTTP 503 Unavailable: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
                   .ErrorCase("504", CreateErrorCase("HTTP 504 Timeout: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
@@ -859,7 +859,7 @@ namespace UnivaPay.Apis
               .ExecuteAsync(cancellationToken).ConfigureAwait(false);
 
         /// <summary>
-        /// Replaces the payment method (transaction token) used for a subscription. Useful when a card expires or a customer wants to switch payment methods. The new token must belong to the same store, be active, and match the subscription's processing mode (live/test). One-time tokens are not accepted; use a recurring or subscription token.
+        /// Replaces the payment method (transaction token) used for a subscription. Useful when a card expires or a customer wants to switch payment methods. The new token must belong to the same store, be active, and match the subscription's processing mode (live/test). One-time tokens are not accepted; use a recurring or subscription token. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
         /// </summary>
         /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
         /// <param name="subscriptionId">Required parameter: The unique identifier of the subscription..</param>
@@ -874,7 +874,7 @@ namespace UnivaPay.Apis
             => CoreHelper.RunTask(UpdateSubscriptionTokenAsync(storeId, subscriptionId, body, idempotencyKey));
 
         /// <summary>
-        /// Replaces the payment method (transaction token) used for a subscription. Useful when a card expires or a customer wants to switch payment methods. The new token must belong to the same store, be active, and match the subscription's processing mode (live/test). One-time tokens are not accepted; use a recurring or subscription token.
+        /// Replaces the payment method (transaction token) used for a subscription. Useful when a card expires or a customer wants to switch payment methods. The new token must belong to the same store, be active, and match the subscription's processing mode (live/test). One-time tokens are not accepted; use a recurring or subscription token. The token's payment method must be allowed for the subscription: with a `subscription_plan` or `installment_plan`, it must be one the plan allows (otherwise `SUBSCRIPTION_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN` or `INSTALLMENT_PAYMENT_TYPE_NOT_ALLOWED_FOR_PLAN`); without a plan, only card, konbini, Apple Pay and Paidy tokens are accepted. Bank transfer tokens are rejected with `PAYMENT_TYPE_NOT_ALLOWED`.
         /// </summary>
         /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
         /// <param name="subscriptionId">Required parameter: The unique identifier of the subscription..</param>

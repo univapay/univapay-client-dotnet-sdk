@@ -116,7 +116,7 @@ namespace UnivaPay.Models
         public int? InitialAmount { get; set; }
 
         /// <summary>
-        /// Billing frequency for the simulated schedule. Includes `bimonthly`, which is not offered on `SubscriptionPeriod` for live subscription creation.
+        /// Billing frequency for the simulated schedule. Same values as `SubscriptionPeriod`.
         /// </summary>
         [JsonProperty("period", NullValueHandling = NullValueHandling.Ignore)]
         public Models.SubscriptionSimulationPeriod? Period { get; set; }

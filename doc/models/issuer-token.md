@@ -16,7 +16,7 @@ Issuer token or bank transfer instruction payload.
 | `PaymentType` | [`IssuerTokenPaymentType`](../../doc/models/issuer-token-payment-type.md) | Required | The type of payment method for the charge. |
 | `IssuerToken` | `string` | Optional | (Online) The token or payment URL provided by the payment provider for the consumer to execute. |
 | `CallMethod` | [`IssuerTokenCallMethod?`](../../doc/models/issuer-token-call-method.md) | Optional | (Online) How the client should execute the token.  - `sdk` / `app`: Direct use in native app environments/SDKs. - `web`: Direct use in special extended browser environments. - `http_get` / `http_post`: Execute directly in a new browser window or iframe. |
-| `Payload` | [`IssuerTokenPayload`](../../doc/models/issuer-token-payload.md) | Optional | Key-value pairs required to complete the payment action, or null if not applicable. Used when `call_method` is `http_post`. When present, this JSON must be converted by the client to match the expected `content_type` (e.g., transformed into an `application/x-www-form-urlencoded` string) before sending the POST request. |
+| `Payload` | `object` | Optional | Key-value pairs required to complete the payment action, or null if not applicable. Used when `call_method` is `http_post`. When present, this JSON must be converted by the client to match the expected `content_type` (e.g., transformed into an `application/x-www-form-urlencoded` string) before sending the POST request. |
 | `AccountId` | `string` | Optional | (Bank Transfer) Unique ID of the bank account issued by the connected system. |
 | `BranchCode` | `string` | Optional | (Bank Transfer) Branch code. |
 | `BranchName` | `string` | Optional | (Bank Transfer) Branch name. |
@@ -28,16 +28,14 @@ Issuer token or bank transfer instruction payload.
 
 ```csharp
 using UnivaPay.Models;
+using UnivaPay.Utilities;
 
 IssuerToken issuerToken = new IssuerToken
 {
     PaymentType = IssuerTokenPaymentType.Online,
     IssuerToken = "https://example.com/payments/issuer",
     CallMethod = IssuerTokenCallMethod.HttpPost,
-    Payload = new IssuerTokenPayload
-    {
-        RequestData = "example",
-    },
+    Payload = ApiHelper.JsonDeserialize<object>("{\"request_data\":\"example\"}"),
 };
 ```
 

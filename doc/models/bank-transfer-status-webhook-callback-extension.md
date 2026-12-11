@@ -21,6 +21,7 @@ Bank-transfer-specific webhook payload extension.
 ```csharp
 using System.Globalization;
 using UnivaPay.Models;
+using UnivaPay.Models.Containers;
 
 BankTransferStatusWebhookCallbackExtension bankTransferStatusWebhookCallbackExtension = new BankTransferStatusWebhookCallbackExtension
 {
@@ -42,11 +43,11 @@ BankTransferStatusWebhookCallbackExtension bankTransferStatusWebhookCallbackExte
         AmountDifference = 0,
         TokenMetadata = new GenericMetadata
         {
-            OrderId = "12345",
+            OrderId = GenericMetadataValue.FromString("12345"),
         },
         ChargeMetadata = new GenericMetadata
         {
-            OrderId = "order_12345",
+            OrderId = GenericMetadataValue.FromString("order_12345"),
         },
     },
 };

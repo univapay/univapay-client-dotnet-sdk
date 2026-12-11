@@ -51,9 +51,9 @@ RefundList refundList = new RefundList
             },
             Metadata = new GenericMetadata
             {
-                OrderId = "order_id0",
-                UnivapayName = "univapay-name8",
-                UnivapayPhoneNumber = "univapay-phone-number2",
+                OrderId = GenericMetadataValue.FromString("String1"),
+                UnivapayName = GenericMetadataValue.FromString("String9"),
+                UnivapayPhoneNumber = GenericMetadataValue.FromString("String3"),
                 ["exampleAdditionalProperty"] = GenericMetadataValue.FromString("String4"),
             },
             Mode = ChargeMode.Live,
@@ -85,9 +85,9 @@ RefundList refundList = new RefundList
             },
             Metadata = new GenericMetadata
             {
-                OrderId = "ORD-1002",
-                UnivapayName = "univapay-name8",
-                UnivapayPhoneNumber = "univapay-phone-number2",
+                OrderId = GenericMetadataValue.FromString("ORD-1002"),
+                UnivapayName = GenericMetadataValue.FromString("String9"),
+                UnivapayPhoneNumber = GenericMetadataValue.FromString("String3"),
                 ["exampleAdditionalProperty"] = GenericMetadataValue.FromString("String4"),
             },
             Mode = ChargeMode.Live,

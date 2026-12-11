@@ -15,6 +15,7 @@ Subscription Period schema.
 | `Weekly` |
 | `Biweekly` |
 | `Monthly` |
+| `Bimonthly` |
 | `Quarterly` |
 | `Semiannually` |
 | `Annually` |
@@ -24,6 +25,6 @@ Subscription Period schema.
 ```csharp
 using UnivaPay.Models;
 
-SubscriptionPeriod subscriptionPeriod = SubscriptionPeriod.Annually;
+SubscriptionPeriod subscriptionPeriod = SubscriptionPeriod.Daily;
 ```
 

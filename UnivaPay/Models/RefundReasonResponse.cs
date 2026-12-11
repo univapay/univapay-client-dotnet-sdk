@@ -41,6 +41,12 @@ namespace UnivaPay.Models
         SystemFailure,
 
         /// <summary>
+        /// AdminInitiatedSilent.
+        /// </summary>
+        [EnumMember(Value = "admin_initiated_silent")]
+        AdminInitiatedSilent,
+
+        /// <summary>
         /// Chargeback.
         /// </summary>
         [EnumMember(Value = "chargeback")]

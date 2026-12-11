@@ -44,9 +44,9 @@ TransactionHistoryList transactionHistoryList = new TransactionHistoryList
             Status = TransactionHistoryStatus.Successful,
             Metadata = new GenericMetadata
             {
-                OrderId = "order_id0",
-                UnivapayName = "univapay-name8",
-                UnivapayPhoneNumber = "univapay-phone-number2",
+                OrderId = GenericMetadataValue.FromString("String1"),
+                UnivapayName = GenericMetadataValue.FromString("String9"),
+                UnivapayPhoneNumber = GenericMetadataValue.FromString("String3"),
                 ["exampleAdditionalProperty"] = GenericMetadataValue.FromString("String4"),
             },
             CreatedOn = DateTime.ParseExact("2024-05-01T12:34:56.789Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
@@ -98,9 +98,9 @@ TransactionHistoryList transactionHistoryList = new TransactionHistoryList
             Status = TransactionHistoryStatus.Successful,
             Metadata = new GenericMetadata
             {
-                OrderId = "order_id0",
-                UnivapayName = "univapay-name8",
-                UnivapayPhoneNumber = "univapay-phone-number2",
+                OrderId = GenericMetadataValue.FromString("String1"),
+                UnivapayName = GenericMetadataValue.FromString("String9"),
+                UnivapayPhoneNumber = GenericMetadataValue.FromString("String3"),
                 ["exampleAdditionalProperty"] = GenericMetadataValue.FromString("String4"),
             },
             CreatedOn = DateTime.ParseExact("2024-05-01T13:00:00.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",

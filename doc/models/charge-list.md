@@ -55,9 +55,9 @@ ChargeList chargeList = new ChargeList
             },
             Metadata = new GenericMetadata
             {
-                OrderId = "ORD-2001",
-                UnivapayName = "univapay-name8",
-                UnivapayPhoneNumber = "univapay-phone-number2",
+                OrderId = GenericMetadataValue.FromString("ORD-2001"),
+                UnivapayName = GenericMetadataValue.FromString("String9"),
+                UnivapayPhoneNumber = GenericMetadataValue.FromString("String3"),
                 ["exampleAdditionalProperty"] = GenericMetadataValue.FromString("String4"),
             },
             Mode = ChargeMode.Test,
@@ -90,9 +90,9 @@ ChargeList chargeList = new ChargeList
             },
             Metadata = new GenericMetadata
             {
-                OrderId = "ORD-2002",
-                UnivapayName = "univapay-name8",
-                UnivapayPhoneNumber = "univapay-phone-number2",
+                OrderId = GenericMetadataValue.FromString("ORD-2002"),
+                UnivapayName = GenericMetadataValue.FromString("String9"),
+                UnivapayPhoneNumber = GenericMetadataValue.FromString("String3"),
                 ["exampleAdditionalProperty"] = GenericMetadataValue.FromString("String4"),
             },
             Mode = ChargeMode.Test,

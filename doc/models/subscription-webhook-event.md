@@ -13,10 +13,10 @@ Webhook envelope for subscription lifecycle events. Fired as `subscription_creat
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `Id` | `Guid` | Required | Unique ID of this webhook delivery. |
+| `Id` | `Guid?` | Optional | Unique ID of this webhook delivery. |
 | `Event` | [`SubscriptionEvent`](../../doc/models/subscription-event.md) | Required | Event type discriminator — `subscription_created`, `subscription_payment`, `subscription_completed`, `subscription_failure`, `subscription_canceled`, or `subscription_suspended`. |
 | `Data` | [`Subscription`](../../doc/models/subscription.md) | Optional | The Subscription object represents a recurring payment schedule. |
-| `CreatedOn` | `DateTime` | Required | Timestamp when the event was fired. |
+| `CreatedOn` | `DateTime?` | Optional | Timestamp when the event was fired. |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 
 ## Example
@@ -24,14 +24,12 @@ Webhook envelope for subscription lifecycle events. Fired as `subscription_creat
 ```csharp
 using System.Globalization;
 using UnivaPay.Models;
+using UnivaPay.Models.Containers;
 
 SubscriptionWebhookEvent subscriptionWebhookEvent = new SubscriptionWebhookEvent
 {
-    Id = new Guid("11ef0000-0000-4000-8000-000000000001"),
     MEvent = SubscriptionEvent.SubscriptionCreated,
-    CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
-        provider: CultureInfo.InvariantCulture,
-        DateTimeStyles.RoundtripKind),
+    Id = new Guid("11ef0000-0000-4000-8000-000000000001"),
     Data = new Subscription
     {
         Id = new Guid("11ef335e-9aa5-c54a-8313-7f9847da313a"),
@@ -53,7 +51,7 @@ SubscriptionWebhookEvent subscriptionWebhookEvent = new SubscriptionWebhookEvent
         Status = SubscriptionStatus.Current,
         Metadata = new GenericMetadata
         {
-            OrderId = "12345",
+            OrderId = GenericMetadataValue.FromString("12345"),
         },
         Mode = ChargeMode.Test,
         CreatedOn = DateTime.ParseExact("2024-06-26T01:51:28.627023Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
@@ -61,6 +59,9 @@ SubscriptionWebhookEvent subscriptionWebhookEvent = new SubscriptionWebhookEvent
             DateTimeStyles.RoundtripKind),
         Period = SubscriptionPeriod.Monthly,
     },
+    CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
+        provider: CultureInfo.InvariantCulture,
+        DateTimeStyles.RoundtripKind),
 };
 ```
 

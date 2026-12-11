@@ -192,7 +192,7 @@ namespace UnivaPay.Apis
               .ExecuteAsync(cancellationToken).ConfigureAwait(false);
 
         /// <summary>
-        /// Updates metadata, message, or reason on an existing refund.
+        /// Updates metadata, message, or reason on an existing refund. A reason change that is not allowed is rejected with `INVALID_REFUND_REASON`.
         /// </summary>
         /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
         /// <param name="chargeId">Required parameter: The unique identifier of the charge..</param>
@@ -209,7 +209,7 @@ namespace UnivaPay.Apis
             => CoreHelper.RunTask(UpdateRefundAsync(storeId, chargeId, id, body, idempotencyKey));
 
         /// <summary>
-        /// Updates metadata, message, or reason on an existing refund.
+        /// Updates metadata, message, or reason on an existing refund. A reason change that is not allowed is rejected with `INVALID_REFUND_REASON`.
         /// </summary>
         /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
         /// <param name="chargeId">Required parameter: The unique identifier of the charge..</param>

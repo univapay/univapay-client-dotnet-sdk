@@ -41,6 +41,12 @@ namespace UnivaPay.Models
         Monthly,
 
         /// <summary>
+        /// Bimonthly.
+        /// </summary>
+        [EnumMember(Value = "bimonthly")]
+        Bimonthly,
+
+        /// <summary>
         /// Quarterly.
         /// </summary>
         [EnumMember(Value = "quarterly")]

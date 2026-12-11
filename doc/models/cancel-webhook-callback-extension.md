@@ -21,6 +21,7 @@ Cancel-specific webhook payload extension.
 ```csharp
 using System.Globalization;
 using UnivaPay.Models;
+using UnivaPay.Models.Containers;
 
 CancelWebhookCallbackExtension cancelWebhookCallbackExtension = new CancelWebhookCallbackExtension
 {
@@ -33,7 +34,7 @@ CancelWebhookCallbackExtension cancelWebhookCallbackExtension = new CancelWebhoo
         Error = null,
         Metadata = new GenericMetadata
         {
-            OrderId = "order_12345",
+            OrderId = GenericMetadataValue.FromString("order_12345"),
         },
         Mode = ChargeMode.Live,
         CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",

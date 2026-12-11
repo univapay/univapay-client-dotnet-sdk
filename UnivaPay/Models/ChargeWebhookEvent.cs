@@ -57,15 +57,15 @@ namespace UnivaPay.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="ChargeWebhookEvent"/> class.
         /// </summary>
-        /// <param name="id">id.</param>
         /// <param name="mEvent">event.</param>
-        /// <param name="createdOn">created_on.</param>
+        /// <param name="id">id.</param>
         /// <param name="data">data.</param>
+        /// <param name="createdOn">created_on.</param>
         public ChargeWebhookEvent(
-            Guid id,
             Models.ChargeEvent mEvent,
-            DateTime createdOn,
-            Models.Charge data = null)
+            Guid? id = null,
+            Models.Charge data = null,
+            DateTime? createdOn = null)
         {
             this.additionalProperties = new Dictionary<string, JToken>();
             this.propertyName = this.GetPropertyNames();
@@ -78,8 +78,8 @@ namespace UnivaPay.Models
         /// <summary>
         /// Unique ID of this webhook delivery.
         /// </summary>
-        [JsonProperty("id")]
-        public Guid Id { get; set; }
+        [JsonProperty("id", NullValueHandling = NullValueHandling.Ignore)]
+        public Guid? Id { get; set; }
 
         /// <summary>
         /// Event type discriminator — `charge_updated` or `charge_finished`.
@@ -97,8 +97,8 @@ namespace UnivaPay.Models
         /// Timestamp when the event was fired.
         /// </summary>
         [JsonConverter(typeof(IsoDateTimeConverter))]
-        [JsonProperty("created_on")]
-        public DateTime CreatedOn { get; set; }
+        [JsonProperty("created_on", NullValueHandling = NullValueHandling.Ignore)]
+        public DateTime? CreatedOn { get; set; }
 
         /// <inheritdoc/>
         public override string ToString()
@@ -114,10 +114,10 @@ namespace UnivaPay.Models
         /// <param name="toStringOutput">List of strings.</param>
         protected void ToString(List<string> toStringOutput)
         {
-            toStringOutput.Add($"Id = {this.Id}");
+            toStringOutput.Add($"Id = {(this.Id == null ? "null" : this.Id.ToString())}");
             toStringOutput.Add($"MEvent = {this.MEvent}");
             toStringOutput.Add($"Data = {(this.Data == null ? "null" : this.Data.ToString())}");
-            toStringOutput.Add($"CreatedOn = {this.CreatedOn}");
+            toStringOutput.Add($"CreatedOn = {(this.CreatedOn == null ? "null" : this.CreatedOn.ToString())}");
 
             additionalProperties?
                 .Select(kvp => $"[{kvp.Key}] = {kvp.Value.ToString(Formatting.None)}")

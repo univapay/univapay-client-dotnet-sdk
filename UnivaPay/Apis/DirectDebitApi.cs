@@ -102,7 +102,7 @@ namespace UnivaPay.Apis
               .ExecuteAsync(cancellationToken).ConfigureAwait(false);
 
         /// <summary>
-        /// Retrieves the key dates for the debit cycle currently in progress, based on the merchant's configured cycle. Compare `merchant_bank_transfer_upload_deadline` against today to decide whether transfers can still be registered or edited this month.
+        /// Retrieves the key dates for the debit cycle currently in progress, based on the merchant's configured cycle. Compare `merchant_bank_account_upload_deadline` against today to decide whether transfers can still be registered or edited this month.
         /// </summary>
         /// <param name="merchantId">Required parameter: The unique identifier of the merchant..</param>
         /// <returns>Returns the ApiResponse of Models.DirectDebitSchedule response from the API call.</returns>
@@ -111,7 +111,7 @@ namespace UnivaPay.Apis
             => CoreHelper.RunTask(GetDirectDebitCurrentScheduleAsync(merchantId));
 
         /// <summary>
-        /// Retrieves the key dates for the debit cycle currently in progress, based on the merchant's configured cycle. Compare `merchant_bank_transfer_upload_deadline` against today to decide whether transfers can still be registered or edited this month.
+        /// Retrieves the key dates for the debit cycle currently in progress, based on the merchant's configured cycle. Compare `merchant_bank_account_upload_deadline` against today to decide whether transfers can still be registered or edited this month.
         /// </summary>
         /// <param name="merchantId">Required parameter: The unique identifier of the merchant..</param>
         /// <param name="cancellationToken"> cancellationToken. </param>

@@ -14,8 +14,8 @@ Webhook envelope whose `data` payload is a CustomsDeclaration resource.
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Event` | [`CustomsDeclarationEvent?`](../../doc/models/customs-declaration-event.md) | Optional | Event type discriminator — always `customs_declaration_finished` for this callback. |
-| `Id` | `Guid` | Required | Unique ID of this webhook delivery. |
-| `CreatedOn` | `DateTime` | Required | Timestamp when the event was fired. |
+| `Id` | `Guid?` | Optional | Unique ID of this webhook delivery. |
+| `CreatedOn` | `DateTime?` | Optional | Timestamp when the event was fired. |
 | `Data` | [`CustomsDeclarationWebhookData`](../../doc/models/customs-declaration-webhook-data.md) | Optional | Customs declaration payload delivered in `customs_declaration_finished` webhooks. Platform-level deliveries may include `platform_id` and `updated_on`. |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 
@@ -27,11 +27,11 @@ using UnivaPay.Models;
 
 CustomsDeclarationWebhookCallback customsDeclarationWebhookCallback = new CustomsDeclarationWebhookCallback
 {
+    MEvent = CustomsDeclarationEvent.CustomsDeclarationFinished,
     Id = new Guid("11ef0000-0000-4000-8000-000000000001"),
     CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
         provider: CultureInfo.InvariantCulture,
         DateTimeStyles.RoundtripKind),
-    MEvent = CustomsDeclarationEvent.CustomsDeclarationFinished,
     Data = new CustomsDeclarationWebhookData
     {
         Id = new Guid("11ef0000-0000-4000-8000-000000000040"),

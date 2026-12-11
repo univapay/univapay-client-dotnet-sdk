@@ -45,7 +45,7 @@ namespace UnivaPay.Models
 
         private string issuerTokenProp;
         private Models.IssuerTokenCallMethod? callMethod;
-        private Models.IssuerTokenPayload payload;
+        private object payload;
         private string accountId;
         private string branchCode;
         private string branchName;
@@ -88,7 +88,7 @@ namespace UnivaPay.Models
             Models.IssuerTokenPaymentType paymentType,
             string issuerTokenProp = null,
             Models.IssuerTokenCallMethod? callMethod = null,
-            Models.IssuerTokenPayload payload = null,
+            object payload = null,
             string accountId = null,
             string branchCode = null,
             string branchName = null,
@@ -186,7 +186,7 @@ namespace UnivaPay.Models
         /// Key-value pairs required to complete the payment action, or null if not applicable. Used when `call_method` is `http_post`. When present, this JSON must be converted by the client to match the expected `content_type` (e.g., transformed into an `application/x-www-form-urlencoded` string) before sending the POST request.
         /// </summary>
         [JsonProperty("payload")]
-        public Models.IssuerTokenPayload Payload
+        public object Payload
         {
             get
             {

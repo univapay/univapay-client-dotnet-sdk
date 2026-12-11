@@ -188,7 +188,7 @@ namespace UnivaPay
         }
 
         /// <summary>
-        /// Updates metadata, message, or reason on an existing refund..
+        /// Updates metadata, message, or reason on an existing refund. A reason change that is not allowed is rejected with `INVALID_REFUND_REASON`..
         /// </summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
         [Test]

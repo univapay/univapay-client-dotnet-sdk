@@ -45,9 +45,9 @@ CancelList cancelList = new CancelList
             },
             Metadata = new GenericMetadata
             {
-                OrderId = "ORD-987",
-                UnivapayName = "univapay-name8",
-                UnivapayPhoneNumber = "univapay-phone-number2",
+                OrderId = GenericMetadataValue.FromString("ORD-987"),
+                UnivapayName = GenericMetadataValue.FromString("String9"),
+                UnivapayPhoneNumber = GenericMetadataValue.FromString("String3"),
                 ["exampleAdditionalProperty"] = GenericMetadataValue.FromString("String4"),
             },
             Mode = ChargeMode.Live,
@@ -74,9 +74,9 @@ CancelList cancelList = new CancelList
             },
             Metadata = new GenericMetadata
             {
-                OrderId = "ORD-988",
-                UnivapayName = "univapay-name8",
-                UnivapayPhoneNumber = "univapay-phone-number2",
+                OrderId = GenericMetadataValue.FromString("ORD-988"),
+                UnivapayName = GenericMetadataValue.FromString("String9"),
+                UnivapayPhoneNumber = GenericMetadataValue.FromString("String3"),
                 ["exampleAdditionalProperty"] = GenericMetadataValue.FromString("String4"),
             },
             Mode = ChargeMode.Live,

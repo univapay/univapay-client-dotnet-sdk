@@ -60,9 +60,9 @@ namespace UnivaPay.Models
         /// <param name="univapayName">univapay-name.</param>
         /// <param name="univapayPhoneNumber">univapay-phone-number.</param>
         public GenericMetadata(
-            string orderId = null,
-            string univapayName = null,
-            string univapayPhoneNumber = null)
+            GenericMetadataValue orderId = null,
+            GenericMetadataValue univapayName = null,
+            GenericMetadataValue univapayPhoneNumber = null)
         {
             this.additionalProperties = new Dictionary<string, JToken>();
             this.propertyName = this.GetPropertyNames();
@@ -72,22 +72,22 @@ namespace UnivaPay.Models
         }
 
         /// <summary>
-        /// Example of a custom metadata key.
+        /// Allowed values for metadata properties. Values may be a string, number, boolean, null, or an array of any of the above — but not a nested object; the server rejects metadata whose direct property values are JSON objects.
         /// </summary>
         [JsonProperty("order_id", NullValueHandling = NullValueHandling.Ignore)]
-        public string OrderId { get; set; }
+        public GenericMetadataValue OrderId { get; set; }
 
         /// <summary>
-        /// Consumer name passed to payment processors that require it (e.g., konbini, bank transfer).
+        /// Allowed values for metadata properties. Values may be a string, number, boolean, null, or an array of any of the above — but not a nested object; the server rejects metadata whose direct property values are JSON objects.
         /// </summary>
         [JsonProperty("univapay-name", NullValueHandling = NullValueHandling.Ignore)]
-        public string UnivapayName { get; set; }
+        public GenericMetadataValue UnivapayName { get; set; }
 
         /// <summary>
-        /// Consumer phone number passed to payment processors that require it.
+        /// Allowed values for metadata properties. Values may be a string, number, boolean, null, or an array of any of the above — but not a nested object; the server rejects metadata whose direct property values are JSON objects.
         /// </summary>
         [JsonProperty("univapay-phone-number", NullValueHandling = NullValueHandling.Ignore)]
-        public string UnivapayPhoneNumber { get; set; }
+        public GenericMetadataValue UnivapayPhoneNumber { get; set; }
 
         /// <inheritdoc/>
         public override string ToString()
@@ -103,9 +103,9 @@ namespace UnivaPay.Models
         /// <param name="toStringOutput">List of strings.</param>
         protected void ToString(List<string> toStringOutput)
         {
-            toStringOutput.Add($"OrderId = {this.OrderId ?? "null"}");
-            toStringOutput.Add($"UnivapayName = {this.UnivapayName ?? "null"}");
-            toStringOutput.Add($"UnivapayPhoneNumber = {this.UnivapayPhoneNumber ?? "null"}");
+            toStringOutput.Add($"OrderId = {(this.OrderId == null ? "null" : this.OrderId.ToString())}");
+            toStringOutput.Add($"UnivapayName = {(this.UnivapayName == null ? "null" : this.UnivapayName.ToString())}");
+            toStringOutput.Add($"UnivapayPhoneNumber = {(this.UnivapayPhoneNumber == null ? "null" : this.UnivapayPhoneNumber.ToString())}");
 
             additionalProperties?
                 .Select(kvp => $"[{kvp.Key}] = {this[kvp.Key]}")

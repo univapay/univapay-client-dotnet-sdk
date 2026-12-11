@@ -17,13 +17,12 @@ Transaction Token Create Request Payment Type schema.
 | `BankTransfer` |
 | `QrScan` |
 | `QrMerchant` |
-| `Paidy` |
 
 ## Example
 
 ```csharp
 using UnivaPay.Models;
 
-TransactionTokenCreateRequestPaymentType transactionTokenCreateRequestPaymentType = TransactionTokenCreateRequestPaymentType.QrScan;
+TransactionTokenCreateRequestPaymentType transactionTokenCreateRequestPaymentType = TransactionTokenCreateRequestPaymentType.Konbini;
 ```
 

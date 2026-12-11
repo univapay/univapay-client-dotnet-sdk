@@ -2,9 +2,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
 VisualStudioVersion = 15.0.26430.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnivaPay", "UnivaPay/UnivaPay.csproj", "{650185c8-f814-4e55-8b01-2d01325589d5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnivaPay", "UnivaPay/UnivaPay.csproj", "{f0c20672-3e6b-468e-a600-a75a6ae0f087}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnivapayClientSdk.Tests", "UnivapayClientSdk.Tests/UnivapayClientSdk.Tests.csproj", "{8118eeff-0e44-45b2-a2bc-5e8019dc4e47}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnivapayClientSdk.Tests", "UnivapayClientSdk.Tests/UnivapayClientSdk.Tests.csproj", "{224c7aef-78b1-4476-b5e6-9aa3c8a2a316}"
 EndProject
 Global
     GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -12,14 +12,14 @@ Global
         Release|Any CPU = Release|Any CPU
     EndGlobalSection
     GlobalSection(ProjectConfigurationPlatforms) = postSolution
-        {650185c8-f814-4e55-8b01-2d01325589d5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-        {650185c8-f814-4e55-8b01-2d01325589d5}.Debug|Any CPU.Build.0 = Debug|Any CPU
-        {650185c8-f814-4e55-8b01-2d01325589d5}.Release|Any CPU.ActiveCfg = Release|Any CPU
-        {650185c8-f814-4e55-8b01-2d01325589d5}.Release|Any CPU.Build.0 = Release|Any CPU
-        {8118eeff-0e44-45b2-a2bc-5e8019dc4e47}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-        {8118eeff-0e44-45b2-a2bc-5e8019dc4e47}.Debug|Any CPU.Build.0 = Debug|Any CPU
-        {8118eeff-0e44-45b2-a2bc-5e8019dc4e47}.Release|Any CPU.ActiveCfg = Release|Any CPU
-        {8118eeff-0e44-45b2-a2bc-5e8019dc4e47}.Release|Any CPU.Build.0 = Release|Any CPU
+        {f0c20672-3e6b-468e-a600-a75a6ae0f087}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {f0c20672-3e6b-468e-a600-a75a6ae0f087}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {f0c20672-3e6b-468e-a600-a75a6ae0f087}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {f0c20672-3e6b-468e-a600-a75a6ae0f087}.Release|Any CPU.Build.0 = Release|Any CPU
+        {224c7aef-78b1-4476-b5e6-9aa3c8a2a316}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+        {224c7aef-78b1-4476-b5e6-9aa3c8a2a316}.Debug|Any CPU.Build.0 = Debug|Any CPU
+        {224c7aef-78b1-4476-b5e6-9aa3c8a2a316}.Release|Any CPU.ActiveCfg = Release|Any CPU
+        {224c7aef-78b1-4476-b5e6-9aa3c8a2a316}.Release|Any CPU.Build.0 = Release|Any CPU
     EndGlobalSection
     GlobalSection(SolutionProperties) = preSolution
         HideSolutionNode = FALSE

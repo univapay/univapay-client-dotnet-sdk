@@ -53,7 +53,7 @@ namespace UnivaPay
             int? limit = 10;
             Guid? cursor = Guid.Parse("3541d4fa-596d-428e-8a36-f274e1b3d505");
             Models.CursorDirectionQuery cursorDirection = ApiHelper.JsonDeserialize<Models.CursorDirectionQuery>("\"desc\"");
-            bool? active = true;
+            Models.WebhookActiveFilter active = ApiHelper.JsonDeserialize<Models.WebhookActiveFilter>("\"active\"");
 
             // Perform API call
             ApiResponse<Models.WebhookList> result = null;

@@ -57,14 +57,14 @@ namespace UnivaPay.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="RefundWebhookCallback"/> class.
         /// </summary>
+        /// <param name="mEvent">event.</param>
         /// <param name="id">id.</param>
         /// <param name="createdOn">created_on.</param>
-        /// <param name="mEvent">event.</param>
         /// <param name="data">data.</param>
         public RefundWebhookCallback(
-            Guid id,
-            DateTime createdOn,
             Models.RefundEvent? mEvent = null,
+            Guid? id = null,
+            DateTime? createdOn = null,
             Models.Refund data = null)
         {
             this.additionalProperties = new Dictionary<string, JToken>();
@@ -84,15 +84,15 @@ namespace UnivaPay.Models
         /// <summary>
         /// Unique ID of this webhook delivery.
         /// </summary>
-        [JsonProperty("id")]
-        public Guid Id { get; set; }
+        [JsonProperty("id", NullValueHandling = NullValueHandling.Ignore)]
+        public Guid? Id { get; set; }
 
         /// <summary>
         /// Timestamp when the event was fired.
         /// </summary>
         [JsonConverter(typeof(IsoDateTimeConverter))]
-        [JsonProperty("created_on")]
-        public DateTime CreatedOn { get; set; }
+        [JsonProperty("created_on", NullValueHandling = NullValueHandling.Ignore)]
+        public DateTime? CreatedOn { get; set; }
 
         /// <summary>
         /// Represents a refund issued against a charge.
@@ -115,8 +115,8 @@ namespace UnivaPay.Models
         protected void ToString(List<string> toStringOutput)
         {
             toStringOutput.Add($"MEvent = {(this.MEvent == null ? "null" : this.MEvent.ToString())}");
-            toStringOutput.Add($"Id = {this.Id}");
-            toStringOutput.Add($"CreatedOn = {this.CreatedOn}");
+            toStringOutput.Add($"Id = {(this.Id == null ? "null" : this.Id.ToString())}");
+            toStringOutput.Add($"CreatedOn = {(this.CreatedOn == null ? "null" : this.CreatedOn.ToString())}");
             toStringOutput.Add($"Data = {(this.Data == null ? "null" : this.Data.ToString())}");
 
             additionalProperties?

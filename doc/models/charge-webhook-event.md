@@ -13,10 +13,10 @@ Webhook envelope for charge lifecycle events. Fired as `charge_updated` whenever
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `Id` | `Guid` | Required | Unique ID of this webhook delivery. |
+| `Id` | `Guid?` | Optional | Unique ID of this webhook delivery. |
 | `Event` | [`ChargeEvent`](../../doc/models/charge-event.md) | Required | Event type discriminator — `charge_updated` or `charge_finished`. |
 | `Data` | [`Charge`](../../doc/models/charge.md) | Optional | Charge resource returned by the payments API. |
-| `CreatedOn` | `DateTime` | Required | Timestamp when the event was fired. |
+| `CreatedOn` | `DateTime?` | Optional | Timestamp when the event was fired. |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 
 ## Example
@@ -27,11 +27,8 @@ using UnivaPay.Models;
 
 ChargeWebhookEvent chargeWebhookEvent = new ChargeWebhookEvent
 {
-    Id = new Guid("11ef0000-0000-4000-8000-000000000001"),
     MEvent = ChargeEvent.ChargeUpdated,
-    CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
-        provider: CultureInfo.InvariantCulture,
-        DateTimeStyles.RoundtripKind),
+    Id = new Guid("11ef0000-0000-4000-8000-000000000001"),
     Data = new Charge
     {
         Id = new Guid("6efb4e5c-690a-40f3-a4f1-0e19c5f84e98"),
@@ -53,6 +50,9 @@ ChargeWebhookEvent chargeWebhookEvent = new ChargeWebhookEvent
             provider: CultureInfo.InvariantCulture,
             DateTimeStyles.RoundtripKind),
     },
+    CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
+        provider: CultureInfo.InvariantCulture,
+        DateTimeStyles.RoundtripKind),
 };
 ```
 

@@ -175,7 +175,7 @@ CancelCreateRequest body = new CancelCreateRequest
 {
     Metadata = new GenericMetadata
     {
-        OrderId = "ORD-987",
+        OrderId = GenericMetadataValue.FromString("ORD-987"),
     },
 };
 
@@ -347,7 +347,7 @@ CancelUpdateRequest body = new CancelUpdateRequest
 {
     Metadata = new GenericMetadata
     {
-        OrderId = "12345",
+        OrderId = GenericMetadataValue.FromString("12345"),
     },
 };
 

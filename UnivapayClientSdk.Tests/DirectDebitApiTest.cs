@@ -132,7 +132,7 @@ namespace UnivaPay
         }
 
         /// <summary>
-        /// Retrieves the key dates for the debit cycle currently in progress, based on the merchant's configured cycle. Compare `merchant_bank_transfer_upload_deadline` against today to decide whether transfers can still be registered or edited this month..
+        /// Retrieves the key dates for the debit cycle currently in progress, based on the merchant's configured cycle. Compare `merchant_bank_account_upload_deadline` against today to decide whether transfers can still be registered or edited this month..
         /// </summary>
         /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
         [Test]
@@ -168,7 +168,7 @@ namespace UnivaPay
             Assert.IsNotNull(result, "Result should exist");
             Assert.IsTrue(
                     TestHelper.IsProperSubsetOf(
-                    "{\"merchant_bank_account_transfer_date\":\"2026-03-14\",\"merchant_bank_account_registration_deadline\":\"2026-02-20\",\"merchant_bank_transfer_upload_deadline\":\"2026-03-04\",\"platform_result_registration_date\":\"2026-03-24\",\"platform_scheduled_payout\":\"2026-03-31\"}",
+                    "{\"merchant_bank_account_transfer_date\":\"2026-03-14\",\"merchant_bank_account_registration_deadline\":\"2026-02-20\",\"merchant_bank_account_upload_deadline\":\"2026-03-04\",\"platform_result_registration_date\":\"2026-03-24\",\"platform_scheduled_payout\":\"2026-03-31\"}",
                     TestHelper.ConvertStreamToString(HttpCallBack.Response.RawBody),
                     false,
                     true,
@@ -259,7 +259,7 @@ namespace UnivaPay
             }
 
             // Test response code
-            Assert.AreEqual(200, HttpCallBack.Response.StatusCode, "Status should be 200");
+            Assert.AreEqual(201, HttpCallBack.Response.StatusCode, "Status should be 201");
 
             // Test headers
             Dictionary<string, string> headers = new Dictionary<string, string>();
@@ -494,7 +494,7 @@ namespace UnivaPay
             }
 
             // Test response code
-            Assert.AreEqual(200, HttpCallBack.Response.StatusCode, "Status should be 200");
+            Assert.AreEqual(201, HttpCallBack.Response.StatusCode, "Status should be 201");
 
             // Test headers
             Dictionary<string, string> headers = new Dictionary<string, string>();

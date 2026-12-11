@@ -30,7 +30,7 @@ ListWebhooksAsync(
     int? limit = 10,
     Guid? cursor = null,
     Models.CursorDirectionQuery? cursorDirection = Models.CursorDirectionQuery.Desc,
-    bool? active = null)
+    Models.WebhookActiveFilter? active = Models.WebhookActiveFilter.Active)
 ```
 
 ## Authentication
@@ -45,7 +45,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 | `limit` | `int?` | Query, Optional | Maximum number of resources to return in one page.<br><br>**Default**: `10`<br><br>**Constraints**: `<= 100` |
 | `cursor` | `Guid?` | Query, Optional | Cursor pointing to the resource after which pagination should continue. |
 | `cursorDirection` | [`CursorDirectionQuery?`](../../doc/models/cursor-direction-query.md) | Query, Optional | Pagination direction relative to the supplied cursor.<br><br>**Default**: `CursorDirectionQuery.desc` |
-| `active` | `bool?` | Query, Optional | Filter by active status. |
+| `active` | [`WebhookActiveFilter?`](../../doc/models/webhook-active-filter.md) | Query, Optional | Filter by active status.<br><br>**Default**: `WebhookActiveFilter.active` |
 
 ## Response Type
 
@@ -60,7 +60,7 @@ Guid storeId = new Guid("0cab399b-5621-425b-993b-f8507eba1e78");
 int? limit = 10;
 Guid? cursor = new Guid("3541d4fa-596d-428e-8a36-f274e1b3d505");
 CursorDirectionQuery? cursorDirection = CursorDirectionQuery.Asc;
-bool? active = true;
+WebhookActiveFilter? active = WebhookActiveFilter.Active;
 try
 {
     ApiResponse<WebhookList> result = await webhooksApi.ListWebhooksAsync(

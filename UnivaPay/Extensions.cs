@@ -2651,7 +2651,7 @@ namespace UnivaPay
             int? limit = 10,
             Guid? cursor = null,
             Models.CursorDirectionQuery? cursorDirection = Models.CursorDirectionQuery.Desc,
-            bool? active = null)
+            Models.WebhookActiveFilter? active = null)
         {
             var storeId = RequireStoreId(
                 client,
@@ -2672,7 +2672,7 @@ namespace UnivaPay
             int? limit = 10,
             Guid? cursor = null,
             Models.CursorDirectionQuery? cursorDirection = Models.CursorDirectionQuery.Desc,
-            bool? active = null,
+            Models.WebhookActiveFilter? active = null,
             CancellationToken cancellationToken = default)
         {
             var storeId = RequireStoreId(

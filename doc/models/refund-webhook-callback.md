@@ -14,8 +14,8 @@ Webhook envelope whose `data` payload is a Refund resource.
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Event` | [`RefundEvent?`](../../doc/models/refund-event.md) | Optional | Event type discriminator — always `refund_finished` for this callback. |
-| `Id` | `Guid` | Required | Unique ID of this webhook delivery. |
-| `CreatedOn` | `DateTime` | Required | Timestamp when the event was fired. |
+| `Id` | `Guid?` | Optional | Unique ID of this webhook delivery. |
+| `CreatedOn` | `DateTime?` | Optional | Timestamp when the event was fired. |
 | `Data` | [`Refund`](../../doc/models/refund.md) | Optional | Represents a refund issued against a charge. |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 
@@ -24,14 +24,15 @@ Webhook envelope whose `data` payload is a Refund resource.
 ```csharp
 using System.Globalization;
 using UnivaPay.Models;
+using UnivaPay.Models.Containers;
 
 RefundWebhookCallback refundWebhookCallback = new RefundWebhookCallback
 {
+    MEvent = RefundEvent.RefundFinished,
     Id = new Guid("11ef0000-0000-4000-8000-000000000001"),
     CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
         provider: CultureInfo.InvariantCulture,
         DateTimeStyles.RoundtripKind),
-    MEvent = RefundEvent.RefundFinished,
     Data = new Refund
     {
         Id = new Guid("b4d9fea9-c9b3-4e76-a25d-b61f7e4821b6"),
@@ -46,7 +47,7 @@ RefundWebhookCallback refundWebhookCallback = new RefundWebhookCallback
         Error = null,
         Metadata = new GenericMetadata
         {
-            OrderId = "order_12345",
+            OrderId = GenericMetadataValue.FromString("order_12345"),
         },
         Mode = ChargeMode.Live,
         CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",

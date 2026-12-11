@@ -18,8 +18,9 @@ Represents a cancellation request for a charge.
 | `StoreId` | `Guid?` | Optional | ID of the store. |
 | `Status` | [`CancelStatus?`](../../doc/models/cancel-status.md) | Optional | Current status of the cancel operation. |
 | `Error` | [`PaymentError`](../../doc/models/payment-error.md) | Optional | Payment error details, or null if successful. |
-| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata. |
+| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `Mode` | [`ChargeMode?`](../../doc/models/charge-mode.md) | Optional | Charge Mode schema. |
+| `Reason` | [`CancelReason?`](../../doc/models/cancel-reason.md) | Optional | Reason for the cancel, or `null` when none is recorded. Cancels created through the API have no reason. |
 | `CreatedOn` | `DateTime?` | Optional | Timestamp when the cancel was created. |
 | `UpdatedOn` | `DateTime?` | Optional | Timestamp when the cancel was last updated. |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
@@ -47,12 +48,13 @@ Cancel cancel = new Cancel
     },
     Metadata = new GenericMetadata
     {
-        OrderId = "12345",
-        UnivapayName = "univapay-name8",
-        UnivapayPhoneNumber = "univapay-phone-number2",
+        OrderId = GenericMetadataValue.FromString("12345"),
+        UnivapayName = GenericMetadataValue.FromString("String9"),
+        UnivapayPhoneNumber = GenericMetadataValue.FromString("String3"),
         ["exampleAdditionalProperty"] = GenericMetadataValue.FromString("String4"),
     },
     Mode = ChargeMode.Live,
+    Reason = CancelReason.Expired,
     CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
         provider: CultureInfo.InvariantCulture,
         DateTimeStyles.RoundtripKind),

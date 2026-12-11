@@ -43,7 +43,7 @@ namespace UnivaPay.Models
             set => additionalProperties.SetValue(key, value, propertyName);
         }
 
-        private Models.IssuerTokenPayload payload;
+        private object payload;
         private Dictionary<string, bool> shouldSerialize = new Dictionary<string, bool>
         {
             { "payload", false },
@@ -71,7 +71,7 @@ namespace UnivaPay.Models
             string issuerToken,
             string callMethod,
             string contentType,
-            Models.IssuerTokenPayload payload = null)
+            object payload = null)
         {
             this.additionalProperties = new Dictionary<string, JToken>();
             this.propertyName = this.GetPropertyNames();
@@ -108,7 +108,7 @@ namespace UnivaPay.Models
         /// Key-value pairs required to complete the payment action, or null if not applicable. Used when `call_method` is `http_post`. When present, this JSON must be converted by the client to match the expected `content_type` (e.g., transformed into an `application/x-www-form-urlencoded` string) before sending the POST request.
         /// </summary>
         [JsonProperty("payload")]
-        public Models.IssuerTokenPayload Payload
+        public object Payload
         {
             get
             {

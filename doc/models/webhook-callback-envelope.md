@@ -13,9 +13,9 @@ Common wrapper POSTed to your webhook URL for every event. The `data` field cont
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `Id` | `Guid` | Required | Unique ID of this webhook delivery. |
+| `Id` | `Guid?` | Optional | Unique ID of this webhook delivery. |
 | `Event` | [`WebhookTrigger`](../../doc/models/webhook-trigger.md) | Required | Event type that triggers a webhook notification. |
-| `CreatedOn` | `DateTime` | Required | Timestamp when the event was fired. |
+| `CreatedOn` | `DateTime?` | Optional | Timestamp when the event was fired. |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 
 ## Example
@@ -27,8 +27,8 @@ using UnivaPay.Utilities;
 
 WebhookCallbackEnvelope webhookCallbackEnvelope = new WebhookCallbackEnvelope
 {
-    Id = new Guid("11ef0000-0000-4000-8000-000000000001"),
     MEvent = WebhookTrigger.ChargeFinished,
+    Id = new Guid("11ef0000-0000-4000-8000-000000000001"),
     CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
         provider: CultureInfo.InvariantCulture,
         DateTimeStyles.RoundtripKind),

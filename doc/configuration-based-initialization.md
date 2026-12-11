@@ -17,8 +17,8 @@ The `Builder.FromConfiguration` method reads values from the provided configurat
 
 ```csharp
 using UnivaPay;
+using UnivaPay.Authentication;
 using Microsoft.Extensions.Configuration;
-using Environment = UnivaPay.Environment;
 
 namespace ConsoleApp;
 
@@ -28,13 +28,18 @@ var configuration = new ConfigurationBuilder()
     .AddEnvironmentVariables() // [optional] read environment variables
     .Build();
 
-// Instantiate your SDK builder and configure it from IConfiguration with overrides
+// Instantiate your SDK builder, configure it from IConfiguration and provide credentials in code
 var client = UnivapayClientSdkClient.Builder
     .FromConfiguration(configuration.GetSection("UnivapayClientSdk"))
-    .Environment(Environment.Production)
-    .HttpClientConfig(c => c.Timeout(TimeSpan.FromSeconds(60)))
+    .BearerAuthCredentials(
+        new BearerAuthModel.Builder(
+            "AccessToken"
+        )
+        .Build())
     .Build();
 ```
+
+Authentication credentials are left out of the example configuration file below. Keep credentials out of `.env` and configuration files that are committed to source control or shipped with your application, and load them at runtime from a secret manager or your hosting platform's environment instead. Pass them to the builder returned by `FromConfiguration`, as shown above.
 
 ## Example Configuration File
 
@@ -44,9 +49,6 @@ var client = UnivapayClientSdkClient.Builder
     "Environment": "production",
     "BaseUrl": "baseUrl",
     "DirectDebitBaseUrl": "directDebitBaseUrl",
-    "BearerAuthCredentials": {
-      "AccessToken": "accessToken",
-    },
     "LoggingConfig": {
       "LogLevel": "Debug",
       "MaskSensitiveHeaders": true,
@@ -97,8 +99,6 @@ var client = UnivapayClientSdkClient.Builder
         "Address": "http://localhost:3000",
         "Port": 8080,
         "Tunnel": false,
-        "User": "username",
-        "Pass": "password",
       }
     }
   }

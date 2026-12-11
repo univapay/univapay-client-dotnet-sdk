@@ -46,9 +46,11 @@ namespace UnivaPay.Models
         }
 
         private Models.PaymentError error;
+        private Models.CancelReason? reason;
         private Dictionary<string, bool> shouldSerialize = new Dictionary<string, bool>
         {
             { "error", false },
+            { "reason", false },
         };
 
         /// <summary>
@@ -70,6 +72,7 @@ namespace UnivaPay.Models
         /// <param name="error">error.</param>
         /// <param name="metadata">metadata.</param>
         /// <param name="mode">mode.</param>
+        /// <param name="reason">reason.</param>
         /// <param name="createdOn">created_on.</param>
         /// <param name="updatedOn">updated_on.</param>
         public Cancel(
@@ -80,6 +83,7 @@ namespace UnivaPay.Models
             Models.PaymentError error = null,
             Models.GenericMetadata metadata = null,
             Models.ChargeMode? mode = null,
+            Models.CancelReason? reason = null,
             DateTime? createdOn = null,
             DateTime? updatedOn = null)
         {
@@ -96,6 +100,11 @@ namespace UnivaPay.Models
             }
             this.Metadata = metadata;
             this.Mode = mode;
+
+            if (reason != null)
+            {
+                this.Reason = reason;
+            }
             this.CreatedOn = createdOn;
             this.UpdatedOn = updatedOn;
         }
@@ -143,7 +152,7 @@ namespace UnivaPay.Models
         }
 
         /// <summary>
-        /// A free-form dictionary for custom metadata.
+        /// A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`.
         /// </summary>
         [JsonProperty("metadata", NullValueHandling = NullValueHandling.Ignore)]
         public Models.GenericMetadata Metadata { get; set; }
@@ -153,6 +162,24 @@ namespace UnivaPay.Models
         /// </summary>
         [JsonProperty("mode", NullValueHandling = NullValueHandling.Ignore)]
         public Models.ChargeMode? Mode { get; set; }
+
+        /// <summary>
+        /// Reason for the cancel, or `null` when none is recorded. Cancels created through the API have no reason.
+        /// </summary>
+        [JsonProperty("reason")]
+        public Models.CancelReason? Reason
+        {
+            get
+            {
+                return this.reason;
+            }
+
+            set
+            {
+                this.shouldSerialize["reason"] = true;
+                this.reason = value;
+            }
+        }
 
         /// <summary>
         /// Timestamp when the cancel was created.
@@ -183,6 +210,13 @@ namespace UnivaPay.Models
         {
             this.shouldSerialize["error"] = false;
         }
+        /// <summary>
+        /// Marks the field to not be serialized.
+        /// </summary>
+        public void UnsetReason()
+        {
+            this.shouldSerialize["reason"] = false;
+        }
 
         /// <summary>
         /// Checks if the field should be serialized or not.
@@ -191,6 +225,15 @@ namespace UnivaPay.Models
         public bool ShouldSerializeError()
         {
             return this.shouldSerialize["error"];
+        }
+
+        /// <summary>
+        /// Checks if the field should be serialized or not.
+        /// </summary>
+        /// <returns>A boolean weather the field should be serialized or not.</returns>
+        public bool ShouldSerializeReason()
+        {
+            return this.shouldSerialize["reason"];
         }
 
         /// <summary>
@@ -206,6 +249,7 @@ namespace UnivaPay.Models
             toStringOutput.Add($"Error = {(this.Error == null ? "null" : this.Error.ToString())}");
             toStringOutput.Add($"Metadata = {(this.Metadata == null ? "null" : this.Metadata.ToString())}");
             toStringOutput.Add($"Mode = {(this.Mode == null ? "null" : this.Mode.ToString())}");
+            toStringOutput.Add($"Reason = {(this.Reason == null ? "null" : this.Reason.ToString())}");
             toStringOutput.Add($"CreatedOn = {(this.CreatedOn == null ? "null" : this.CreatedOn.ToString())}");
             toStringOutput.Add($"UpdatedOn = {(this.UpdatedOn == null ? "null" : this.UpdatedOn.ToString())}");
 

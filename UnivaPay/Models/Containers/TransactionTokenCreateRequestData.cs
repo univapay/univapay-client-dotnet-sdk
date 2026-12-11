@@ -19,7 +19,6 @@ namespace UnivaPay.Models.Containers
             typeof(TokenCreateKonbiniDataCase),
             typeof(TokenCreateOnlineDataCase),
             typeof(TokenCreateBankTransferDataCase),
-            typeof(TokenCreatePaidyDataCase),
             typeof(TokenCreateQrScanDataCase),
             typeof(TokenCreateQrMerchantDataCase)
         },
@@ -72,17 +71,6 @@ namespace UnivaPay.Models.Containers
         }
 
         /// <summary>
-        /// This is TokenCreatePaidyData case.
-        /// </summary>
-        /// <returns>
-        /// The TransactionTokenCreateRequestData instance, wrapping the provided TokenCreatePaidyData value.
-        /// </returns>
-        public static TransactionTokenCreateRequestData FromTokenCreatePaidyData(TokenCreatePaidyData tokenCreatePaidyData)
-        {
-            return new TokenCreatePaidyDataCase().Set(tokenCreatePaidyData);
-        }
-
-        /// <summary>
         /// This is TokenCreateQrScanData case.
         /// </summary>
         /// <returns>
@@ -117,7 +105,6 @@ namespace UnivaPay.Models.Containers
             Func<TokenCreateKonbiniData, T> tokenCreateKonbiniData,
             Func<TokenCreateOnlineData, T> tokenCreateOnlineData,
             Func<TokenCreateBankTransferData, T> tokenCreateBankTransferData,
-            Func<TokenCreatePaidyData, T> tokenCreatePaidyData,
             Func<TokenCreateQrScanData, T> tokenCreateQrScanData,
             Func<TokenCreateQrMerchantData, T> tokenCreateQrMerchantData);
 
@@ -135,10 +122,9 @@ namespace UnivaPay.Models.Containers
             Func<TokenCreateKonbiniData, T> tokenCreateKonbiniData = null,
             Func<TokenCreateOnlineData, T> tokenCreateOnlineData = null,
             Func<TokenCreateBankTransferData, T> tokenCreateBankTransferData = null,
-            Func<TokenCreatePaidyData, T> tokenCreatePaidyData = null,
             Func<TokenCreateQrScanData, T> tokenCreateQrScanData = null,
             Func<TokenCreateQrMerchantData, T> tokenCreateQrMerchantData = null) =>
-                Match(tokenCreateCardData, tokenCreateKonbiniData, tokenCreateOnlineData, tokenCreateBankTransferData, tokenCreatePaidyData, tokenCreateQrScanData, tokenCreateQrMerchantData);
+                Match(tokenCreateCardData, tokenCreateKonbiniData, tokenCreateOnlineData, tokenCreateBankTransferData, tokenCreateQrScanData, tokenCreateQrMerchantData);
 
         [JsonConverter(typeof(UnionTypeCaseConverter<TokenCreateCardDataCase, TokenCreateCardData>))]
         private sealed class TokenCreateCardDataCase : TransactionTokenCreateRequestData, ICaseValue<TokenCreateCardDataCase, TokenCreateCardData>
@@ -150,7 +136,6 @@ namespace UnivaPay.Models.Containers
                 Func<TokenCreateKonbiniData, T> tokenCreateKonbiniData,
                 Func<TokenCreateOnlineData, T> tokenCreateOnlineData,
                 Func<TokenCreateBankTransferData, T> tokenCreateBankTransferData,
-                Func<TokenCreatePaidyData, T> tokenCreatePaidyData,
                 Func<TokenCreateQrScanData, T> tokenCreateQrScanData,
                 Func<TokenCreateQrMerchantData, T> tokenCreateQrMerchantData) =>
                    tokenCreateCardData != null ? tokenCreateCardData(Value) : default;
@@ -182,7 +167,6 @@ namespace UnivaPay.Models.Containers
                 Func<TokenCreateKonbiniData, T> tokenCreateKonbiniData,
                 Func<TokenCreateOnlineData, T> tokenCreateOnlineData,
                 Func<TokenCreateBankTransferData, T> tokenCreateBankTransferData,
-                Func<TokenCreatePaidyData, T> tokenCreatePaidyData,
                 Func<TokenCreateQrScanData, T> tokenCreateQrScanData,
                 Func<TokenCreateQrMerchantData, T> tokenCreateQrMerchantData) =>
                    tokenCreateKonbiniData != null ? tokenCreateKonbiniData(Value) : default;
@@ -214,7 +198,6 @@ namespace UnivaPay.Models.Containers
                 Func<TokenCreateKonbiniData, T> tokenCreateKonbiniData,
                 Func<TokenCreateOnlineData, T> tokenCreateOnlineData,
                 Func<TokenCreateBankTransferData, T> tokenCreateBankTransferData,
-                Func<TokenCreatePaidyData, T> tokenCreatePaidyData,
                 Func<TokenCreateQrScanData, T> tokenCreateQrScanData,
                 Func<TokenCreateQrMerchantData, T> tokenCreateQrMerchantData) =>
                    tokenCreateOnlineData != null ? tokenCreateOnlineData(Value) : default;
@@ -246,7 +229,6 @@ namespace UnivaPay.Models.Containers
                 Func<TokenCreateKonbiniData, T> tokenCreateKonbiniData,
                 Func<TokenCreateOnlineData, T> tokenCreateOnlineData,
                 Func<TokenCreateBankTransferData, T> tokenCreateBankTransferData,
-                Func<TokenCreatePaidyData, T> tokenCreatePaidyData,
                 Func<TokenCreateQrScanData, T> tokenCreateQrScanData,
                 Func<TokenCreateQrMerchantData, T> tokenCreateQrMerchantData) =>
                    tokenCreateBankTransferData != null ? tokenCreateBankTransferData(Value) : default;
@@ -268,38 +250,6 @@ namespace UnivaPay.Models.Containers
             }
         }
 
-        [JsonConverter(typeof(UnionTypeCaseConverter<TokenCreatePaidyDataCase, TokenCreatePaidyData>))]
-        private sealed class TokenCreatePaidyDataCase : TransactionTokenCreateRequestData, ICaseValue<TokenCreatePaidyDataCase, TokenCreatePaidyData>
-        {
-            public TokenCreatePaidyData Value;
-
-            public override T Match<T>(
-                Func<TokenCreateCardData, T> tokenCreateCardData,
-                Func<TokenCreateKonbiniData, T> tokenCreateKonbiniData,
-                Func<TokenCreateOnlineData, T> tokenCreateOnlineData,
-                Func<TokenCreateBankTransferData, T> tokenCreateBankTransferData,
-                Func<TokenCreatePaidyData, T> tokenCreatePaidyData,
-                Func<TokenCreateQrScanData, T> tokenCreateQrScanData,
-                Func<TokenCreateQrMerchantData, T> tokenCreateQrMerchantData) =>
-                   tokenCreatePaidyData != null ? tokenCreatePaidyData(Value) : default;
-
-            public TokenCreatePaidyDataCase Set(TokenCreatePaidyData value)
-            {
-                Value = value;
-                return this;
-            }
-
-            public TokenCreatePaidyData Get()
-            {
-                return Value;
-            }
-
-            public override string ToString()
-            {
-                return Value?.ToString();
-            }
-        }
-
         [JsonConverter(typeof(UnionTypeCaseConverter<TokenCreateQrScanDataCase, TokenCreateQrScanData>))]
         private sealed class TokenCreateQrScanDataCase : TransactionTokenCreateRequestData, ICaseValue<TokenCreateQrScanDataCase, TokenCreateQrScanData>
         {
@@ -310,7 +260,6 @@ namespace UnivaPay.Models.Containers
                 Func<TokenCreateKonbiniData, T> tokenCreateKonbiniData,
                 Func<TokenCreateOnlineData, T> tokenCreateOnlineData,
                 Func<TokenCreateBankTransferData, T> tokenCreateBankTransferData,
-                Func<TokenCreatePaidyData, T> tokenCreatePaidyData,
                 Func<TokenCreateQrScanData, T> tokenCreateQrScanData,
                 Func<TokenCreateQrMerchantData, T> tokenCreateQrMerchantData) =>
                    tokenCreateQrScanData != null ? tokenCreateQrScanData(Value) : default;
@@ -342,7 +291,6 @@ namespace UnivaPay.Models.Containers
                 Func<TokenCreateKonbiniData, T> tokenCreateKonbiniData,
                 Func<TokenCreateOnlineData, T> tokenCreateOnlineData,
                 Func<TokenCreateBankTransferData, T> tokenCreateBankTransferData,
-                Func<TokenCreatePaidyData, T> tokenCreatePaidyData,
                 Func<TokenCreateQrScanData, T> tokenCreateQrScanData,
                 Func<TokenCreateQrMerchantData, T> tokenCreateQrMerchantData) =>
                    tokenCreateQrMerchantData != null ? tokenCreateQrMerchantData(Value) : default;

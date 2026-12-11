@@ -39,7 +39,7 @@ namespace UnivaPay.Apis
                 int? limit = 10,
                 Guid? cursor = null,
                 Models.CursorDirectionQuery? cursorDirection = Models.CursorDirectionQuery.Desc,
-                bool? active = null)
+                Models.WebhookActiveFilter? active = Models.WebhookActiveFilter.Active)
             => CoreHelper.RunTask(ListWebhooksAsync(storeId, limit, cursor, cursorDirection, active));
 
         /// <summary>
@@ -57,7 +57,7 @@ namespace UnivaPay.Apis
                 int? limit = 10,
                 Guid? cursor = null,
                 Models.CursorDirectionQuery? cursorDirection = Models.CursorDirectionQuery.Desc,
-                bool? active = null,
+                Models.WebhookActiveFilter? active = Models.WebhookActiveFilter.Active,
                 CancellationToken cancellationToken = default)
             => await CreateApiCall<Models.WebhookList>()
               .RequestBuilder(requestBuilder => requestBuilder
@@ -68,7 +68,7 @@ namespace UnivaPay.Apis
                       .Query(query => query.Setup("limit", limit ?? 10))
                       .Query(query => query.Setup("cursor", cursor))
                       .Query(query => query.Setup("cursor_direction", (cursorDirection.HasValue) ? CoreHelper.JsonSerialize(cursorDirection.Value).Trim('\"') : "desc"))
-                      .Query(query => query.Setup("active", active))))
+                      .Query(query => query.Setup("active", (active.HasValue) ? CoreHelper.JsonSerialize(active.Value).Trim('\"') : "active"))))
               .ResponseHandler(responseHandler => responseHandler
                   .ErrorCase("401", CreateErrorCase("HTTP 401 Unauthorized: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
                   .ErrorCase("404", CreateErrorCase("HTTP 404 Not Found: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))

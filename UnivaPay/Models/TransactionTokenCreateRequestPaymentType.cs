@@ -50,12 +50,6 @@ namespace UnivaPay.Models
         /// QrMerchant.
         /// </summary>
         [EnumMember(Value = "qr_merchant")]
-        QrMerchant,
-
-        /// <summary>
-        /// Paidy.
-        /// </summary>
-        [EnumMember(Value = "paidy")]
-        Paidy
+        QrMerchant
     }
 }
