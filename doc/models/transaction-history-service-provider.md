@@ -19,14 +19,6 @@ The processor or service provider that handled the payment.
 | `Alipay` |
 | `WeChat` |
 | `Docomo` |
-| `Mercari` |
-| `Au` |
-| `Rakuten` |
-| `Bartong` |
-| `Jkopay` |
-| `GinkoPay` |
-| `AeonPay` |
-| `Eromnet` |
 | `Test` |
 
 ## Example
@@ -34,6 +26,6 @@ The processor or service provider that handled the payment.
 ```csharp
 using UnivaPay.Models;
 
-TransactionHistoryServiceProvider transactionHistoryServiceProvider = TransactionHistoryServiceProvider.Mercari;
+TransactionHistoryServiceProvider transactionHistoryServiceProvider = TransactionHistoryServiceProvider.BankTransfer;
 ```
 

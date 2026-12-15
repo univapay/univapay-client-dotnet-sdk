@@ -45,13 +45,6 @@ namespace UnivaPay.Models
         TokenCvvAuthUpdated,
 
         /// <summary>
-        ///`token_cvv_auth_check_updated` event.
-        /// TokenCvvAuthCheckUpdated.
-        /// </summary>
-        [EnumMember(Value = "token_cvv_auth_check_updated")]
-        TokenCvvAuthCheckUpdated,
-
-        /// <summary>
         ///`token_replaced` event.
         /// TokenReplaced.
         /// </summary>
@@ -85,13 +78,6 @@ namespace UnivaPay.Models
         /// </summary>
         [EnumMember(Value = "cancel_finished")]
         CancelFinished,
-
-        /// <summary>
-        ///`customs_declaration_finished` event.
-        /// CustomsDeclarationFinished.
-        /// </summary>
-        [EnumMember(Value = "customs_declaration_finished")]
-        CustomsDeclarationFinished,
 
         /// <summary>
         ///`recurring_token_deleted` event.

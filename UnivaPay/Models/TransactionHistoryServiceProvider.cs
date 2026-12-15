@@ -65,54 +65,6 @@ namespace UnivaPay.Models
         Docomo,
 
         /// <summary>
-        /// Mercari.
-        /// </summary>
-        [EnumMember(Value = "mercari")]
-        Mercari,
-
-        /// <summary>
-        /// Au.
-        /// </summary>
-        [EnumMember(Value = "au")]
-        Au,
-
-        /// <summary>
-        /// Rakuten.
-        /// </summary>
-        [EnumMember(Value = "rakuten")]
-        Rakuten,
-
-        /// <summary>
-        /// Bartong.
-        /// </summary>
-        [EnumMember(Value = "bartong")]
-        Bartong,
-
-        /// <summary>
-        /// Jkopay.
-        /// </summary>
-        [EnumMember(Value = "jkopay")]
-        Jkopay,
-
-        /// <summary>
-        /// GinkoPay.
-        /// </summary>
-        [EnumMember(Value = "ginko_pay")]
-        GinkoPay,
-
-        /// <summary>
-        /// AeonPay.
-        /// </summary>
-        [EnumMember(Value = "aeon_pay")]
-        AeonPay,
-
-        /// <summary>
-        /// Eromnet.
-        /// </summary>
-        [EnumMember(Value = "eromnet")]
-        Eromnet,
-
-        /// <summary>
         /// Test.
         /// </summary>
         [EnumMember(Value = "test")]

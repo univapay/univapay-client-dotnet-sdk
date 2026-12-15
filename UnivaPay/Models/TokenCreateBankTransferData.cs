@@ -59,19 +59,16 @@ namespace UnivaPay.Models
         /// <param name="brand">brand.</param>
         /// <param name="expirationPeriod">expiration_period.</param>
         /// <param name="expirationTimeShift">expiration_time_shift.</param>
-        /// <param name="name">name.</param>
         public TokenCreateBankTransferData(
             string brand,
             string expirationPeriod = null,
-            string expirationTimeShift = null,
-            string name = null)
+            string expirationTimeShift = null)
         {
             this.additionalProperties = new Dictionary<string, JToken>();
             this.propertyName = this.GetPropertyNames();
             this.Brand = brand;
             this.ExpirationPeriod = expirationPeriod;
             this.ExpirationTimeShift = expirationTimeShift;
-            this.Name = name;
         }
 
         /// <summary>
@@ -96,13 +93,6 @@ namespace UnivaPay.Models
         [JsonProperty("expiration_time_shift", NullValueHandling = NullValueHandling.Ignore)]
         public string ExpirationTimeShift { get; set; }
 
-        /// <summary>
-        /// The name of the customer initiating the transfer.
-        /// </summary>
-        [JsonConverter(typeof(JsonStringConverter))]
-        [JsonProperty("name", NullValueHandling = NullValueHandling.Ignore)]
-        public string Name { get; set; }
-
         /// <inheritdoc/>
         public override string ToString()
         {
@@ -120,7 +110,6 @@ namespace UnivaPay.Models
             toStringOutput.Add($"Brand = {this.Brand ?? "null"}");
             toStringOutput.Add($"ExpirationPeriod = {this.ExpirationPeriod ?? "null"}");
             toStringOutput.Add($"ExpirationTimeShift = {this.ExpirationTimeShift ?? "null"}");
-            toStringOutput.Add($"Name = {this.Name ?? "null"}");
 
             additionalProperties?
                 .Select(kvp => $"[{kvp.Key}] = {kvp.Value.ToString(Formatting.None)}")

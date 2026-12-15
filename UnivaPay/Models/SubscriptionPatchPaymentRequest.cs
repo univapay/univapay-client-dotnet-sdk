@@ -5,7 +5,6 @@
 // </copyright>
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -64,19 +63,16 @@ namespace UnivaPay.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="SubscriptionPatchPaymentRequest"/> class.
         /// </summary>
-        /// <param name="dueDate">due_date.</param>
         /// <param name="isPaid">is_paid.</param>
         /// <param name="terminateWithStatus">terminate_with_status.</param>
         /// <param name="retryInterval">retry_interval.</param>
         public SubscriptionPatchPaymentRequest(
-            DateTime? dueDate = null,
             bool? isPaid = null,
             Models.SubscriptionTerminateWithStatus? terminateWithStatus = null,
             string retryInterval = null)
         {
             this.additionalProperties = new Dictionary<string, JToken>();
             this.propertyName = this.GetPropertyNames();
-            this.DueDate = dueDate;
             this.IsPaid = isPaid;
 
             if (terminateWithStatus != null)
@@ -89,13 +85,6 @@ namespace UnivaPay.Models
                 this.RetryInterval = retryInterval;
             }
         }
-
-        /// <summary>
-        /// New due date for this payment (YYYY-MM-DD).  Only available to merchants with permission to edit payment dates.
-        /// </summary>
-        [JsonConverter(typeof(CustomDateTimeConverter), "yyyy'-'MM'-'dd")]
-        [JsonProperty("due_date", NullValueHandling = NullValueHandling.Ignore)]
-        public DateTime? DueDate { get; set; }
 
         /// <summary>
         /// Mark this payment as paid. Setting to `true` will trigger scheduling  of the next payment in the cycle.
@@ -186,7 +175,6 @@ namespace UnivaPay.Models
         /// <param name="toStringOutput">List of strings.</param>
         protected void ToString(List<string> toStringOutput)
         {
-            toStringOutput.Add($"DueDate = {(this.DueDate == null ? "null" : this.DueDate.ToString())}");
             toStringOutput.Add($"IsPaid = {(this.IsPaid == null ? "null" : this.IsPaid.ToString())}");
             toStringOutput.Add($"TerminateWithStatus = {(this.TerminateWithStatus == null ? "null" : this.TerminateWithStatus.ToString())}");
             toStringOutput.Add($"RetryInterval = {this.RetryInterval ?? "null"}");

@@ -35,7 +35,7 @@ namespace UnivaPay.Apis
         /// <param name="to">Optional parameter: Show rows created on or before this date. Accepts epoch-millis or an ISO-8601 date-time. Must not be earlier than `from`..</param>
         /// <param name="status">Optional parameter: Filter by status. Accepts any charge or refund status value..</param>
         /// <param name="type">Optional parameter: Filter by row type..</param>
-        /// <param name="search">Optional parameter: Free-text search across cardholder/customer name and email. Wrap a value in quotes (`"first last"`) for an exact-phrase match; an unquoted value matches partially..</param>
+        /// <param name="search">Optional parameter: Free-text search. An email address matches the customer email exactly, a 4-digit value matches the card's last four digits, and a `yyyy-MM` value matches the card expiration. Any other value matches the charge or refund ID (full UUID or last 6 characters), the charge ID of a refund, metadata, and the cardholder or customer name. Wrap a name in quotes (`"first last"`) for an exact match; an unquoted name matches partially..</param>
         /// <param name="email">Optional parameter: Filter by email address..</param>
         /// <param name="id">Optional parameter: Filter by exact charge or refund ID..</param>
         /// <param name="metadata">Optional parameter: Filter by metadata..</param>
@@ -94,7 +94,7 @@ namespace UnivaPay.Apis
         /// <param name="to">Optional parameter: Show rows created on or before this date. Accepts epoch-millis or an ISO-8601 date-time. Must not be earlier than `from`..</param>
         /// <param name="status">Optional parameter: Filter by status. Accepts any charge or refund status value..</param>
         /// <param name="type">Optional parameter: Filter by row type..</param>
-        /// <param name="search">Optional parameter: Free-text search across cardholder/customer name and email. Wrap a value in quotes (`"first last"`) for an exact-phrase match; an unquoted value matches partially..</param>
+        /// <param name="search">Optional parameter: Free-text search. An email address matches the customer email exactly, a 4-digit value matches the card's last four digits, and a `yyyy-MM` value matches the card expiration. Any other value matches the charge or refund ID (full UUID or last 6 characters), the charge ID of a refund, metadata, and the cardholder or customer name. Wrap a name in quotes (`"first last"`) for an exact match; an unquoted name matches partially..</param>
         /// <param name="email">Optional parameter: Filter by email address..</param>
         /// <param name="id">Optional parameter: Filter by exact charge or refund ID..</param>
         /// <param name="metadata">Optional parameter: Filter by metadata..</param>
@@ -198,7 +198,7 @@ namespace UnivaPay.Apis
         /// <param name="to">Optional parameter: Show rows created on or before this date. Accepts epoch-millis or an ISO-8601 date-time. Must not be earlier than `from`..</param>
         /// <param name="status">Optional parameter: Filter by status. Accepts any charge or refund status value..</param>
         /// <param name="type">Optional parameter: Filter by row type..</param>
-        /// <param name="search">Optional parameter: Free-text search across cardholder/customer name and email. Wrap a value in quotes (`"first last"`) for an exact-phrase match; an unquoted value matches partially..</param>
+        /// <param name="search">Optional parameter: Free-text search. An email address matches the customer email exactly, a 4-digit value matches the card's last four digits, and a `yyyy-MM` value matches the card expiration. Any other value matches the charge or refund ID (full UUID or last 6 characters), the charge ID of a refund, metadata, and the cardholder or customer name. Wrap a name in quotes (`"first last"`) for an exact match; an unquoted name matches partially..</param>
         /// <param name="email">Optional parameter: Filter by email address..</param>
         /// <param name="id">Optional parameter: Filter by exact charge or refund ID..</param>
         /// <param name="metadata">Optional parameter: Filter by metadata..</param>
@@ -259,7 +259,7 @@ namespace UnivaPay.Apis
         /// <param name="to">Optional parameter: Show rows created on or before this date. Accepts epoch-millis or an ISO-8601 date-time. Must not be earlier than `from`..</param>
         /// <param name="status">Optional parameter: Filter by status. Accepts any charge or refund status value..</param>
         /// <param name="type">Optional parameter: Filter by row type..</param>
-        /// <param name="search">Optional parameter: Free-text search across cardholder/customer name and email. Wrap a value in quotes (`"first last"`) for an exact-phrase match; an unquoted value matches partially..</param>
+        /// <param name="search">Optional parameter: Free-text search. An email address matches the customer email exactly, a 4-digit value matches the card's last four digits, and a `yyyy-MM` value matches the card expiration. Any other value matches the charge or refund ID (full UUID or last 6 characters), the charge ID of a refund, metadata, and the cardholder or customer name. Wrap a name in quotes (`"first last"`) for an exact match; an unquoted name matches partially..</param>
         /// <param name="email">Optional parameter: Filter by email address..</param>
         /// <param name="id">Optional parameter: Filter by exact charge or refund ID..</param>
         /// <param name="metadata">Optional parameter: Filter by metadata..</param>

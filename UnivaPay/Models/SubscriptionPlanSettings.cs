@@ -83,7 +83,7 @@ namespace UnivaPay.Models
         public int? FixedCycles { get; set; }
 
         /// <summary>
-        /// Total target amount for fixed_cycle_amount plan.
+        /// Amount charged in each cycle for the fixed_cycle_amount plan. The subscription `amount` is the plan total.
         /// </summary>
         [JsonProperty("fixed_cycle_amount", NullValueHandling = NullValueHandling.Ignore)]
         public int? FixedCycleAmount { get; set; }

@@ -105,7 +105,7 @@ namespace UnivaPay.Models
         }
 
         /// <summary>
-        /// ISO-8601 duration to wait before first recurring charge.
+        /// ISO-8601 interval after which a recurring token can be used again.
         /// </summary>
         [JsonProperty("charge_wait_period")]
         public string ChargeWaitPeriod

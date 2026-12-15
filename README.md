@@ -36,11 +36,11 @@ We will assume that all requests are going to originate from a backend server th
 If you are building with .NET CLI tools then you can also use the following command:
 
 ```bash
-dotnet add package Univapay.ClientSdk --version 1.2.4
+dotnet add package Univapay.ClientSdk --version 1.2.5
 ```
 
 You can also view the package at:
-https://www.nuget.org/packages/Univapay.ClientSdk/1.2.4
+https://www.nuget.org/packages/Univapay.ClientSdk/1.2.5
 
 ## Test the SDK
 
@@ -151,7 +151,6 @@ This API uses the following authentication schemes.
 * [Cancel](doc/events/webhooks/cancel-handler.md)
 * [Subscription](doc/events/webhooks/subscription-handler.md)
 * [Bank-Transfer](doc/events/webhooks/bank-transfer-handler.md)
-* [Customs](doc/events/webhooks/customs-handler.md)
 
 ## SDK Infrastructure
 

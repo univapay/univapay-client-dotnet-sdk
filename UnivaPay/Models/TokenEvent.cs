@@ -45,13 +45,6 @@ namespace UnivaPay.Models
         TokenCvvAuthUpdated,
 
         /// <summary>
-        ///`token_cvv_auth_check_updated` event.
-        /// TokenCvvAuthCheckUpdated.
-        /// </summary>
-        [EnumMember(Value = "token_cvv_auth_check_updated")]
-        TokenCvvAuthCheckUpdated,
-
-        /// <summary>
         ///`token_replaced` event.
         /// TokenReplaced.
         /// </summary>

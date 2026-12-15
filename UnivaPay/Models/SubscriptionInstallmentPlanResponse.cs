@@ -111,7 +111,7 @@ namespace UnivaPay.Models
         }
 
         /// <summary>
-        /// Total target amount for the fixed_cycle_amount plan type, in the smallest currency unit. Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key differs from `subscription_plan`'s singular `fixed_cycle_amount`.
+        /// Amount charged in each cycle for the fixed_cycle_amount plan type, in the smallest currency unit. Present when plan_type is fixed_cycle_amount. Note the plural `fixed_cycles_amount` key differs from `subscription_plan`'s singular `fixed_cycle_amount`.
         /// </summary>
         [JsonProperty("fixed_cycles_amount")]
         public int? FixedCyclesAmount

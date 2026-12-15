@@ -20,7 +20,6 @@ namespace UnivaPay.Events.Webhooks
             typeof(TokenUpdatedCase),
             typeof(TokenThreeDsUpdatedCase),
             typeof(TokenCvvAuthUpdatedCase),
-            typeof(TokenCvvAuthCheckUpdatedCase),
             typeof(TokenReplacedCase),
             typeof(RecurringTokenDeletedCase)
         },
@@ -29,7 +28,6 @@ namespace UnivaPay.Events.Webhooks
             "token_updated",
             "token_three_ds_updated",
             "token_cvv_auth_updated",
-            "token_cvv_auth_check_updated",
             "token_replaced",
             "recurring_token_deleted"
         },
@@ -52,7 +50,6 @@ namespace UnivaPay.Events.Webhooks
             Func<TokenWebhookEvent, T> tokenUpdated,
             Func<TokenWebhookEvent, T> tokenThreeDsUpdated,
             Func<TokenWebhookEvent, T> tokenCvvAuthUpdated,
-            Func<TokenWebhookEvent, T> tokenCvvAuthCheckUpdated,
             Func<TokenWebhookEvent, T> tokenReplaced,
             Func<TokenWebhookEvent, T> recurringTokenDeleted,
             Func<T> unknown);
@@ -71,11 +68,10 @@ namespace UnivaPay.Events.Webhooks
             Func<TokenWebhookEvent, T> tokenUpdated = null,
             Func<TokenWebhookEvent, T> tokenThreeDsUpdated = null,
             Func<TokenWebhookEvent, T> tokenCvvAuthUpdated = null,
-            Func<TokenWebhookEvent, T> tokenCvvAuthCheckUpdated = null,
             Func<TokenWebhookEvent, T> tokenReplaced = null,
             Func<TokenWebhookEvent, T> recurringTokenDeleted = null,
             Func<T> unknown = null) =>
-                Match(tokenCreated, tokenUpdated, tokenThreeDsUpdated, tokenCvvAuthUpdated, tokenCvvAuthCheckUpdated, tokenReplaced, recurringTokenDeleted, unknown);
+                Match(tokenCreated, tokenUpdated, tokenThreeDsUpdated, tokenCvvAuthUpdated, tokenReplaced, recurringTokenDeleted, unknown);
 
         [JsonConverter(typeof(UnionTypeCaseConverter<TokenCreatedCase, TokenWebhookEvent>))]
         private sealed class TokenCreatedCase : TokenParsingResult, ICaseValue<TokenCreatedCase, TokenWebhookEvent>
@@ -87,7 +83,6 @@ namespace UnivaPay.Events.Webhooks
                 Func<TokenWebhookEvent, T> tokenUpdated,
                 Func<TokenWebhookEvent, T> tokenThreeDsUpdated,
                 Func<TokenWebhookEvent, T> tokenCvvAuthUpdated,
-                Func<TokenWebhookEvent, T> tokenCvvAuthCheckUpdated,
                 Func<TokenWebhookEvent, T> tokenReplaced,
                 Func<TokenWebhookEvent, T> recurringTokenDeleted,
                 Func<T> unknown) =>
@@ -120,7 +115,6 @@ namespace UnivaPay.Events.Webhooks
                 Func<TokenWebhookEvent, T> tokenUpdated,
                 Func<TokenWebhookEvent, T> tokenThreeDsUpdated,
                 Func<TokenWebhookEvent, T> tokenCvvAuthUpdated,
-                Func<TokenWebhookEvent, T> tokenCvvAuthCheckUpdated,
                 Func<TokenWebhookEvent, T> tokenReplaced,
                 Func<TokenWebhookEvent, T> recurringTokenDeleted,
                 Func<T> unknown) =>
@@ -153,7 +147,6 @@ namespace UnivaPay.Events.Webhooks
                 Func<TokenWebhookEvent, T> tokenUpdated,
                 Func<TokenWebhookEvent, T> tokenThreeDsUpdated,
                 Func<TokenWebhookEvent, T> tokenCvvAuthUpdated,
-                Func<TokenWebhookEvent, T> tokenCvvAuthCheckUpdated,
                 Func<TokenWebhookEvent, T> tokenReplaced,
                 Func<TokenWebhookEvent, T> recurringTokenDeleted,
                 Func<T> unknown) =>
@@ -186,46 +179,12 @@ namespace UnivaPay.Events.Webhooks
                 Func<TokenWebhookEvent, T> tokenUpdated,
                 Func<TokenWebhookEvent, T> tokenThreeDsUpdated,
                 Func<TokenWebhookEvent, T> tokenCvvAuthUpdated,
-                Func<TokenWebhookEvent, T> tokenCvvAuthCheckUpdated,
                 Func<TokenWebhookEvent, T> tokenReplaced,
                 Func<TokenWebhookEvent, T> recurringTokenDeleted,
                 Func<T> unknown) =>
                    tokenCvvAuthUpdated != null ? tokenCvvAuthUpdated(Value) : default;
 
             public TokenCvvAuthUpdatedCase Set(TokenWebhookEvent value)
-            {
-                Value = value;
-                return this;
-            }
-
-            public TokenWebhookEvent Get()
-            {
-                return Value;
-            }
-
-            public override string ToString()
-            {
-                return Value?.ToString();
-            }
-        }
-
-        [JsonConverter(typeof(UnionTypeCaseConverter<TokenCvvAuthCheckUpdatedCase, TokenWebhookEvent>))]
-        private sealed class TokenCvvAuthCheckUpdatedCase : TokenParsingResult, ICaseValue<TokenCvvAuthCheckUpdatedCase, TokenWebhookEvent>
-        {
-            public TokenWebhookEvent Value;
-
-            public override T Match<T>(
-                Func<TokenWebhookEvent, T> tokenCreated,
-                Func<TokenWebhookEvent, T> tokenUpdated,
-                Func<TokenWebhookEvent, T> tokenThreeDsUpdated,
-                Func<TokenWebhookEvent, T> tokenCvvAuthUpdated,
-                Func<TokenWebhookEvent, T> tokenCvvAuthCheckUpdated,
-                Func<TokenWebhookEvent, T> tokenReplaced,
-                Func<TokenWebhookEvent, T> recurringTokenDeleted,
-                Func<T> unknown) =>
-                   tokenCvvAuthCheckUpdated != null ? tokenCvvAuthCheckUpdated(Value) : default;
-
-            public TokenCvvAuthCheckUpdatedCase Set(TokenWebhookEvent value)
             {
                 Value = value;
                 return this;
@@ -252,7 +211,6 @@ namespace UnivaPay.Events.Webhooks
                 Func<TokenWebhookEvent, T> tokenUpdated,
                 Func<TokenWebhookEvent, T> tokenThreeDsUpdated,
                 Func<TokenWebhookEvent, T> tokenCvvAuthUpdated,
-                Func<TokenWebhookEvent, T> tokenCvvAuthCheckUpdated,
                 Func<TokenWebhookEvent, T> tokenReplaced,
                 Func<TokenWebhookEvent, T> recurringTokenDeleted,
                 Func<T> unknown) =>
@@ -285,7 +243,6 @@ namespace UnivaPay.Events.Webhooks
                 Func<TokenWebhookEvent, T> tokenUpdated,
                 Func<TokenWebhookEvent, T> tokenThreeDsUpdated,
                 Func<TokenWebhookEvent, T> tokenCvvAuthUpdated,
-                Func<TokenWebhookEvent, T> tokenCvvAuthCheckUpdated,
                 Func<TokenWebhookEvent, T> tokenReplaced,
                 Func<TokenWebhookEvent, T> recurringTokenDeleted,
                 Func<T> unknown) =>
@@ -319,7 +276,6 @@ namespace UnivaPay.Events.Webhooks
                 Func<TokenWebhookEvent, T> tokenUpdated,
                 Func<TokenWebhookEvent, T> tokenThreeDsUpdated,
                 Func<TokenWebhookEvent, T> tokenCvvAuthUpdated,
-                Func<TokenWebhookEvent, T> tokenCvvAuthCheckUpdated,
                 Func<TokenWebhookEvent, T> tokenReplaced,
                 Func<TokenWebhookEvent, T> recurringTokenDeleted,
                 Func<T> unknown) =>

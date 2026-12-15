@@ -58,8 +58,6 @@ namespace UnivaPay.Models
         /// </summary>
         /// <param name="transactionTokenId">transaction_token_id.</param>
         /// <param name="amount">amount.</param>
-        /// <param name="period">period.</param>
-        /// <param name="cyclicalPeriod">cyclical_period.</param>
         /// <param name="initialAmount">initial_amount.</param>
         /// <param name="subscriptionPlan">subscription_plan.</param>
         /// <param name="installmentPlan">installment_plan.</param>
@@ -70,8 +68,6 @@ namespace UnivaPay.Models
         public SubscriptionUpdateRequest(
             Guid? transactionTokenId = null,
             int? amount = null,
-            Models.SubscriptionPeriod? period = null,
-            string cyclicalPeriod = null,
             int? initialAmount = null,
             Models.SubscriptionPlanSettings subscriptionPlan = null,
             Models.SubscriptionInstallmentPlan installmentPlan = null,
@@ -84,8 +80,6 @@ namespace UnivaPay.Models
             this.propertyName = this.GetPropertyNames();
             this.TransactionTokenId = transactionTokenId;
             this.Amount = amount;
-            this.Period = period;
-            this.CyclicalPeriod = cyclicalPeriod;
             this.InitialAmount = initialAmount;
             this.SubscriptionPlan = subscriptionPlan;
             this.InstallmentPlan = installmentPlan;
@@ -108,18 +102,6 @@ namespace UnivaPay.Models
         public int? Amount { get; set; }
 
         /// <summary>
-        /// Subscription Period schema.
-        /// </summary>
-        [JsonProperty("period", NullValueHandling = NullValueHandling.Ignore)]
-        public Models.SubscriptionPeriod? Period { get; set; }
-
-        /// <summary>
-        /// ISO-8601 Duration for custom frequency (e.g., P3D, P2M). Cannot be used together with `period`. Only allowed before the subscription's first payment has been paid.
-        /// </summary>
-        [JsonProperty("cyclical_period", NullValueHandling = NullValueHandling.Ignore)]
-        public string CyclicalPeriod { get; set; }
-
-        /// <summary>
         /// Different amount for the first charge. Only allowed while the subscription status is still editable (before it has started) and requires the App Token Secret.
         /// </summary>
         [JsonProperty("initial_amount", NullValueHandling = NullValueHandling.Ignore)]
@@ -138,7 +120,7 @@ namespace UnivaPay.Models
         public Models.SubscriptionInstallmentPlan InstallmentPlan { get; set; }
 
         /// <summary>
-        /// A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`.
+        /// A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`.
         /// </summary>
         [JsonProperty("metadata", NullValueHandling = NullValueHandling.Ignore)]
         public Models.GenericMetadata Metadata { get; set; }
@@ -177,8 +159,6 @@ namespace UnivaPay.Models
         {
             toStringOutput.Add($"TransactionTokenId = {(this.TransactionTokenId == null ? "null" : this.TransactionTokenId.ToString())}");
             toStringOutput.Add($"Amount = {(this.Amount == null ? "null" : this.Amount.ToString())}");
-            toStringOutput.Add($"Period = {(this.Period == null ? "null" : this.Period.ToString())}");
-            toStringOutput.Add($"CyclicalPeriod = {this.CyclicalPeriod ?? "null"}");
             toStringOutput.Add($"InitialAmount = {(this.InitialAmount == null ? "null" : this.InitialAmount.ToString())}");
             toStringOutput.Add($"SubscriptionPlan = {(this.SubscriptionPlan == null ? "null" : this.SubscriptionPlan.ToString())}");
             toStringOutput.Add($"InstallmentPlan = {(this.InstallmentPlan == null ? "null" : this.InstallmentPlan.ToString())}");

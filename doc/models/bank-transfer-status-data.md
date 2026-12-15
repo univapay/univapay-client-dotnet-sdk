@@ -23,8 +23,8 @@ Data payload for `bank_transfer_status_updated` webhook events. Contains the ban
 | `Currency` | `string` | Optional | ISO 4217 currency code. |
 | `Amount` | `int?` | Optional | Total charge amount in minor currency units. |
 | `AmountDifference` | `int?` | Optional | Difference between paid and expected amount (positive = over, negative = under). |
-| `TokenMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
-| `ChargeMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
+| `TokenMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
+| `ChargeMetadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 
 ## Example
@@ -38,18 +38,18 @@ BankTransferStatusData bankTransferStatusData = new BankTransferStatusData
 {
     Id = new Guid("11ef0000-0000-4000-8000-000000000002"),
     ChargeId = new Guid("11ef0000-0000-4000-8000-000000000001"),
-    PaymentStatus = BankTransferPaymentStatus.Exact,
+    PaymentStatus = BankTransferPaymentStatus.Insufficient,
     LatestDepositDate = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
         provider: CultureInfo.InvariantCulture,
         DateTimeStyles.RoundtripKind),
     CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
         provider: CultureInfo.InvariantCulture,
         DateTimeStyles.RoundtripKind),
-    LatestDepositAmount = 1000,
-    Balance = 0,
+    LatestDepositAmount = 600,
+    Balance = 400,
     Currency = "JPY",
     Amount = 1000,
-    AmountDifference = 0,
+    AmountDifference = -400,
     TokenMetadata = new GenericMetadata
     {
         OrderId = GenericMetadataValue.FromString("12345"),

@@ -16,8 +16,6 @@ TransactionTokensApi transactionTokensApi = client.TransactionTokensApi;
 * [Get Transaction Token](../../doc/controllers/transaction-tokens.md#get-transaction-token)
 * [Update Transaction Token](../../doc/controllers/transaction-tokens.md#update-transaction-token)
 * [Delete Transaction Token](../../doc/controllers/transaction-tokens.md#delete-transaction-token)
-* [Enable Token Three Ds](../../doc/controllers/transaction-tokens.md#enable-token-three-ds)
-* [Disable Token Three Ds](../../doc/controllers/transaction-tokens.md#disable-token-three-ds)
 * [Get Token Three Ds Issuer Token](../../doc/controllers/transaction-tokens.md#get-token-three-ds-issuer-token)
 
 
@@ -58,10 +56,10 @@ TransactionTokenCreateRequest body = new TransactionTokenCreateRequest
     Data = TransactionTokenCreateRequestData.FromTokenCreateCardData(
         new TokenCreateCardData
         {
+            Cardholder = "TEST TEST",
             CardNumber = "4242424242424242",
             ExpMonth = "09",
             ExpYear = "26",
-            Cardholder = "TEST TEST",
             Cvv = "123",
             PhoneNumber = new TokenCreatePhoneNumber
             {
@@ -255,7 +253,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 |  --- | --- | --- | --- |
 | `search` | `string` | Query, Optional | Case-insensitive free-text search. |
 | `customerId` | `Guid?` | Query, Optional | Filter by customer ID. |
-| `type` | [`TransactionTokenListType?`](../../doc/models/transaction-token-list-type.md) | Query, Optional | Filter by token type. `one_time` tokens are excluded from listings and cannot be filtered on; filtering to `recurring` requires the App Token Secret. |
+| `type` | [`TransactionTokenListType?`](../../doc/models/transaction-token-list-type.md) | Query, Optional | Filter by token type. `one_time` tokens are excluded from listings and cannot be filtered on. |
 | `mode` | [`ModeQuery?`](../../doc/models/mode-query.md) | Query, Optional | Filter by environment mode. |
 | `active` | [`TransactionTokenActiveFilter?`](../../doc/models/transaction-token-active-filter.md) | Query, Optional | Filter recurring tokens by whether they are still active.<br><br>**Default**: `TransactionTokenActiveFilter.active` |
 | `limit` | `int?` | Query, Optional | Maximum number of resources to return in one page.<br><br>**Default**: `10`<br><br>**Constraints**: `<= 100` |
@@ -402,7 +400,7 @@ This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
 | `storeId` | `Guid` | Template, Required | The unique identifier of the store. |
 | `search` | `string` | Query, Optional | Case-insensitive free-text search. |
 | `customerId` | `Guid?` | Query, Optional | Filter by customer ID. |
-| `type` | [`TransactionTokenListType?`](../../doc/models/transaction-token-list-type.md) | Query, Optional | Filter by token type. `one_time` tokens are excluded from listings and cannot be filtered on; filtering to `recurring` requires the App Token Secret. |
+| `type` | [`TransactionTokenListType?`](../../doc/models/transaction-token-list-type.md) | Query, Optional | Filter by token type. `one_time` tokens are excluded from listings and cannot be filtered on. |
 | `mode` | [`ModeQuery?`](../../doc/models/mode-query.md) | Query, Optional | Filter by environment mode. |
 | `active` | [`TransactionTokenActiveFilter?`](../../doc/models/transaction-token-active-filter.md) | Query, Optional | Filter recurring tokens by whether they are still active.<br><br>**Default**: `TransactionTokenActiveFilter.active` |
 | `limit` | `int?` | Query, Optional | Maximum number of resources to return in one page.<br><br>**Default**: `10`<br><br>**Constraints**: `<= 100` |
@@ -712,7 +710,7 @@ catch (ApiException e)
 While it is technically possible to update a transaction token, this practice is highly discouraged and is maintained solely for legacy reasons.
 **Updating raw card details requires your server environment to be fully PCI DSS compliant.**
 **Recommended Approach:** Instead of updating an existing token, it is best practice to create an entirely new transaction token using Univapay's frontend integrations (**Link Form**, **Widget**, or **Inline Form**). This allows Univapay to securely handle the customer's payment data without it ever touching your servers.
---- **Legacy Usage:** Updates CVV, Address, Email, or Card Details.  *Note: If updating only the CVV to resolve a `RECURRING_USAGE_REQUIRES_CVV` error, the application token secret is not required.*
+--- **Legacy Usage:** Updates the CVV, cardholder name, billing address, phone number, email, or metadata.  *Note: If updating only the CVV to resolve a `RECURRING_USAGE_REQUIRES_CVV` error, the application token secret is not required.*
 
 ```csharp
 UpdateTransactionTokenAsync(
@@ -753,9 +751,6 @@ TransactionTokenUpdateRequest body = new TransactionTokenUpdateRequest
     {
         Cvv = "123",
         Cardholder = "TARO YAMADA",
-        CardNumber = "4000020000000000",
-        ExpMonth = 12,
-        ExpYear = 2099,
         Line1 = "11111",
         Line2 = "222",
         State = "Tokyo",
@@ -967,375 +962,6 @@ catch (ApiException e)
     {
        // TODO: Handle ApiErrorException exception here
     }
-}
-```
-
-## Errors
-
-| HTTP Status Code | Error Description | Exception Class |
-|  --- | --- | --- |
-| 400 | Bad Request (400). The request was invalid or could not be processed.  Common codes: VALIDATION_ERROR, INVALID_TOKEN_TYPE, NOT_SUPPORTED_BY_PROCESSOR. | [`ApiErrorException`](../../doc/models/api-error-exception.md) |
-| 401 | Unauthorized (401). Authentication failed.  Common codes: AUTH_HEADER_MISSING, INVALID_APP_TOKEN, INVALID_CREDENTIALS. | [`ApiErrorException`](../../doc/models/api-error-exception.md) |
-| 403 | Forbidden (403). The request is understood, but access is refused.  This occurs if permissions are insufficient or if a security lock is triggered. | [`ApiErrorException`](../../doc/models/api-error-exception.md) |
-| 404 | Not Found (404). The requested resource (e.g., Store ID or Token ID) does not exist. | [`ApiErrorException`](../../doc/models/api-error-exception.md) |
-| 429 | Too Many Requests (429). Rate limit exceeded. Returns an empty JSON object in this spec. | `ApiException` |
-
-
-# Enable Token Three Ds
-
-Enables 3-D Secure on an existing `recurring` transaction token that was created without it. Only applies to `recurring` tokens; returns an error if 3DS is already enabled. After calling this endpoint, poll the token until `data.three_ds.status` becomes `awaiting`, then use the token 3DS issuer token endpoint to complete authentication.
-
-```csharp
-EnableTokenThreeDsAsync(
-    Guid storeId,
-    Guid id,
-    string idempotencyKey = null,
-    Models.EnableTokenThreeDsRequest body = null)
-```
-
-## Authentication
-
-This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
-
-## Parameters
-
-| Parameter | Type | Tags | Description |
-|  --- | --- | --- | --- |
-| `storeId` | `Guid` | Template, Required | The unique identifier of the store. |
-| `id` | `Guid` | Template, Required | The unique identifier of the resource. |
-| `idempotencyKey` | `string` | Header, Optional | An optional idempotency key to prevent double charges and duplicate operations. We recommend a randomly generated UUID (v4). |
-| `body` | [`EnableTokenThreeDsRequest`](../../doc/models/enable-token-three-ds-request.md) | Body, Optional | Optional request payload. Omit entirely, or omit `redirect_endpoint`, if no redirect is needed. |
-
-## Response Type
-
-**200**: 3DS enabled successfully. Returns the updated token.
-
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `Data` property of this instance returns the response data which is of type TransactionToken.
-
-## Example Usage
-
-```csharp
-Guid storeId = new Guid("0cab399b-5621-425b-993b-f8507eba1e78");
-Guid id = new Guid("c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4");
-EnableTokenThreeDsRequest body = new EnableTokenThreeDsRequest
-{
-    RedirectEndpoint = "https://univapay.com/3ds-redirect",
-};
-
-try
-{
-    ApiResponse<TransactionToken> result = await transactionTokensApi.EnableTokenThreeDsAsync(
-        storeId,
-        id,
-        null,
-        body
-    );
-    result.Data.Match<VoidType>(
-        cardTransactionToken: cardTransactionToken =>
-        {
-            // TODO: handle cardTransactionToken here
-            Console.WriteLine(cardTransactionToken);
-            return null;
-        },
-        konbiniTransactionToken: konbiniTransactionToken =>
-        {
-            // TODO: handle konbiniTransactionToken here
-            Console.WriteLine(konbiniTransactionToken);
-            return null;
-        },
-        onlineTransactionToken: onlineTransactionToken =>
-        {
-            // TODO: handle onlineTransactionToken here
-            Console.WriteLine(onlineTransactionToken);
-            return null;
-        },
-        bankTransferTransactionToken: bankTransferTransactionToken =>
-        {
-            // TODO: handle bankTransferTransactionToken here
-            Console.WriteLine(bankTransferTransactionToken);
-            return null;
-        },
-        paidyTransactionToken: paidyTransactionToken =>
-        {
-            // TODO: handle paidyTransactionToken here
-            Console.WriteLine(paidyTransactionToken);
-            return null;
-        },
-        qrScanTransactionToken: qrScanTransactionToken =>
-        {
-            // TODO: handle qrScanTransactionToken here
-            Console.WriteLine(qrScanTransactionToken);
-            return null;
-        },
-        qrMerchantTransactionToken: qrMerchantTransactionToken =>
-        {
-            // TODO: handle qrMerchantTransactionToken here
-            Console.WriteLine(qrMerchantTransactionToken);
-            return null;
-        });
-}
-catch (ApiException e)
-{
-    Console.WriteLine(e.Message);
-    if (e is ApiErrorException)
-    {
-       // TODO: Handle ApiErrorException exception here
-    }
-}
-```
-
-## Example Response
-
-```
-{
-  "id": "11f11e85-e9e9-b198-b990-c3a715943241",
-  "store_id": "11f0e274-1e3b-4752-9513-33d3e07ede13",
-  "email": "test@test.com",
-  "payment_type": "card",
-  "active": true,
-  "mode": "live",
-  "type": "recurring",
-  "usage_limit": null,
-  "confirmed": null,
-  "metadata": {
-    "univapay-link-id": "11f11e85-1b45-dace-bf3d-cbcae52f65fc",
-    "univapay-name": "test",
-    "univapay-phone-number": "+81 08012341234",
-    "items": [
-      "productName: Cherry Ice Sandwich, price: 3080, quantity: 1",
-      "productName: Shipping, price: 200, quantity: 1"
-    ],
-    "order_no": 1,
-    "note": null
-  },
-  "created_on": "2026-03-13T02:39:52.908468Z",
-  "updated_on": "2026-03-13T02:39:52.908468Z",
-  "last_used_on": null,
-  "data": {
-    "card": {
-      "cardholder": "TEST TEST",
-      "exp_month": 9,
-      "exp_year": 2026,
-      "card_bin": "424242",
-      "last_four": "424242",
-      "brand": "visa",
-      "card_type": "credit",
-      "country": "JP",
-      "category": "standard",
-      "issuer": "issuer",
-      "sub_brand": "none"
-    },
-    "billing": {
-      "line1": null,
-      "line2": null,
-      "state": null,
-      "city": null,
-      "country": null,
-      "zip": null,
-      "phone_number": {
-        "country_code": 81,
-        "local_number": "08012341234"
-      }
-    },
-    "cvv_authorize": {
-      "enabled": false,
-      "status": null,
-      "charge_id": null,
-      "credentials_id": null,
-      "currency": null
-    },
-    "cvv_authorize_check": {
-      "status": null,
-      "charge_id": null,
-      "date": null
-    },
-    "three_ds": {
-      "enabled": true,
-      "status": "pending",
-      "redirect_endpoint": "https://univapay.com/redirect/index.html",
-      "error": null,
-      "exempted": false
-    }
-  }
-}
-```
-
-## Errors
-
-| HTTP Status Code | Error Description | Exception Class |
-|  --- | --- | --- |
-| 400 | Bad Request (400). The request was invalid or could not be processed.  Common codes: VALIDATION_ERROR, INVALID_TOKEN_TYPE, NOT_SUPPORTED_BY_PROCESSOR. | [`ApiErrorException`](../../doc/models/api-error-exception.md) |
-| 401 | Unauthorized (401). Authentication failed.  Common codes: AUTH_HEADER_MISSING, INVALID_APP_TOKEN, INVALID_CREDENTIALS. | [`ApiErrorException`](../../doc/models/api-error-exception.md) |
-| 403 | Forbidden (403). The request is understood, but access is refused.  This occurs if permissions are insufficient or if a security lock is triggered. | [`ApiErrorException`](../../doc/models/api-error-exception.md) |
-| 404 | Not Found (404). The requested resource (e.g., Store ID or Token ID) does not exist. | [`ApiErrorException`](../../doc/models/api-error-exception.md) |
-| 429 | Too Many Requests (429). Rate limit exceeded. Returns an empty JSON object in this spec. | `ApiException` |
-
-
-# Disable Token Three Ds
-
-Disables 3-D Secure on an existing `recurring` transaction token. Only applies to `recurring` tokens.
-
-```csharp
-DisableTokenThreeDsAsync(
-    Guid storeId,
-    Guid id)
-```
-
-## Authentication
-
-This endpoint requires [JWT_TOKEN](../../doc/auth/oauth-2-bearer-token.md)
-
-## Parameters
-
-| Parameter | Type | Tags | Description |
-|  --- | --- | --- | --- |
-| `storeId` | `Guid` | Template, Required | The unique identifier of the store. |
-| `id` | `Guid` | Template, Required | The unique identifier of the resource. |
-
-## Response Type
-
-**200**: 3DS disabled successfully. Returns the updated token.
-
-This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `Data` property of this instance returns the response data which is of type TransactionToken.
-
-## Example Usage
-
-```csharp
-Guid storeId = new Guid("0cab399b-5621-425b-993b-f8507eba1e78");
-Guid id = new Guid("c4e87129-cad4-47fb-8ded-b4c0a4ae0dd4");
-try
-{
-    ApiResponse<TransactionToken> result = await transactionTokensApi.DisableTokenThreeDsAsync(
-        storeId,
-        id
-    );
-    result.Data.Match<VoidType>(
-        cardTransactionToken: cardTransactionToken =>
-        {
-            // TODO: handle cardTransactionToken here
-            Console.WriteLine(cardTransactionToken);
-            return null;
-        },
-        konbiniTransactionToken: konbiniTransactionToken =>
-        {
-            // TODO: handle konbiniTransactionToken here
-            Console.WriteLine(konbiniTransactionToken);
-            return null;
-        },
-        onlineTransactionToken: onlineTransactionToken =>
-        {
-            // TODO: handle onlineTransactionToken here
-            Console.WriteLine(onlineTransactionToken);
-            return null;
-        },
-        bankTransferTransactionToken: bankTransferTransactionToken =>
-        {
-            // TODO: handle bankTransferTransactionToken here
-            Console.WriteLine(bankTransferTransactionToken);
-            return null;
-        },
-        paidyTransactionToken: paidyTransactionToken =>
-        {
-            // TODO: handle paidyTransactionToken here
-            Console.WriteLine(paidyTransactionToken);
-            return null;
-        },
-        qrScanTransactionToken: qrScanTransactionToken =>
-        {
-            // TODO: handle qrScanTransactionToken here
-            Console.WriteLine(qrScanTransactionToken);
-            return null;
-        },
-        qrMerchantTransactionToken: qrMerchantTransactionToken =>
-        {
-            // TODO: handle qrMerchantTransactionToken here
-            Console.WriteLine(qrMerchantTransactionToken);
-            return null;
-        });
-}
-catch (ApiException e)
-{
-    Console.WriteLine(e.Message);
-    if (e is ApiErrorException)
-    {
-       // TODO: Handle ApiErrorException exception here
-    }
-}
-```
-
-## Example Response
-
-```
-{
-  "id": "11f11e85-e9e9-b198-b990-c3a715943241",
-  "store_id": "11f0e274-1e3b-4752-9513-33d3e07ede13",
-  "email": "test@test.com",
-  "payment_type": "card",
-  "active": true,
-  "mode": "live",
-  "type": "recurring",
-  "usage_limit": null,
-  "confirmed": null,
-  "metadata": {
-    "univapay-link-id": "11f11e85-1b45-dace-bf3d-cbcae52f65fc",
-    "univapay-name": "test",
-    "univapay-phone-number": "+81 08012341234",
-    "items": [
-      "productName: Cherry Ice Sandwich, price: 3080, quantity: 1",
-      "productName: Shipping, price: 200, quantity: 1"
-    ],
-    "order_no": 1,
-    "note": null
-  },
-  "created_on": "2026-03-13T02:39:52.908468Z",
-  "updated_on": "2026-03-13T02:39:52.908468Z",
-  "last_used_on": null,
-  "data": {
-    "card": {
-      "cardholder": "TEST TEST",
-      "exp_month": 9,
-      "exp_year": 2026,
-      "card_bin": "424242",
-      "last_four": "424242",
-      "brand": "visa",
-      "card_type": "credit",
-      "country": "JP",
-      "category": "standard",
-      "issuer": "issuer",
-      "sub_brand": "none"
-    },
-    "billing": {
-      "line1": null,
-      "line2": null,
-      "state": null,
-      "city": null,
-      "country": null,
-      "zip": null,
-      "phone_number": {
-        "country_code": 81,
-        "local_number": "08012341234"
-      }
-    },
-    "cvv_authorize": {
-      "enabled": false,
-      "status": null,
-      "charge_id": null,
-      "credentials_id": null,
-      "currency": null
-    },
-    "cvv_authorize_check": {
-      "status": null,
-      "charge_id": null,
-      "date": null
-    },
-    "three_ds": {
-      "enabled": true,
-      "status": "pending",
-      "redirect_endpoint": "https://univapay.com/redirect/index.html",
-      "error": null,
-      "exempted": false
-    }
-  }
 }
 ```
 

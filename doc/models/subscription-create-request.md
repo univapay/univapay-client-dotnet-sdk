@@ -14,7 +14,7 @@ Request payload for creating a subscription.
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `TransactionTokenId` | `Guid` | Required | Transaction token ID authorized for recurring payments. |
-| `Amount` | `int` | Required | Amount to be charged in each cycle. |
+| `Amount` | `int` | Required | Amount to be charged in each cycle. With a `subscription_plan` or `installment_plan`, the plan's total amount. |
 | `Currency` | `string` | Required | ISO-4217 currency code. |
 | `InitialAmount` | `int?` | Optional | Optional different amount for the first charge. |
 | `Period` | [`SubscriptionPeriod?`](../../doc/models/subscription-period.md) | Optional | Subscription Period schema. |
@@ -24,8 +24,8 @@ Request payload for creating a subscription.
 | `SubscriptionPlan` | [`SubscriptionPlanSettings`](../../doc/models/subscription-plan-settings.md) | Optional | Configuration for limited-cycle subscriptions (Univapay side). |
 | `FirstChargeAuthorizationOnly` | `bool?` | Optional | If true, the first charge will only be an authorization (Hold).<br><br>**Default**: `false` |
 | `FirstChargeCaptureAfter` | `string` | Optional | ISO-8601 Duration for auto-capture if authorization only is true.  Allowed days: P1D to P6D. |
-| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
-| `ThreeDs` | [`ChargeCreateRequestThreeDs`](../../doc/models/charge-create-request-three-ds.md) | Optional | Charge Create Request Three Ds schema. Either supply `mode` (and optionally `redirect_endpoint`) to have Univapay run 3DS, or supply all six external-MPI fields (`authentication_value` through `transaction_status`) when 3DS authentication was already completed outside of Univapay — in that case `mode` is set to `provided` automatically and must not be sent. |
+| `Metadata` | [`GenericMetadata`](../../doc/models/generic-metadata.md) | Optional | A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`. |
+| `ThreeDs` | [`ChargeCreateRequestThreeDs`](../../doc/models/charge-create-request-three-ds.md) | Optional | Charge Create Request Three Ds schema. Either supply `mode` (and optionally `redirect_endpoint`) to have Univapay run 3DS, or supply all six external-MPI fields (`authentication_value` through `transaction_status`) when 3DS authentication was already completed outside of Univapay — in that case `mode` is set to `provided` automatically, overriding any `mode` sent with them. |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 
 ## Example

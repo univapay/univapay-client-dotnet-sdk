@@ -57,9 +57,6 @@ namespace UnivaPay.Models
         /// </summary>
         /// <param name="cvv">cvv.</param>
         /// <param name="cardholder">cardholder.</param>
-        /// <param name="cardNumber">card_number.</param>
-        /// <param name="expMonth">exp_month.</param>
-        /// <param name="expYear">exp_year.</param>
         /// <param name="line1">line1.</param>
         /// <param name="line2">line2.</param>
         /// <param name="state">state.</param>
@@ -70,9 +67,6 @@ namespace UnivaPay.Models
         public TransactionTokenUpdateRequestData(
             string cvv = null,
             string cardholder = null,
-            string cardNumber = null,
-            int? expMonth = null,
-            int? expYear = null,
             string line1 = null,
             string line2 = null,
             string state = null,
@@ -85,9 +79,6 @@ namespace UnivaPay.Models
             this.propertyName = this.GetPropertyNames();
             this.Cvv = cvv;
             this.Cardholder = cardholder;
-            this.CardNumber = cardNumber;
-            this.ExpMonth = expMonth;
-            this.ExpYear = expYear;
             this.Line1 = line1;
             this.Line2 = line2;
             this.State = state;
@@ -108,24 +99,6 @@ namespace UnivaPay.Models
         /// </summary>
         [JsonProperty("cardholder", NullValueHandling = NullValueHandling.Ignore)]
         public string Cardholder { get; set; }
-
-        /// <summary>
-        /// Card number.
-        /// </summary>
-        [JsonProperty("card_number", NullValueHandling = NullValueHandling.Ignore)]
-        public string CardNumber { get; set; }
-
-        /// <summary>
-        /// Card expiration month.
-        /// </summary>
-        [JsonProperty("exp_month", NullValueHandling = NullValueHandling.Ignore)]
-        public int? ExpMonth { get; set; }
-
-        /// <summary>
-        /// Card expiration year.
-        /// </summary>
-        [JsonProperty("exp_year", NullValueHandling = NullValueHandling.Ignore)]
-        public int? ExpYear { get; set; }
 
         /// <summary>
         /// Primary street address line.
@@ -185,9 +158,6 @@ namespace UnivaPay.Models
         {
             toStringOutput.Add($"Cvv = {this.Cvv ?? "null"}");
             toStringOutput.Add($"Cardholder = {this.Cardholder ?? "null"}");
-            toStringOutput.Add($"CardNumber = {this.CardNumber ?? "null"}");
-            toStringOutput.Add($"ExpMonth = {(this.ExpMonth == null ? "null" : this.ExpMonth.ToString())}");
-            toStringOutput.Add($"ExpYear = {(this.ExpYear == null ? "null" : this.ExpYear.ToString())}");
             toStringOutput.Add($"Line1 = {this.Line1 ?? "null"}");
             toStringOutput.Add($"Line2 = {this.Line2 ?? "null"}");
             toStringOutput.Add($"State = {this.State ?? "null"}");

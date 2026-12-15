@@ -15,9 +15,6 @@ Transaction Token Update Request Data schema.
 |  --- | --- | --- | --- |
 | `Cvv` | `string` | Optional | Update if RECURRING_USAGE_REQUIRES_CVV error occurs. |
 | `Cardholder` | `string` | Optional | Cardholder name. |
-| `CardNumber` | `string` | Optional | Card number. |
-| `ExpMonth` | `int?` | Optional | Card expiration month. |
-| `ExpYear` | `int?` | Optional | Card expiration year. |
 | `Line1` | `string` | Optional | Primary street address line. |
 | `Line2` | `string` | Optional | Secondary street address line. |
 | `State` | `string` | Optional | State or prefecture. |
@@ -36,9 +33,6 @@ TransactionTokenUpdateRequestData transactionTokenUpdateRequestData = new Transa
 {
     Cvv = "123",
     Cardholder = "TARO YAMADA",
-    CardNumber = "4242424242424242",
-    ExpMonth = 12,
-    ExpYear = 2026,
     Line1 = "1-1-1",
     Line2 = "Shibakoen",
     State = "Tokyo",

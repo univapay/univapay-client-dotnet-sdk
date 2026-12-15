@@ -21,7 +21,7 @@ Payment-type-specific details for this row. This is a single flat object coverin
 | `ConvenienceStore` | `string` | Optional | Legacy duplicate of `brand`. Present for `konbini` rows only. |
 | `Brand` | `string` | Optional | Raw brand identifier for the payment method. Present for every payment type; the value set is payment-type-specific (e.g. card brands for `card`/`apple_pay`, QR brands for `qr_scan`/`qr_merchant`, online-wallet brands for `online`, convenience-store brands for `konbini`, `paidy` for `paidy` rows). Nullable for `qr_scan`, `qr_merchant`, and `online`; always non-null for the other types. |
 | `Gateway` | `string` | Optional | Raw gateway identifier that processed the payment. Present for every payment type. |
-| `ServiceProvider` | [`TransactionHistoryServiceProvider?`](../../doc/models/transaction-history-service-provider.md) | Optional | Service provider, or `null` when not reported. |
+| `ServiceProvider` | `string` | Optional | The processor or service provider that handled the payment (for example `credit`), or `null` when not reported. |
 | `Refunds` | [`List<TransactionHistoryRefund>`](../../doc/models/transaction-history-refund.md) | Optional | Refunds issued against this charge. Present for charge rows only (`type: charge`); absent for refund rows. |
 | `Reason` | [`TransactionHistoryRefundReason?`](../../doc/models/transaction-history-refund-reason.md) | Optional | Refund reason, or `null` when unset. |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
@@ -39,7 +39,7 @@ TransactionHistoryUserData transactionHistoryUserData = new TransactionHistoryUs
     CardholderEmailAddress = "test4@univapay.com",
     Brand = "visa",
     Gateway = "test",
-    ServiceProvider = TransactionHistoryServiceProvider.Credit,
+    ServiceProvider = "credit",
     Refunds = new List<TransactionHistoryRefund>
     {
         new TransactionHistoryRefund

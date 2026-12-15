@@ -363,7 +363,7 @@ namespace UnivaPay.Models
         }
 
         /// <summary>
-        /// Rejects card charges from previously unseen customer email addresses.
+        /// Rejects a card charge when the same card was previously used with a different email address.
         /// </summary>
         [JsonProperty("fail_on_new_email")]
         public bool? FailOnNewEmail

@@ -78,7 +78,7 @@ namespace UnivaPay.Models
         }
 
         /// <summary>
-        /// QR code payload to be rendered by the consumer (content varies by brand — may be a URL or an opaque code). Some brands return an image URL; others (e.g. convenience-store QR brands) return an opaque numeric code with no URL structure. Populated asynchronously shortly after token/charge creation — `null` until then.
+        /// QR code payload for the consumer to scan.
         /// </summary>
         [JsonProperty("qr_image_url", NullValueHandling = NullValueHandling.Include)]
         public string QrImageUrl { get; set; }

@@ -47,7 +47,7 @@ namespace UnivaPay.Models
         private string cardholderPhoneNumber;
         private string brand;
         private string gateway;
-        private Models.TransactionHistoryServiceProvider? serviceProvider;
+        private string serviceProvider;
         private Models.TransactionHistoryRefundReason? reason;
         private Dictionary<string, bool> shouldSerialize = new Dictionary<string, bool>
         {
@@ -91,7 +91,7 @@ namespace UnivaPay.Models
             string convenienceStore = null,
             string brand = null,
             string gateway = null,
-            Models.TransactionHistoryServiceProvider? serviceProvider = null,
+            string serviceProvider = null,
             List<Models.TransactionHistoryRefund> refunds = null,
             Models.TransactionHistoryRefundReason? reason = null)
         {
@@ -231,10 +231,10 @@ namespace UnivaPay.Models
         }
 
         /// <summary>
-        /// Service provider, or `null` when not reported.
+        /// The processor or service provider that handled the payment (for example `credit`), or `null` when not reported.
         /// </summary>
         [JsonProperty("service_provider")]
-        public Models.TransactionHistoryServiceProvider? ServiceProvider
+        public string ServiceProvider
         {
             get
             {
@@ -391,7 +391,7 @@ namespace UnivaPay.Models
             toStringOutput.Add($"ConvenienceStore = {this.ConvenienceStore ?? "null"}");
             toStringOutput.Add($"Brand = {this.Brand ?? "null"}");
             toStringOutput.Add($"Gateway = {this.Gateway ?? "null"}");
-            toStringOutput.Add($"ServiceProvider = {(this.ServiceProvider == null ? "null" : this.ServiceProvider.ToString())}");
+            toStringOutput.Add($"ServiceProvider = {this.ServiceProvider ?? "null"}");
             toStringOutput.Add($"Refunds = {(this.Refunds == null ? "null" : $"[{string.Join(", ", this.Refunds)} ]")}");
             toStringOutput.Add($"Reason = {(this.Reason == null ? "null" : this.Reason.ToString())}");
 

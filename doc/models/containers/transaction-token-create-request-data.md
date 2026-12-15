@@ -15,8 +15,6 @@ Transaction Token Create Request Data schema.
 | [`TokenCreateKonbiniData`](../../../doc/models/token-create-konbini-data.md) | TransactionTokenCreateRequestData.FromTokenCreateKonbiniData(TokenCreateKonbiniData tokenCreateKonbiniData) |
 | [`TokenCreateOnlineData`](../../../doc/models/token-create-online-data.md) | TransactionTokenCreateRequestData.FromTokenCreateOnlineData(TokenCreateOnlineData tokenCreateOnlineData) |
 | [`TokenCreateBankTransferData`](../../../doc/models/token-create-bank-transfer-data.md) | TransactionTokenCreateRequestData.FromTokenCreateBankTransferData(TokenCreateBankTransferData tokenCreateBankTransferData) |
-| [`TokenCreateQrScanData`](../../../doc/models/token-create-qr-scan-data.md) | TransactionTokenCreateRequestData.FromTokenCreateQrScanData(TokenCreateQrScanData tokenCreateQrScanData) |
-| [`TokenCreateQrMerchantData`](../../../doc/models/token-create-qr-merchant-data.md) | TransactionTokenCreateRequestData.FromTokenCreateQrMerchantData(TokenCreateQrMerchantData tokenCreateQrMerchantData) |
 
 ## TokenCreateCardData
 
@@ -28,9 +26,11 @@ Transaction Token Create Request Data schema.
 TransactionTokenCreateRequestData value = TransactionTokenCreateRequestData.FromTokenCreateCardData(
     new TokenCreateCardData
     {
+        Cardholder = "TARO YAMADA",
         CardNumber = "4242424242424242",
         ExpMonth = "12",
         ExpYear = "2026",
+        Cvv = "123",
     }
 );
 ```
@@ -88,37 +88,6 @@ TransactionTokenCreateRequestData value = TransactionTokenCreateRequestData.From
         Brand = "aozora_bank",
         ExpirationPeriod = "PT168H",
         ExpirationTimeShift = "23:59:59+09:00",
-        Name = "Taro Yamada",
-    }
-);
-```
-
-## TokenCreateQrScanData
-
-### Initialization Code
-
-#### Example
-
-```csharp
-TransactionTokenCreateRequestData value = TransactionTokenCreateRequestData.FromTokenCreateQrScanData(
-    new TokenCreateQrScanData
-    {
-        ScannedQr = "091234567890123456789012345",
-    }
-);
-```
-
-## TokenCreateQrMerchantData
-
-### Initialization Code
-
-#### Example
-
-```csharp
-TransactionTokenCreateRequestData value = TransactionTokenCreateRequestData.FromTokenCreateQrMerchantData(
-    new TokenCreateQrMerchantData
-    {
-        Brand = "pay_pay_merchant",
     }
 );
 ```

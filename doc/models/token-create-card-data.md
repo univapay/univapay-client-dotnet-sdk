@@ -13,11 +13,11 @@ Token Create Card Data schema.
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `Cardholder` | `string` | Optional | Cardholder name. |
+| `Cardholder` | `string` | Required | Cardholder name. |
 | `CardNumber` | `string` | Required | Card number. |
 | `ExpMonth` | `string` | Required | Card expiration month. |
 | `ExpYear` | `string` | Required | Card expiration year. |
-| `Cvv` | `string` | Optional | Card security code. |
+| `Cvv` | `string` | Required | Card security code. Required unless the store's `allow_empty_cvv` setting is enabled. |
 | `Line1` | `string` | Optional | Primary street address line. |
 | `Line2` | `string` | Optional | Secondary street address line. |
 | `State` | `string` | Optional | State or prefecture. |
@@ -36,9 +36,11 @@ using UnivaPay.Models;
 
 TokenCreateCardData tokenCreateCardData = new TokenCreateCardData
 {
+    Cardholder = "TARO YAMADA",
     CardNumber = "4242424242424242",
     ExpMonth = "12",
     ExpYear = "2026",
+    Cvv = "123",
 };
 ```
 

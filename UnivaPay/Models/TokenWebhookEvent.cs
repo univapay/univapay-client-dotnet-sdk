@@ -83,7 +83,7 @@ namespace UnivaPay.Models
         public Guid? Id { get; set; }
 
         /// <summary>
-        /// Event type discriminator — `token_created`, `token_updated`, `token_three_ds_updated`, `token_cvv_auth_updated`, `token_cvv_auth_check_updated`, `token_replaced`, or `recurring_token_deleted`.
+        /// Event type discriminator — `token_created`, `token_updated`, `token_three_ds_updated`, `token_cvv_auth_updated`, `token_replaced`, or `recurring_token_deleted`.
         /// </summary>
         [JsonProperty("event")]
         public Models.TokenEvent MEvent { get; set; }

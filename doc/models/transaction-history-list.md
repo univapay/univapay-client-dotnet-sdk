@@ -65,7 +65,7 @@ TransactionHistoryList transactionHistoryList = new TransactionHistoryList
                 CustomerName = "customer_name8",
                 Brand = "visa",
                 Gateway = "test",
-                ServiceProvider = TransactionHistoryServiceProvider.Credit,
+                ServiceProvider = "credit",
                 Refunds = new List<TransactionHistoryRefund>
                 {
                     new TransactionHistoryRefund

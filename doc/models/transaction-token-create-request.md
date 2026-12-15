@@ -14,8 +14,8 @@ Request payload for creating a transaction token, which represents a payment met
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `PaymentType` | [`TransactionTokenCreateRequestPaymentType`](../../doc/models/transaction-token-create-request-payment-type.md) | Required | Transaction Token Create Request Payment Type schema. |
-| `Type` | [`TransactionTokenCreateRequestType`](../../doc/models/transaction-token-create-request-type.md) | Required | Token type to create. The allowed values depend on `payment_type`: `card` and `konbini` accept all three types; `bank_transfer` accepts `one_time` and `recurring` only; `online`, `qr_scan` and `qr_merchant` accept `one_time` only. Any other combination is rejected with `INVALID_TOKEN_TYPE` on the `type` field. |
-| `Email` | `string` | Optional | Customer email address. |
+| `Type` | [`TransactionTokenCreateRequestType`](../../doc/models/transaction-token-create-request-type.md) | Required | Token type to create. The allowed values depend on `payment_type`: `card` accepts all three types; `bank_transfer` accepts `one_time` and `recurring`; `konbini` and `online` accept `one_time`. Other combinations are rejected with `INVALID_TOKEN_TYPE` on the `type` field. |
+| `Email` | `string` | Optional | Customer email address. Required when `payment_type` is `card`, `konbini` or `bank_transfer`. |
 | `UsageLimit` | `string` | Optional | Usage limit applied to the token. |
 | `IpAddress` | `string` | Optional | Consumer's IPv4 address. **Required** when `data.brand` is `we_chat_online` and `data.call_method` is `web` or `http_get`. |
 | `Metadata` | [`TransactionTokenCreateRequestMetadata`](../../doc/models/transaction-token-create-request-metadata.md) | Optional | A free-form dictionary for custom metadata. |
@@ -36,14 +36,16 @@ TransactionTokenCreateRequest transactionTokenCreateRequest = new TransactionTok
     Data = TransactionTokenCreateRequestData.FromTokenCreateCardData(
         new TokenCreateCardData
         {
+            Cardholder = "TARO YAMADA",
             CardNumber = "4242424242424242",
             ExpMonth = "12",
             ExpYear = "2026",
-            Cardholder = "cardholder4",
-            Cvv = "cvv6",
+            Cvv = "123",
             Line1 = "line10",
             Line2 = "line22",
             State = "state6",
+            City = "city2",
+            Country = "country2",
             ["exampleAdditionalProperty"] = ApiHelper.JsonDeserialize<object>("{\"key1\":\"val1\",\"key2\":\"val2\"}"),
         }
     ),

@@ -92,7 +92,7 @@ namespace UnivaPay.Models
         }
 
         /// <summary>
-        /// Amount to be charged in each cycle. Must be a positive integer.
+        /// Amount to be charged in each cycle. With a `subscription_plan` or `installment_plan`, the plan's total amount. Must be a positive integer.
         /// </summary>
         [JsonProperty("amount")]
         public int Amount { get; set; }

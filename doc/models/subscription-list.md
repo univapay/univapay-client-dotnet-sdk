@@ -72,9 +72,9 @@ SubscriptionList subscriptionList = new SubscriptionList
             Id = new Guid("11ef3411-bbbb-4cde-9f20-2b3c4d5e6f71"),
             StoreId = new Guid("22af6520-d53e-764d-9d4e-ef01b66fa6d1"),
             TransactionTokenId = new Guid("11ef3414-eeee-4f01-c253-5e6f80919204"),
-            Amount = 3000,
+            Amount = 30000,
             Currency = "JPY",
-            AmountFormatted = 3000,
+            AmountFormatted = 30000,
             Status = SubscriptionStatus.Current,
             ThreeDs = new SubscriptionThreeDs
             {
@@ -87,7 +87,7 @@ SubscriptionList subscriptionList = new SubscriptionList
             {
                 PlanType = CombinedPlanType.FixedCycleAmount,
                 FixedCycles = null,
-                FixedCyclesAmount = 30000,
+                FixedCyclesAmount = 3000,
                 ["exampleAdditionalProperty"] = ApiHelper.JsonDeserialize<object>("{\"key1\":\"val1\",\"key2\":\"val2\"}"),
             },
             MerchantName = "管理画面ガイド",

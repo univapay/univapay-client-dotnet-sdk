@@ -14,7 +14,7 @@ Merchant/store checkout configuration: enabled payment methods and their limits,
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Mode` | [`CheckoutMode?`](../../doc/models/checkout-mode.md) | Optional | Store processing mode reflected in the checkout configuration: `live` and `test` reflect the credential used to authenticate, while `live_test` is reserved for privileged callers testing against live-mode data. |
-| `RecurringTokenPrivilege` | [`CheckoutRecurringTokenPrivilege?`](../../doc/models/checkout-recurring-token-privilege.md) | Optional | Level of recurring-charge privilege granted to transaction tokens created under this store: `none` disallows recurring use, `bounded` allows a limited number of recurring charges, and `infinite` allows unlimited recurring charges. |
+| `RecurringTokenPrivilege` | [`CheckoutRecurringTokenPrivilege?`](../../doc/models/checkout-recurring-token-privilege.md) | Optional | Level of recurring-charge privilege granted to transaction tokens created under this store: `none` disallows recurring use, `bounded` allows a recurring token to be charged once per period (the token's `usage_limit`), and `infinite` allows unlimited recurring charges. |
 | `Name` | `string` | Optional | Store display name. |
 | `CardConfiguration` | [`CheckoutCardConfiguration`](../../doc/models/checkout-card-configuration.md) | Optional | Card payment settings applied to checkout. |
 | `SubscriptionConfiguration` | [`CheckoutSubscriptionConfiguration`](../../doc/models/checkout-subscription-configuration.md) | Optional | Univapay-hosted subscription feature toggle. |

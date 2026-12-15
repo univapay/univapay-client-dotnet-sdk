@@ -88,13 +88,13 @@ namespace UnivaPay.Models
         public Guid? UnivapayCustomerId { get; set; }
 
         /// <summary>
-        /// Consumer name passed to payment processors that require it (e.g., konbini, bank transfer).
+        /// Consumer name.
         /// </summary>
         [JsonProperty("univapay-name", NullValueHandling = NullValueHandling.Ignore)]
         public string UnivapayName { get; set; }
 
         /// <summary>
-        /// Consumer phone number passed to payment processors that require it.
+        /// Consumer phone number.
         /// </summary>
         [JsonProperty("univapay-phone-number", NullValueHandling = NullValueHandling.Ignore)]
         public string UnivapayPhoneNumber { get; set; }

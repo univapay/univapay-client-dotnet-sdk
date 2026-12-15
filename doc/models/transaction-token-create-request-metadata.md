@@ -15,8 +15,8 @@ A free-form dictionary for custom metadata.
 |  --- | --- | --- | --- |
 | `UnivapayReferenceId` | `string` | Optional | Any arbitrary value (Free format). |
 | `UnivapayCustomerId` | `Guid?` | Optional | Customer ID. |
-| `UnivapayName` | `string` | Optional | Consumer name passed to payment processors that require it (e.g., konbini, bank transfer). |
-| `UnivapayPhoneNumber` | `string` | Optional | Consumer phone number passed to payment processors that require it. |
+| `UnivapayName` | `string` | Optional | Consumer name. |
+| `UnivapayPhoneNumber` | `string` | Optional | Consumer phone number. |
 | `AdditionalProperties` | [`TransactionTokenCreateMetadataProps this[string key]`](../../doc/models/containers/transaction-token-create-metadata-props.md) | Optional | Alias of GenericMetadataValue, retained because this schema name is part of the published SDK surface. Do not narrow it — see GenericMetadataValue for the contract. |
 
 ## Example

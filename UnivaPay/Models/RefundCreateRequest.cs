@@ -77,7 +77,7 @@ namespace UnivaPay.Models
         }
 
         /// <summary>
-        /// Amount to refund in the smallest currency unit. Must be greater than 0 and not exceed the charge's `charged_amount`. Partial refunds are supported for most payment methods.
+        /// Amount to refund in the smallest currency unit. Must be greater than 0 and not exceed the charge's `charged_amount`. Partial refunds are supported only for Alipay, WeChat Pay, Paidy and d払い Online charges.
         /// </summary>
         [JsonProperty("amount")]
         public int Amount { get; set; }
@@ -101,7 +101,7 @@ namespace UnivaPay.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// A free-form dictionary for custom metadata (for example `order_id`). Reserved keys: `univapay-name` (consumer name) and `univapay-phone-number` (consumer phone number), passed to payment processors that require them (e.g., konbini, bank transfer). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`.
+        /// A free-form dictionary for custom metadata (for example `order_id`). Values that look like numbers may be returned as numbers, even when sent as strings, so read every value as `GenericMetadataValue`.
         /// </summary>
         [JsonProperty("metadata", NullValueHandling = NullValueHandling.Ignore)]
         public Models.GenericMetadata Metadata { get; set; }

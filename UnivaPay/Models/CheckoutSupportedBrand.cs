@@ -155,7 +155,7 @@ namespace UnivaPay.Models
         public string OnlineBrand { get; set; }
 
         /// <summary>
-        /// Whether the brand's supported feature set is resolved dynamically.
+        /// Whether the brand's payment-screen display information must be fetched separately.
         /// </summary>
         [JsonProperty("dynamic_info", NullValueHandling = NullValueHandling.Ignore)]
         public bool? DynamicInfo { get; set; }

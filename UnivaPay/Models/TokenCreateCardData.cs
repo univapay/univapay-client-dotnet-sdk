@@ -44,12 +44,6 @@ namespace UnivaPay.Models
             set => additionalProperties.SetValue(key, value, propertyName);
         }
 
-        private string cvv;
-        private Dictionary<string, bool> shouldSerialize = new Dictionary<string, bool>
-        {
-            { "cvv", false },
-        };
-
         /// <summary>
         /// Initializes a new instance of the <see cref="TokenCreateCardData"/> class.
         /// </summary>
@@ -62,10 +56,10 @@ namespace UnivaPay.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="TokenCreateCardData"/> class.
         /// </summary>
+        /// <param name="cardholder">cardholder.</param>
         /// <param name="cardNumber">card_number.</param>
         /// <param name="expMonth">exp_month.</param>
         /// <param name="expYear">exp_year.</param>
-        /// <param name="cardholder">cardholder.</param>
         /// <param name="cvv">cvv.</param>
         /// <param name="line1">line1.</param>
         /// <param name="line2">line2.</param>
@@ -77,10 +71,10 @@ namespace UnivaPay.Models
         /// <param name="cvvAuthorize">cvv_authorize.</param>
         /// <param name="threeDs">three_ds.</param>
         public TokenCreateCardData(
+            string cardholder,
             string cardNumber,
             string expMonth,
             string expYear,
-            string cardholder = null,
             string cvv = null,
             string line1 = null,
             string line2 = null,
@@ -98,11 +92,7 @@ namespace UnivaPay.Models
             this.CardNumber = cardNumber;
             this.ExpMonth = expMonth;
             this.ExpYear = expYear;
-
-            if (cvv != null)
-            {
-                this.Cvv = cvv;
-            }
+            this.Cvv = cvv;
             this.Line1 = line1;
             this.Line2 = line2;
             this.State = state;
@@ -117,8 +107,9 @@ namespace UnivaPay.Models
         /// <summary>
         /// Cardholder name.
         /// </summary>
-        [JsonConverter(typeof(JsonStringConverter))]
-        [JsonProperty("cardholder", NullValueHandling = NullValueHandling.Ignore)]
+        [JsonConverter(typeof(JsonStringConverter), true)]
+        [JsonProperty("cardholder")]
+        [JsonRequired]
         public string Cardholder { get; set; }
 
         /// <summary>
@@ -146,23 +137,11 @@ namespace UnivaPay.Models
         public string ExpYear { get; set; }
 
         /// <summary>
-        /// Card security code.
+        /// Card security code. Required unless the store's `allow_empty_cvv` setting is enabled.
         /// </summary>
         [JsonConverter(typeof(JsonStringConverter))]
-        [JsonProperty("cvv")]
-        public string Cvv
-        {
-            get
-            {
-                return this.cvv;
-            }
-
-            set
-            {
-                this.shouldSerialize["cvv"] = true;
-                this.cvv = value;
-            }
-        }
+        [JsonProperty("cvv", NullValueHandling = NullValueHandling.Include)]
+        public string Cvv { get; set; }
 
         /// <summary>
         /// Primary street address line.
@@ -230,23 +209,6 @@ namespace UnivaPay.Models
             var toStringOutput = new List<string>();
             this.ToString(toStringOutput);
             return $"TokenCreateCardData : ({string.Join(", ", toStringOutput)})";
-        }
-
-        /// <summary>
-        /// Marks the field to not be serialized.
-        /// </summary>
-        public void UnsetCvv()
-        {
-            this.shouldSerialize["cvv"] = false;
-        }
-
-        /// <summary>
-        /// Checks if the field should be serialized or not.
-        /// </summary>
-        /// <returns>A boolean weather the field should be serialized or not.</returns>
-        public bool ShouldSerializeCvv()
-        {
-            return this.shouldSerialize["cvv"];
         }
 
         /// <summary>

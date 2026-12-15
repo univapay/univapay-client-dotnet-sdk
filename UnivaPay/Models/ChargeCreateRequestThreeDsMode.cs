@@ -35,18 +35,6 @@ namespace UnivaPay.Models
         Force,
 
         /// <summary>
-        /// Skip.
-        /// </summary>
-        [EnumMember(Value = "skip")]
-        Skip,
-
-        /// <summary>
-        /// IfAvailable.
-        /// </summary>
-        [EnumMember(Value = "if_available")]
-        IfAvailable,
-
-        /// <summary>
         /// Provided.
         /// </summary>
         [EnumMember(Value = "provided")]

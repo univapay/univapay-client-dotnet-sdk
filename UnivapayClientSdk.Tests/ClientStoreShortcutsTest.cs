@@ -67,8 +67,6 @@ namespace UnivaPay
         private static readonly Guid Cancel = Guid.Parse(CancelId);
         private static readonly Guid Subscription = Guid.Parse(SubscriptionId);
         private static readonly Guid Payment = Guid.Parse(PaymentId);
-        private const string CustomsId = "11ec8e24-15e4-bf73-c065-628131af4e66";
-        private static readonly Guid Customs = Guid.Parse(CustomsId);
         private const string TokenId = "11ec8e24-3706-d195-e287-84a353c16088";
         private static readonly Guid Token = Guid.Parse(TokenId);
         private const string WebhookId = "11ec8e24-4817-e2a6-f398-95b464d27199";
@@ -386,30 +384,6 @@ namespace UnivaPay
                 Sync = c => c.ListBankTransferLedgers(Charge),
                 Async = c => Wait(c.ListBankTransferLedgersAsync(Charge)),
             };
-            yield return new Shortcut
-            {
-                Label = "CreateCustomsDeclaration", Path = ChargePath + "/customs",
-                Sync = c => c.CreateCustomsDeclaration(
-                    Charge, new Models.CustomsDeclarationCreateRequest()),
-                Async = c => Wait(c.CreateCustomsDeclarationAsync(
-                    Charge, new Models.CustomsDeclarationCreateRequest())),
-            };
-            yield return new Shortcut
-            {
-                Label = "GetCustomsDeclaration",
-                Path = ChargePath + "/customs/" + CustomsId,
-                Sync = c => c.GetCustomsDeclaration(Charge, Customs),
-                Async = c => Wait(c.GetCustomsDeclarationAsync(Charge, Customs)),
-            };
-            yield return new Shortcut
-            {
-                Label = "PatchCustomsDeclaration",
-                Path = ChargePath + "/customs/" + CustomsId,
-                Sync = c => c.PatchCustomsDeclaration(
-                    Charge, Customs, new Models.CustomsDeclarationPatchRequest()),
-                Async = c => Wait(c.PatchCustomsDeclarationAsync(
-                    Charge, Customs, new Models.CustomsDeclarationPatchRequest())),
-            };
 
             yield return new Shortcut
             {
@@ -434,18 +408,6 @@ namespace UnivaPay
                 Label = "DeleteTransactionToken", Path = TokenPath,
                 Sync = c => c.DeleteTransactionToken(Token),
                 Async = c => Wait(c.DeleteTransactionTokenAsync(Token)),
-            };
-            yield return new Shortcut
-            {
-                Label = "EnableTokenThreeDs", Path = TokenPath + "/three_ds",
-                Sync = c => c.EnableTokenThreeDs(Token),
-                Async = c => Wait(c.EnableTokenThreeDsAsync(Token)),
-            };
-            yield return new Shortcut
-            {
-                Label = "DisableTokenThreeDs", Path = TokenPath + "/three_ds",
-                Sync = c => c.DisableTokenThreeDs(Token),
-                Async = c => Wait(c.DisableTokenThreeDsAsync(Token)),
             };
             yield return new Shortcut
             {
@@ -517,7 +479,7 @@ namespace UnivaPay
 
             Assert.That(labels.Distinct().Count(), Is.EqualTo(labels.Count),
                 "a row is duplicated");
-            Assert.That(labels.Count, Is.EqualTo(50), "the table looks truncated");
+            Assert.That(labels.Count, Is.EqualTo(45), "the table looks truncated");
         }
 
         // -- Delegation. These build a real request, so they need the mock server.

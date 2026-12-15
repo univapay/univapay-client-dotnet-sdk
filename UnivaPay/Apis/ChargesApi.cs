@@ -407,7 +407,7 @@ namespace UnivaPay.Apis
               .ExecuteAsync(cancellationToken).ConfigureAwait(false);
 
         /// <summary>
-        /// Captures a previously authorized charge (where `capture` was set to false during creation).  The capture amount must be less than or equal to the authorized amount, and the currency must match. The request body — and both of its fields — is optional: if omitted entirely, the full outstanding authorized amount (in the originally requested currency) is captured. Partial capture (an amount lower than the authorized amount) is available only where it is enabled; otherwise the request is rejected with `PARTIAL_CAPTURE_NOT_ALLOWED` on the `amount` field. Bank transfer charges always allow it.
+        /// Captures a previously authorized charge (where `capture` was set to false during creation).  The capture amount must be less than or equal to the authorized amount, and the currency must match. The request body — and both of its fields — is optional: if omitted entirely, the full outstanding authorized amount (in the originally requested currency) is captured.
         /// </summary>
         /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
         /// <param name="id">Required parameter: The unique identifier of the resource..</param>
@@ -422,7 +422,7 @@ namespace UnivaPay.Apis
             => CoreHelper.RunTask(CaptureChargeAsync(storeId, id, idempotencyKey, body));
 
         /// <summary>
-        /// Captures a previously authorized charge (where `capture` was set to false during creation).  The capture amount must be less than or equal to the authorized amount, and the currency must match. The request body — and both of its fields — is optional: if omitted entirely, the full outstanding authorized amount (in the originally requested currency) is captured. Partial capture (an amount lower than the authorized amount) is available only where it is enabled; otherwise the request is rejected with `PARTIAL_CAPTURE_NOT_ALLOWED` on the `amount` field. Bank transfer charges always allow it.
+        /// Captures a previously authorized charge (where `capture` was set to false during creation).  The capture amount must be less than or equal to the authorized amount, and the currency must match. The request body — and both of its fields — is optional: if omitted entirely, the full outstanding authorized amount (in the originally requested currency) is captured.
         /// </summary>
         /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
         /// <param name="id">Required parameter: The unique identifier of the resource..</param>
@@ -581,169 +581,6 @@ namespace UnivaPay.Apis
                   .Parameters(parameters => parameters
                       .Template(template => template.Setup("storeId", storeId))
                       .Template(template => template.Setup("id", id))))
-              .ResponseHandler(responseHandler => responseHandler
-                  .ErrorCase("400", CreateErrorCase("HTTP 400 Bad Request: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
-                  .ErrorCase("401", CreateErrorCase("HTTP 401 Unauthorized: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
-                  .ErrorCase("403", CreateErrorCase("HTTP 403 Forbidden: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
-                  .ErrorCase("404", CreateErrorCase("HTTP 404 Not Found: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
-                  .ErrorCase("429", CreateErrorCase("HTTP 429 Rate Limited: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("409", CreateErrorCase("HTTP 409 Conflict: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("500", CreateErrorCase("HTTP 500 Server Error: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("503", CreateErrorCase("HTTP 503 Unavailable: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("504", CreateErrorCase("HTTP 504 Timeout: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("0", CreateErrorCase("HTTP {$statusCode}: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true)))
-              .ExecuteAsync(cancellationToken).ConfigureAwait(false);
-
-        /// <summary>
-        /// Creates a customs declaration for a successful charge. Backend only accepts this request for WeChat Online and WeChat MPM charges. If a declaration already exists and is no longer pending, the backend updates its identity fields and restarts processing instead of creating a new record.
-        /// </summary>
-        /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
-        /// <param name="chargeId">Required parameter: The unique identifier of the charge..</param>
-        /// <param name="body">Required parameter: Request payload for creating a customs declaration..</param>
-        /// <param name="idempotencyKey">Optional parameter: An optional idempotency key to prevent double charges and duplicate operations. We recommend a randomly generated UUID (v4)..</param>
-        /// <returns>Returns the ApiResponse of Models.CustomsDeclarationWebhookData response from the API call.</returns>
-        public ApiResponse<Models.CustomsDeclarationWebhookData> CreateCustomsDeclaration(
-                Guid storeId,
-                Guid chargeId,
-                Models.CustomsDeclarationCreateRequest body,
-                string idempotencyKey = null)
-            => CoreHelper.RunTask(CreateCustomsDeclarationAsync(storeId, chargeId, body, idempotencyKey));
-
-        /// <summary>
-        /// Creates a customs declaration for a successful charge. Backend only accepts this request for WeChat Online and WeChat MPM charges. If a declaration already exists and is no longer pending, the backend updates its identity fields and restarts processing instead of creating a new record.
-        /// </summary>
-        /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
-        /// <param name="chargeId">Required parameter: The unique identifier of the charge..</param>
-        /// <param name="body">Required parameter: Request payload for creating a customs declaration..</param>
-        /// <param name="idempotencyKey">Optional parameter: An optional idempotency key to prevent double charges and duplicate operations. We recommend a randomly generated UUID (v4)..</param>
-        /// <param name="cancellationToken"> cancellationToken. </param>
-        /// <returns>Returns the ApiResponse of Models.CustomsDeclarationWebhookData response from the API call.</returns>
-        public async Task<ApiResponse<Models.CustomsDeclarationWebhookData>> CreateCustomsDeclarationAsync(
-                Guid storeId,
-                Guid chargeId,
-                Models.CustomsDeclarationCreateRequest body,
-                string idempotencyKey = null,
-                CancellationToken cancellationToken = default)
-            => await CreateApiCall<Models.CustomsDeclarationWebhookData>()
-              .RequestBuilder(requestBuilder => requestBuilder
-                  .Setup(HttpMethod.Post, "/stores/{storeId}/charges/{chargeId}/customs")
-                  .WithAuth("JWT_TOKEN")
-                  .Parameters(parameters => parameters
-                      .Body(b => b.Setup(body).Required())
-                      .Template(template => template.Setup("storeId", storeId))
-                      .Template(template => template.Setup("chargeId", chargeId))
-                      .Header(header => header.Setup("Content-Type", "application/json"))
-                      .Header(header => header.Setup("Idempotency-Key", idempotencyKey))))
-              .ResponseHandler(responseHandler => responseHandler
-                  .ErrorCase("400", CreateErrorCase("HTTP 400 Bad Request: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
-                  .ErrorCase("401", CreateErrorCase("HTTP 401 Unauthorized: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
-                  .ErrorCase("403", CreateErrorCase("HTTP 403 Forbidden: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
-                  .ErrorCase("404", CreateErrorCase("HTTP 404 Not Found: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
-                  .ErrorCase("429", CreateErrorCase("HTTP 429 Rate Limited: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("409", CreateErrorCase("HTTP 409 Conflict: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("500", CreateErrorCase("HTTP 500 Server Error: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("503", CreateErrorCase("HTTP 503 Unavailable: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("504", CreateErrorCase("HTTP 504 Timeout: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("0", CreateErrorCase("HTTP {$statusCode}: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true)))
-              .ExecuteAsync(cancellationToken).ConfigureAwait(false);
-
-        /// <summary>
-        /// Retrieves a customs declaration for a charge. Supports long polling when `polling=true`, returning once the declaration leaves its current state or the polling timeout is reached.
-        /// </summary>
-        /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
-        /// <param name="chargeId">Required parameter: The unique identifier of the charge..</param>
-        /// <param name="id">Required parameter: The unique identifier of the customs declaration..</param>
-        /// <param name="polling">Optional parameter: Hold the request open while waiting for a status change..</param>
-        /// <returns>Returns the ApiResponse of Models.CustomsDeclarationWebhookData response from the API call.</returns>
-        public ApiResponse<Models.CustomsDeclarationWebhookData> GetCustomsDeclaration(
-                Guid storeId,
-                Guid chargeId,
-                Guid id,
-                bool? polling = false)
-            => CoreHelper.RunTask(GetCustomsDeclarationAsync(storeId, chargeId, id, polling));
-
-        /// <summary>
-        /// Retrieves a customs declaration for a charge. Supports long polling when `polling=true`, returning once the declaration leaves its current state or the polling timeout is reached.
-        /// </summary>
-        /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
-        /// <param name="chargeId">Required parameter: The unique identifier of the charge..</param>
-        /// <param name="id">Required parameter: The unique identifier of the customs declaration..</param>
-        /// <param name="polling">Optional parameter: Hold the request open while waiting for a status change..</param>
-        /// <param name="cancellationToken"> cancellationToken. </param>
-        /// <returns>Returns the ApiResponse of Models.CustomsDeclarationWebhookData response from the API call.</returns>
-        public async Task<ApiResponse<Models.CustomsDeclarationWebhookData>> GetCustomsDeclarationAsync(
-                Guid storeId,
-                Guid chargeId,
-                Guid id,
-                bool? polling = false,
-                CancellationToken cancellationToken = default)
-            => await CreateApiCall<Models.CustomsDeclarationWebhookData>()
-              .RequestBuilder(requestBuilder => requestBuilder
-                  .Setup(HttpMethod.Get, "/stores/{storeId}/charges/{chargeId}/customs/{id}")
-                  .WithAuth("JWT_TOKEN")
-                  .Parameters(parameters => parameters
-                      .Template(template => template.Setup("storeId", storeId))
-                      .Template(template => template.Setup("chargeId", chargeId))
-                      .Template(template => template.Setup("id", id))
-                      .Query(query => query.Setup("polling", polling ?? false))))
-              .ResponseHandler(responseHandler => responseHandler
-                  .ErrorCase("401", CreateErrorCase("HTTP 401 Unauthorized: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
-                  .ErrorCase("403", CreateErrorCase("HTTP 403 Forbidden: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
-                  .ErrorCase("404", CreateErrorCase("HTTP 404 Not Found: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
-                  .ErrorCase("400", CreateErrorCase("HTTP 400 Bad Request: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("409", CreateErrorCase("HTTP 409 Conflict: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("429", CreateErrorCase("HTTP 429 Rate Limited: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("500", CreateErrorCase("HTTP 500 Server Error: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("503", CreateErrorCase("HTTP 503 Unavailable: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("504", CreateErrorCase("HTTP 504 Timeout: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true))
-                  .ErrorCase("0", CreateErrorCase("HTTP {$statusCode}: {$response.body#/code}", (errorReason, context) => new ApiException(errorReason, context), true)))
-              .ExecuteAsync(cancellationToken).ConfigureAwait(false);
-
-        /// <summary>
-        /// Updates a customs declaration and requeues processing. Backend patching preserves the original `customs`, `certificate_id`, and `certificate_name` values and only accepts a new `merchant_customs_no`. Pending declarations cannot be patched.
-        /// </summary>
-        /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
-        /// <param name="chargeId">Required parameter: The unique identifier of the charge..</param>
-        /// <param name="id">Required parameter: The unique identifier of the customs declaration..</param>
-        /// <param name="body">Required parameter: Request payload for patching a customs declaration..</param>
-        /// <param name="idempotencyKey">Optional parameter: An optional idempotency key to prevent double charges and duplicate operations. We recommend a randomly generated UUID (v4)..</param>
-        /// <returns>Returns the ApiResponse of Models.CustomsDeclarationWebhookData response from the API call.</returns>
-        public ApiResponse<Models.CustomsDeclarationWebhookData> PatchCustomsDeclaration(
-                Guid storeId,
-                Guid chargeId,
-                Guid id,
-                Models.CustomsDeclarationPatchRequest body,
-                string idempotencyKey = null)
-            => CoreHelper.RunTask(PatchCustomsDeclarationAsync(storeId, chargeId, id, body, idempotencyKey));
-
-        /// <summary>
-        /// Updates a customs declaration and requeues processing. Backend patching preserves the original `customs`, `certificate_id`, and `certificate_name` values and only accepts a new `merchant_customs_no`. Pending declarations cannot be patched.
-        /// </summary>
-        /// <param name="storeId">Required parameter: The unique identifier of the store..</param>
-        /// <param name="chargeId">Required parameter: The unique identifier of the charge..</param>
-        /// <param name="id">Required parameter: The unique identifier of the customs declaration..</param>
-        /// <param name="body">Required parameter: Request payload for patching a customs declaration..</param>
-        /// <param name="idempotencyKey">Optional parameter: An optional idempotency key to prevent double charges and duplicate operations. We recommend a randomly generated UUID (v4)..</param>
-        /// <param name="cancellationToken"> cancellationToken. </param>
-        /// <returns>Returns the ApiResponse of Models.CustomsDeclarationWebhookData response from the API call.</returns>
-        public async Task<ApiResponse<Models.CustomsDeclarationWebhookData>> PatchCustomsDeclarationAsync(
-                Guid storeId,
-                Guid chargeId,
-                Guid id,
-                Models.CustomsDeclarationPatchRequest body,
-                string idempotencyKey = null,
-                CancellationToken cancellationToken = default)
-            => await CreateApiCall<Models.CustomsDeclarationWebhookData>()
-              .RequestBuilder(requestBuilder => requestBuilder
-                  .Setup(new HttpMethod("PATCH"), "/stores/{storeId}/charges/{chargeId}/customs/{id}")
-                  .WithAuth("JWT_TOKEN")
-                  .Parameters(parameters => parameters
-                      .Body(b => b.Setup(body).Required())
-                      .Template(template => template.Setup("storeId", storeId))
-                      .Template(template => template.Setup("chargeId", chargeId))
-                      .Template(template => template.Setup("id", id))
-                      .Header(header => header.Setup("Content-Type", "application/json"))
-                      .Header(header => header.Setup("Idempotency-Key", idempotencyKey))))
               .ResponseHandler(responseHandler => responseHandler
                   .ErrorCase("400", CreateErrorCase("HTTP 400 Bad Request: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))
                   .ErrorCase("401", CreateErrorCase("HTTP 401 Unauthorized: {$response.body#/code}", (errorReason, context) => new ApiErrorException(errorReason, context), true))

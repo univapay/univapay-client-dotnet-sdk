@@ -15,8 +15,6 @@ Transaction Token Create Request Payment Type schema.
 | `Online` |
 | `Konbini` |
 | `BankTransfer` |
-| `QrScan` |
-| `QrMerchant` |
 
 ## Example
 

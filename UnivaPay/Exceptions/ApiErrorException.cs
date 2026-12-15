@@ -100,7 +100,7 @@ namespace UnivaPay.Exceptions
         /// | 400 | NON_SUBSCRIPTION_PAYMENT | Please specify a one-time token or recurring token to create a charge. |
         /// | 400 | NOT_ONE_TIME_TOKEN | Only one-time tokens are supported. |
         /// | 400 | NOT_SUBSCRIPTION_TOKEN | Please specify a subscription or recurring token. |
-        /// | 400 | PARTIAL_CAPTURE_NOT_ALLOWED | Partial capture is not enabled for this payment method. Capture the full authorized amount instead. |
+        /// | 400 | PARTIAL_CAPTURE_NOT_ALLOWED | Partial capture is not available. Capture the full authorized amount instead. |
         /// | 400 | PARTIAL_CAPTURE_NOT_SUPPORTED | Partial capture is not supported. |
         /// | 400 | PAYMENT_EXPIRATION_EXCEEDS_PERIOD | Payment expiration date exceeds the allowed cycle. |
         /// | 400 | PAYMENT_TYPE_NOT_ALLOWED | The payment method of the transaction token cannot be used for this operation (for example, a bank transfer token on a subscription). |
