@@ -122,14 +122,6 @@ Store store = new Store
             PrepaidEnabled = false,
             ThreeDsRequired = true,
         },
-        QrScanConfiguration = new MerchantWebhookQrScanConfiguration
-        {
-            Enabled = true,
-            ForbiddenQrScanGateways = new List<string>
-            {
-                "wechat",
-            },
-        },
         ConvenienceConfiguration = new MerchantWebhookConvenienceConfiguration
         {
             Enabled = true,

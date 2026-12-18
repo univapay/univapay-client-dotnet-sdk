@@ -16,8 +16,6 @@ Stored transaction token resource. `payment_type` discriminates which variant ap
 | [`OnlineTransactionToken`](../../../doc/models/online-transaction-token.md) | TransactionToken.FromOnlineTransactionToken(OnlineTransactionToken onlineTransactionToken) |
 | [`BankTransferTransactionToken`](../../../doc/models/bank-transfer-transaction-token.md) | TransactionToken.FromBankTransferTransactionToken(BankTransferTransactionToken bankTransferTransactionToken) |
 | [`PaidyTransactionToken`](../../../doc/models/paidy-transaction-token.md) | TransactionToken.FromPaidyTransactionToken(PaidyTransactionToken paidyTransactionToken) |
-| [`QrScanTransactionToken`](../../../doc/models/qr-scan-transaction-token.md) | TransactionToken.FromQrScanTransactionToken(QrScanTransactionToken qrScanTransactionToken) |
-| [`QrMerchantTransactionToken`](../../../doc/models/qr-merchant-transaction-token.md) | TransactionToken.FromQrMerchantTransactionToken(QrMerchantTransactionToken qrMerchantTransactionToken) |
 
 ## CardTransactionToken
 
@@ -271,87 +269,6 @@ TransactionToken value = TransactionToken.FromPaidyTransactionToken(
                 City = "Minato",
                 State = "Tokyo",
             },
-        },
-        Id = new Guid("6426bbd2-17bd-41bf-883b-1fe970db48ee"),
-        StoreId = new Guid("fc264608-9a9e-495e-844e-a08129a81af4"),
-        Email = "test@univapay.com",
-        Active = true,
-        Mode = TransactionTokenMode.Live,
-        Type = TransactionTokenType.OneTime,
-        UsageLimit = "example",
-        Confirmed = true,
-        Metadata = new Dictionary<string, TransactionTokenMetadataAdditionalProperties>
-        {
-            ["customer_id"] = TransactionTokenMetadataAdditionalProperties.FromString("cust_12345"),
-        },
-        CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
-            provider: CultureInfo.InvariantCulture,
-            DateTimeStyles.RoundtripKind),
-        UpdatedOn = DateTime.ParseExact("2026-04-09T07:35:50Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
-            provider: CultureInfo.InvariantCulture,
-            DateTimeStyles.RoundtripKind),
-        LastUsedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
-            provider: CultureInfo.InvariantCulture,
-            DateTimeStyles.RoundtripKind),
-    }
-);
-```
-
-## QrScanTransactionToken
-
-### Initialization Code
-
-#### Example
-
-```csharp
-TransactionToken value = TransactionToken.FromQrScanTransactionToken(
-    new QrScanTransactionToken
-    {
-        PaymentType = "qr_scan",
-        Data = new TokenResponseQrScanData
-        {
-            Brand = "pay_pay",
-        },
-        Id = new Guid("6426bbd2-17bd-41bf-883b-1fe970db48ee"),
-        StoreId = new Guid("fc264608-9a9e-495e-844e-a08129a81af4"),
-        Email = "test@univapay.com",
-        Active = true,
-        Mode = TransactionTokenMode.Live,
-        Type = TransactionTokenType.OneTime,
-        UsageLimit = "example",
-        Confirmed = true,
-        Metadata = new Dictionary<string, TransactionTokenMetadataAdditionalProperties>
-        {
-            ["customer_id"] = TransactionTokenMetadataAdditionalProperties.FromString("cust_12345"),
-        },
-        CreatedOn = DateTime.ParseExact("2026-04-09T07:35:50Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
-            provider: CultureInfo.InvariantCulture,
-            DateTimeStyles.RoundtripKind),
-        UpdatedOn = DateTime.ParseExact("2026-04-09T07:35:50Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
-            provider: CultureInfo.InvariantCulture,
-            DateTimeStyles.RoundtripKind),
-        LastUsedOn = DateTime.ParseExact("2026-04-09T07:35:50.000000Z", "yyyy'-'MM'-'dd'T'HH':'mm':'ss.FFFFFFFK",
-            provider: CultureInfo.InvariantCulture,
-            DateTimeStyles.RoundtripKind),
-    }
-);
-```
-
-## QrMerchantTransactionToken
-
-### Initialization Code
-
-#### Example
-
-```csharp
-TransactionToken value = TransactionToken.FromQrMerchantTransactionToken(
-    new QrMerchantTransactionToken
-    {
-        PaymentType = "qr_merchant",
-        Data = new TokenResponseQrMerchantData
-        {
-            QrImageUrl = "71001234567890202604141200450",
-            Brand = "pay_pay_merchant",
         },
         Id = new Guid("6426bbd2-17bd-41bf-883b-1fe970db48ee"),
         StoreId = new Guid("fc264608-9a9e-495e-844e-a08129a81af4"),

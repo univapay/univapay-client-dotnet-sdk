@@ -14,8 +14,6 @@
 | `Normal` |
 | `Require` |
 | `Force` |
-| `Skip` |
-| `IfAvailable` |
 | `Provided` |
 
 ## Example
@@ -23,6 +21,6 @@
 ```csharp
 using UnivaPay.Models;
 
-SubscriptionThreeDsMode subscriptionThreeDsMode = SubscriptionThreeDsMode.IfAvailable;
+SubscriptionThreeDsMode subscriptionThreeDsMode = SubscriptionThreeDsMode.Force;
 ```
 

@@ -23,18 +23,6 @@ namespace UnivaPay.Models
         Card,
 
         /// <summary>
-        /// QrScan.
-        /// </summary>
-        [EnumMember(Value = "qr_scan")]
-        QrScan,
-
-        /// <summary>
-        /// QrMerchant.
-        /// </summary>
-        [EnumMember(Value = "qr_merchant")]
-        QrMerchant,
-
-        /// <summary>
         /// Konbini.
         /// </summary>
         [EnumMember(Value = "konbini")]

@@ -95,10 +95,6 @@ namespace UnivaPay.Models
         /// | 319 | Suspected fraud (security restriction). |
         /// | 320 | An error occurred in the bank's system. |
         /// | 321 | Dynamic descriptor is not supported. |
-        /// | 322 | Barcode/QR code is invalid. |
-        /// | 323 | Barcode/QR code has expired. |
-        /// | 324 | This barcode/QR code has already been processed. |
-        /// | 325 | This barcode/QR code is currently being processed. |
         /// | 326 | Rejected due to a high-risk profile. |
         /// | 327 | Payment deadline (5-minute timeout) has expired. |
         /// | 328 | Recovery failed. Manual intervention is required. |
@@ -113,7 +109,6 @@ namespace UnivaPay.Models
         /// | 337 | Exceeded the payment limit for this merchant. |
         /// | 338 | Payment information not found. |
         /// | 339 | Duplicate payment information. |
-        /// | 340 | This consumer's retail QR account was rejected by the gateway. |
         /// | 341 | This merchant lacks the necessary information for this gateway. |
         /// | 342 | Cross-border transaction not permitted: unauthorized currency. |
         /// | 343 | Payment could not be processed due to a server error at the gateway. |

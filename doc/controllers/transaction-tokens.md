@@ -117,18 +117,6 @@ try
             // TODO: handle paidyTransactionToken here
             Console.WriteLine(paidyTransactionToken);
             return null;
-        },
-        qrScanTransactionToken: qrScanTransactionToken =>
-        {
-            // TODO: handle qrScanTransactionToken here
-            Console.WriteLine(qrScanTransactionToken);
-            return null;
-        },
-        qrMerchantTransactionToken: qrMerchantTransactionToken =>
-        {
-            // TODO: handle qrMerchantTransactionToken here
-            Console.WriteLine(qrMerchantTransactionToken);
-            return null;
         });
 }
 catch (ApiException e)
@@ -593,18 +581,6 @@ try
             // TODO: handle paidyTransactionToken here
             Console.WriteLine(paidyTransactionToken);
             return null;
-        },
-        qrScanTransactionToken: qrScanTransactionToken =>
-        {
-            // TODO: handle qrScanTransactionToken here
-            Console.WriteLine(qrScanTransactionToken);
-            return null;
-        },
-        qrMerchantTransactionToken: qrMerchantTransactionToken =>
-        {
-            // TODO: handle qrMerchantTransactionToken here
-            Console.WriteLine(qrMerchantTransactionToken);
-            return null;
         });
 }
 catch (ApiException e)
@@ -802,18 +778,6 @@ try
         {
             // TODO: handle paidyTransactionToken here
             Console.WriteLine(paidyTransactionToken);
-            return null;
-        },
-        qrScanTransactionToken: qrScanTransactionToken =>
-        {
-            // TODO: handle qrScanTransactionToken here
-            Console.WriteLine(qrScanTransactionToken);
-            return null;
-        },
-        qrMerchantTransactionToken: qrMerchantTransactionToken =>
-        {
-            // TODO: handle qrMerchantTransactionToken here
-            Console.WriteLine(qrMerchantTransactionToken);
             return null;
         });
 }

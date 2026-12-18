@@ -12,8 +12,6 @@ Payment type identifier used throughout the checkout configuration.
 | Name |
 |  --- |
 | `Card` |
-| `QrScan` |
-| `QrMerchant` |
 | `Konbini` |
 | `ApplePay` |
 | `Paidy` |
@@ -25,6 +23,6 @@ Payment type identifier used throughout the checkout configuration.
 ```csharp
 using UnivaPay.Models;
 
-CheckoutPaymentType checkoutPaymentType = CheckoutPaymentType.ApplePay;
+CheckoutPaymentType checkoutPaymentType = CheckoutPaymentType.Online;
 ```
 

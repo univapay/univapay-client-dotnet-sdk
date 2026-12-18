@@ -28,7 +28,6 @@ Card payment settings applied to checkout.
 | `AllowDirectTokenCreation` | `bool?` | Optional | Whether direct card token creation is allowed without a hosted capture flow. |
 | `ThreeDsRequired` | `bool?` | Optional | Whether 3-D Secure is required for eligible card flows. |
 | `ThreeDsAddressRequired` | `bool?` | Optional | Whether billing address data is required when running 3-D Secure. |
-| `ThreeDsSkipEnabled` | `bool?` | Optional | Whether privileged callers may request a 3-D Secure skip. |
 | `ThreeDsPhoneNumberRequired` | `bool?` | Optional | Whether a phone number is required when running 3-D Secure. |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 
@@ -50,7 +49,6 @@ CheckoutCardConfiguration checkoutCardConfiguration = new CheckoutCardConfigurat
     AllowDirectTokenCreation = true,
     ThreeDsRequired = false,
     ThreeDsAddressRequired = false,
-    ThreeDsSkipEnabled = false,
     ThreeDsPhoneNumberRequired = true,
     ["exampleAdditionalProperty"] = ApiHelper.JsonDeserialize<object>("{\"key1\":\"val1\",\"key2\":\"val2\"}"),
 };

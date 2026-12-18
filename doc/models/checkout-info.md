@@ -21,7 +21,6 @@ Merchant/store checkout configuration: enabled payment methods and their limits,
 | `InstallmentsConfiguration` | [`CheckoutInstallmentsConfiguration`](../../doc/models/checkout-installments-configuration.md) | Optional | Installment plan configuration applied to checkout. |
 | `SubscriptionPlanConfiguration` | [`CheckoutSubscriptionPlanConfiguration`](../../doc/models/checkout-subscription-plan-configuration.md) | Optional | Univapay-side subscription plan configuration applied to checkout. |
 | `CheckoutConfiguration` | [`CheckoutEcConfiguration`](../../doc/models/checkout-ec-configuration.md) | Optional | EC checkout feature toggles for hosted email receipts and product line items. |
-| `QrScanConfiguration` | [`CheckoutQrScanConfiguration`](../../doc/models/checkout-qr-scan-configuration.md) | Optional | QR-scan (CPM) payment settings applied to checkout. |
 | `ConvenienceConfiguration` | [`CheckoutConvenienceConfiguration`](../../doc/models/checkout-convenience-configuration.md) | Optional | Convenience-store (konbini) payment settings applied to checkout. |
 | `PaidyConfiguration` | [`CheckoutPaidyConfiguration`](../../doc/models/checkout-paidy-configuration.md) | Optional | Paidy payment feature toggle. |
 | `PaidyPublicKey` | `string` | Optional | Public key used to initialize the Paidy widget. `null` when Paidy is not configured for this store. |
@@ -66,7 +65,6 @@ CheckoutInfo checkoutInfo = new CheckoutInfo
             PaymentType = CheckoutPaymentType.Card,
             Brand = "visa",
             CardBrand = "visa",
-            QrBrand = "qr_brand4",
             OnlineBrand = "online_brand2",
             DynamicInfo = false,
             SupportAuthCapture = true,
@@ -76,25 +74,6 @@ CheckoutInfo checkoutInfo = new CheckoutInfo
             SupportedCurrencies = null,
             CvvAuth = false,
             InstallmentCapable = true,
-            McpCapable = false,
-            McpOnly = false,
-            ["exampleAdditionalProperty"] = ApiHelper.JsonDeserialize<object>("{\"key1\":\"val1\",\"key2\":\"val2\"}"),
-        },
-        new CheckoutSupportedBrand
-        {
-            PaymentType = CheckoutPaymentType.QrMerchant,
-            Brand = "alipay_merchant_qr",
-            CardBrand = "card_brand4",
-            QrBrand = "alipay_merchant_qr",
-            OnlineBrand = "online_brand2",
-            DynamicInfo = false,
-            SupportAuthCapture = false,
-            RequiresFullName = false,
-            RequiresCvv = false,
-            CountriesAllowed = null,
-            SupportedCurrencies = null,
-            CvvAuth = false,
-            InstallmentCapable = false,
             McpCapable = false,
             McpOnly = false,
             ["exampleAdditionalProperty"] = ApiHelper.JsonDeserialize<object>("{\"key1\":\"val1\",\"key2\":\"val2\"}"),

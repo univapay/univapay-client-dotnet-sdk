@@ -66,7 +66,6 @@ namespace UnivaPay.Models
         /// <param name="paymentType">payment_type.</param>
         /// <param name="brand">brand.</param>
         /// <param name="cardBrand">card_brand.</param>
-        /// <param name="qrBrand">qr_brand.</param>
         /// <param name="onlineBrand">online_brand.</param>
         /// <param name="dynamicInfo">dynamic_info.</param>
         /// <param name="supportAuthCapture">support_auth_capture.</param>
@@ -82,7 +81,6 @@ namespace UnivaPay.Models
             Models.CheckoutPaymentType? paymentType = null,
             string brand = null,
             string cardBrand = null,
-            string qrBrand = null,
             string onlineBrand = null,
             bool? dynamicInfo = null,
             bool? supportAuthCapture = null,
@@ -100,7 +98,6 @@ namespace UnivaPay.Models
             this.PaymentType = paymentType;
             this.Brand = brand;
             this.CardBrand = cardBrand;
-            this.QrBrand = qrBrand;
             this.OnlineBrand = onlineBrand;
             this.DynamicInfo = dynamicInfo;
             this.SupportAuthCapture = supportAuthCapture;
@@ -130,7 +127,7 @@ namespace UnivaPay.Models
 
         /// <summary>
         /// <![CDATA[
-        /// Brand identifier for `payment_type`. For `card` and `apple_pay`, one of the common `CardBrand` values (`visa`, `mastercard`, `american_express`, `maestro`, `discover`, `jcb`, `diners_club`, `private_label`, `unionpay`) or an `unmapped_<raw value>` fallback. For `qr_scan`, a QR-CPM brand (e.g. `pay_pay`, `we_chat`, `qq`, `line_pay`, `au_pay`, `alipay_china`). For `qr_merchant`, a QR-MPM brand (e.g. `rakuten_pay_merchant`, `alipay_merchant_qr`, `pay_pay_merchant`, `d_barai_mpm`, `we_chat_mpm`). For `online`, an online-redirect brand (e.g. `alipay_online`, `pay_pay_online`, `we_chat_online`, `d_barai_online`, `kakaopay`). For `konbini`, a convenience-store brand (e.g. `seven_eleven`, `family_mart`, `lawson`). For `paidy` and `bank_transfer`, the payment type's own identifier. The full brand catalogue is large and gateway-dependent — treat this as an open string, not a fixed set.
+        /// Brand identifier for `payment_type`. For `card` and `apple_pay`, one of the common `CardBrand` values (`visa`, `mastercard`, `american_express`, `maestro`, `discover`, `jcb`, `diners_club`, `private_label`, `unionpay`) or an `unmapped_<raw value>` fallback. For `online`, an online-redirect brand (e.g. `alipay_online`, `pay_pay_online`, `we_chat_online`, `d_barai_online`, `kakaopay`). For `konbini`, a convenience-store brand (e.g. `seven_eleven`, `family_mart`, `lawson`). For `paidy` and `bank_transfer`, the payment type's own identifier. The full brand catalogue is large and gateway-dependent — treat this as an open string, not a fixed set.
         /// ]]>
         /// </summary>
         [JsonProperty("brand", NullValueHandling = NullValueHandling.Ignore)]
@@ -141,12 +138,6 @@ namespace UnivaPay.Models
         /// </summary>
         [JsonProperty("card_brand", NullValueHandling = NullValueHandling.Ignore)]
         public string CardBrand { get; set; }
-
-        /// <summary>
-        /// Legacy alias of `brand`. Present only when `payment_type` is `qr_merchant`.
-        /// </summary>
-        [JsonProperty("qr_brand", NullValueHandling = NullValueHandling.Ignore)]
-        public string QrBrand { get; set; }
 
         /// <summary>
         /// Legacy alias of `brand`. Present only when `payment_type` is `online`.
@@ -288,7 +279,6 @@ namespace UnivaPay.Models
             toStringOutput.Add($"PaymentType = {(this.PaymentType == null ? "null" : this.PaymentType.ToString())}");
             toStringOutput.Add($"Brand = {this.Brand ?? "null"}");
             toStringOutput.Add($"CardBrand = {this.CardBrand ?? "null"}");
-            toStringOutput.Add($"QrBrand = {this.QrBrand ?? "null"}");
             toStringOutput.Add($"OnlineBrand = {this.OnlineBrand ?? "null"}");
             toStringOutput.Add($"DynamicInfo = {(this.DynamicInfo == null ? "null" : this.DynamicInfo.ToString())}");
             toStringOutput.Add($"SupportAuthCapture = {(this.SupportAuthCapture == null ? "null" : this.SupportAuthCapture.ToString())}");

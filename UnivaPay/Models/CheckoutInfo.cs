@@ -71,7 +71,6 @@ namespace UnivaPay.Models
         /// <param name="installmentsConfiguration">installments_configuration.</param>
         /// <param name="subscriptionPlanConfiguration">subscription_plan_configuration.</param>
         /// <param name="checkoutConfiguration">checkout_configuration.</param>
-        /// <param name="qrScanConfiguration">qr_scan_configuration.</param>
         /// <param name="convenienceConfiguration">convenience_configuration.</param>
         /// <param name="paidyConfiguration">paidy_configuration.</param>
         /// <param name="paidyPublicKey">paidy_public_key.</param>
@@ -90,7 +89,6 @@ namespace UnivaPay.Models
             Models.CheckoutInstallmentsConfiguration installmentsConfiguration = null,
             Models.CheckoutSubscriptionPlanConfiguration subscriptionPlanConfiguration = null,
             Models.CheckoutEcConfiguration checkoutConfiguration = null,
-            Models.CheckoutQrScanConfiguration qrScanConfiguration = null,
             Models.CheckoutConvenienceConfiguration convenienceConfiguration = null,
             Models.CheckoutPaidyConfiguration paidyConfiguration = null,
             string paidyPublicKey = null,
@@ -111,7 +109,6 @@ namespace UnivaPay.Models
             this.InstallmentsConfiguration = installmentsConfiguration;
             this.SubscriptionPlanConfiguration = subscriptionPlanConfiguration;
             this.CheckoutConfiguration = checkoutConfiguration;
-            this.QrScanConfiguration = qrScanConfiguration;
             this.ConvenienceConfiguration = convenienceConfiguration;
             this.PaidyConfiguration = paidyConfiguration;
 
@@ -178,12 +175,6 @@ namespace UnivaPay.Models
         /// </summary>
         [JsonProperty("checkout_configuration", NullValueHandling = NullValueHandling.Ignore)]
         public Models.CheckoutEcConfiguration CheckoutConfiguration { get; set; }
-
-        /// <summary>
-        /// QR-scan (CPM) payment settings applied to checkout.
-        /// </summary>
-        [JsonProperty("qr_scan_configuration", NullValueHandling = NullValueHandling.Ignore)]
-        public Models.CheckoutQrScanConfiguration QrScanConfiguration { get; set; }
 
         /// <summary>
         /// Convenience-store (konbini) payment settings applied to checkout.
@@ -318,7 +309,6 @@ namespace UnivaPay.Models
             toStringOutput.Add($"InstallmentsConfiguration = {(this.InstallmentsConfiguration == null ? "null" : this.InstallmentsConfiguration.ToString())}");
             toStringOutput.Add($"SubscriptionPlanConfiguration = {(this.SubscriptionPlanConfiguration == null ? "null" : this.SubscriptionPlanConfiguration.ToString())}");
             toStringOutput.Add($"CheckoutConfiguration = {(this.CheckoutConfiguration == null ? "null" : this.CheckoutConfiguration.ToString())}");
-            toStringOutput.Add($"QrScanConfiguration = {(this.QrScanConfiguration == null ? "null" : this.QrScanConfiguration.ToString())}");
             toStringOutput.Add($"ConvenienceConfiguration = {(this.ConvenienceConfiguration == null ? "null" : this.ConvenienceConfiguration.ToString())}");
             toStringOutput.Add($"PaidyConfiguration = {(this.PaidyConfiguration == null ? "null" : this.PaidyConfiguration.ToString())}");
             toStringOutput.Add($"PaidyPublicKey = {this.PaidyPublicKey ?? "null"}");

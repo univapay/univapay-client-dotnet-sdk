@@ -83,7 +83,7 @@ Subscription subscription = new Subscription
         DateTimeStyles.RoundtripKind),
     ThreeDs = new SubscriptionThreeDs
     {
-        Mode = SubscriptionThreeDsMode.Normal,
+        Mode = SubscriptionThreeDsMode.Force,
         RedirectEndpoint = "redirect_endpoint8",
         RedirectId = new Guid("000023a4-0000-0000-0000-000000000000"),
         ["exampleAdditionalProperty"] = ApiHelper.JsonDeserialize<object>("{\"key1\":\"val1\",\"key2\":\"val2\"}"),

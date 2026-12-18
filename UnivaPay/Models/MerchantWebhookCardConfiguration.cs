@@ -57,7 +57,6 @@ namespace UnivaPay.Models
         private bool? onlyDirectCurrency;
         private bool? threeDsRequired;
         private bool? threeDsAddressRequired;
-        private bool? threeDsSkipEnabled;
         private bool? allowDirectTokenCreation;
         private bool? threeDsPhoneNumberRequired;
         private Dictionary<string, bool> shouldSerialize = new Dictionary<string, bool>
@@ -76,7 +75,6 @@ namespace UnivaPay.Models
             { "only_direct_currency", false },
             { "three_ds_required", false },
             { "three_ds_address_required", false },
-            { "three_ds_skip_enabled", false },
             { "allow_direct_token_creation", false },
             { "three_ds_phone_number_required", false },
         };
@@ -107,7 +105,6 @@ namespace UnivaPay.Models
         /// <param name="onlyDirectCurrency">only_direct_currency.</param>
         /// <param name="threeDsRequired">three_ds_required.</param>
         /// <param name="threeDsAddressRequired">three_ds_address_required.</param>
-        /// <param name="threeDsSkipEnabled">three_ds_skip_enabled.</param>
         /// <param name="allowDirectTokenCreation">allow_direct_token_creation.</param>
         /// <param name="threeDsPhoneNumberRequired">three_ds_phone_number_required.</param>
         public MerchantWebhookCardConfiguration(
@@ -125,7 +122,6 @@ namespace UnivaPay.Models
             bool? onlyDirectCurrency = null,
             bool? threeDsRequired = null,
             bool? threeDsAddressRequired = null,
-            bool? threeDsSkipEnabled = null,
             bool? allowDirectTokenCreation = null,
             bool? threeDsPhoneNumberRequired = null)
         {
@@ -200,11 +196,6 @@ namespace UnivaPay.Models
             if (threeDsAddressRequired != null)
             {
                 this.ThreeDsAddressRequired = threeDsAddressRequired;
-            }
-
-            if (threeDsSkipEnabled != null)
-            {
-                this.ThreeDsSkipEnabled = threeDsSkipEnabled;
             }
 
             if (allowDirectTokenCreation != null)
@@ -471,24 +462,6 @@ namespace UnivaPay.Models
         }
 
         /// <summary>
-        /// Allows privileged callers to request 3-D Secure skip mode.
-        /// </summary>
-        [JsonProperty("three_ds_skip_enabled")]
-        public bool? ThreeDsSkipEnabled
-        {
-            get
-            {
-                return this.threeDsSkipEnabled;
-            }
-
-            set
-            {
-                this.shouldSerialize["three_ds_skip_enabled"] = true;
-                this.threeDsSkipEnabled = value;
-            }
-        }
-
-        /// <summary>
         /// Allows direct card token creation without hosted capture flows.
         /// </summary>
         [JsonProperty("allow_direct_token_creation")]
@@ -629,13 +602,6 @@ namespace UnivaPay.Models
         public void UnsetThreeDsAddressRequired()
         {
             this.shouldSerialize["three_ds_address_required"] = false;
-        }
-        /// <summary>
-        /// Marks the field to not be serialized.
-        /// </summary>
-        public void UnsetThreeDsSkipEnabled()
-        {
-            this.shouldSerialize["three_ds_skip_enabled"] = false;
         }
         /// <summary>
         /// Marks the field to not be serialized.
@@ -782,15 +748,6 @@ namespace UnivaPay.Models
         /// Checks if the field should be serialized or not.
         /// </summary>
         /// <returns>A boolean weather the field should be serialized or not.</returns>
-        public bool ShouldSerializeThreeDsSkipEnabled()
-        {
-            return this.shouldSerialize["three_ds_skip_enabled"];
-        }
-
-        /// <summary>
-        /// Checks if the field should be serialized or not.
-        /// </summary>
-        /// <returns>A boolean weather the field should be serialized or not.</returns>
         public bool ShouldSerializeAllowDirectTokenCreation()
         {
             return this.shouldSerialize["allow_direct_token_creation"];
@@ -825,7 +782,6 @@ namespace UnivaPay.Models
             toStringOutput.Add($"OnlyDirectCurrency = {(this.OnlyDirectCurrency == null ? "null" : this.OnlyDirectCurrency.ToString())}");
             toStringOutput.Add($"ThreeDsRequired = {(this.ThreeDsRequired == null ? "null" : this.ThreeDsRequired.ToString())}");
             toStringOutput.Add($"ThreeDsAddressRequired = {(this.ThreeDsAddressRequired == null ? "null" : this.ThreeDsAddressRequired.ToString())}");
-            toStringOutput.Add($"ThreeDsSkipEnabled = {(this.ThreeDsSkipEnabled == null ? "null" : this.ThreeDsSkipEnabled.ToString())}");
             toStringOutput.Add($"AllowDirectTokenCreation = {(this.AllowDirectTokenCreation == null ? "null" : this.AllowDirectTokenCreation.ToString())}");
             toStringOutput.Add($"ThreeDsPhoneNumberRequired = {(this.ThreeDsPhoneNumberRequired == null ? "null" : this.ThreeDsPhoneNumberRequired.ToString())}");
 

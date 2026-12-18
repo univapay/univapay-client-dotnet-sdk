@@ -19,7 +19,7 @@ Payment-type-specific details for this row. This is a single flat object coverin
 | `CardholderPhoneNumber` | `string` | Optional | Cardholder phone number. Present for `paidy` rows only. |
 | `CustomerName` | `string` | Optional | Customer name as entered at checkout. Present for `konbini` rows only (empty string when not provided). |
 | `ConvenienceStore` | `string` | Optional | Legacy duplicate of `brand`. Present for `konbini` rows only. |
-| `Brand` | `string` | Optional | Raw brand identifier for the payment method. Present for every payment type; the value set is payment-type-specific (e.g. card brands for `card`/`apple_pay`, QR brands for `qr_scan`/`qr_merchant`, online-wallet brands for `online`, convenience-store brands for `konbini`, `paidy` for `paidy` rows). Nullable for `qr_scan`, `qr_merchant`, and `online`; always non-null for the other types. |
+| `Brand` | `string` | Optional | Raw brand identifier for the payment method. Present for every payment type; the value set is payment-type-specific (e.g. card brands for `card`/`apple_pay`, online-wallet brands for `online`, convenience-store brands for `konbini`, `paidy` for `paidy` rows). Nullable for `online`; always non-null for the other types. |
 | `Gateway` | `string` | Optional | Raw gateway identifier that processed the payment. Present for every payment type. |
 | `ServiceProvider` | `string` | Optional | The processor or service provider that handled the payment (for example `credit`), or `null` when not reported. |
 | `Refunds` | [`List<TransactionHistoryRefund>`](../../doc/models/transaction-history-refund.md) | Optional | Refunds issued against this charge. Present for charge rows only (`type: charge`); absent for refund rows. |

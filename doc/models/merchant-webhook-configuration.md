@@ -34,10 +34,8 @@ Merchant configuration object as serialized by the backend.
 | `CustomerManagementConfiguration` | [`MerchantWebhookCustomerManagementConfiguration`](../../doc/models/merchant-webhook-customer-management-configuration.md) | Optional | Customer-management defaults. |
 | `DescriptorProvidedConfiguration` | `bool?` | Optional | Whether statement descriptors can be provided by merchants. |
 | `CardConfiguration` | [`MerchantWebhookCardConfiguration`](../../doc/models/merchant-webhook-card-configuration.md) | Optional | Card payment settings. |
-| `QrScanConfiguration` | [`MerchantWebhookQrScanConfiguration`](../../doc/models/merchant-webhook-qr-scan-configuration.md) | Optional | QR scan payment settings. |
 | `ConvenienceConfiguration` | [`MerchantWebhookConvenienceConfiguration`](../../doc/models/merchant-webhook-convenience-configuration.md) | Optional | Convenience-store payment settings. |
 | `PaidyConfiguration` | [`MerchantWebhookPaidyConfiguration`](../../doc/models/merchant-webhook-paidy-configuration.md) | Optional | Paidy payment settings. |
-| `QrMerchantConfiguration` | [`MerchantWebhookQrMerchantConfiguration`](../../doc/models/merchant-webhook-qr-merchant-configuration.md) | Optional | QR merchant payment settings. |
 | `OnlineConfiguration` | [`MerchantWebhookOnlineConfiguration`](../../doc/models/merchant-webhook-online-configuration.md) | Optional | Online payment settings. |
 | `BankTransferConfiguration` | [`MerchantWebhookBankTransferConfiguration`](../../doc/models/merchant-webhook-bank-transfer-configuration.md) | Optional | Bank transfer payment settings. |
 | `PlatformCredentialsEnabled` | `bool?` | Optional | Whether platform credentials are enabled. |
@@ -210,24 +208,12 @@ MerchantWebhookConfiguration merchantWebhookConfiguration = new MerchantWebhookC
         ThreeDsRequired = true,
         AllowDirectTokenCreation = false,
     },
-    QrScanConfiguration = new MerchantWebhookQrScanConfiguration
-    {
-        Enabled = true,
-        ForbiddenQrScanGateways = new List<string>
-        {
-            "wechat",
-        },
-    },
     ConvenienceConfiguration = new MerchantWebhookConvenienceConfiguration
     {
         Enabled = true,
         Expiration = "P3D",
     },
     PaidyConfiguration = new MerchantWebhookPaidyConfiguration
-    {
-        Enabled = false,
-    },
-    QrMerchantConfiguration = new MerchantWebhookQrMerchantConfiguration
     {
         Enabled = false,
     },

@@ -84,7 +84,6 @@ namespace UnivaPay.Models
         /// <param name="allowDirectTokenCreation">allow_direct_token_creation.</param>
         /// <param name="threeDsRequired">three_ds_required.</param>
         /// <param name="threeDsAddressRequired">three_ds_address_required.</param>
-        /// <param name="threeDsSkipEnabled">three_ds_skip_enabled.</param>
         /// <param name="threeDsPhoneNumberRequired">three_ds_phone_number_required.</param>
         public CheckoutCardConfiguration(
             bool? enabled = null,
@@ -102,7 +101,6 @@ namespace UnivaPay.Models
             bool? allowDirectTokenCreation = null,
             bool? threeDsRequired = null,
             bool? threeDsAddressRequired = null,
-            bool? threeDsSkipEnabled = null,
             bool? threeDsPhoneNumberRequired = null)
         {
             this.additionalProperties = new Dictionary<string, JToken>();
@@ -142,7 +140,6 @@ namespace UnivaPay.Models
             this.AllowDirectTokenCreation = allowDirectTokenCreation;
             this.ThreeDsRequired = threeDsRequired;
             this.ThreeDsAddressRequired = threeDsAddressRequired;
-            this.ThreeDsSkipEnabled = threeDsSkipEnabled;
             this.ThreeDsPhoneNumberRequired = threeDsPhoneNumberRequired;
         }
 
@@ -299,12 +296,6 @@ namespace UnivaPay.Models
         public bool? ThreeDsAddressRequired { get; set; }
 
         /// <summary>
-        /// Whether privileged callers may request a 3-D Secure skip.
-        /// </summary>
-        [JsonProperty("three_ds_skip_enabled", NullValueHandling = NullValueHandling.Ignore)]
-        public bool? ThreeDsSkipEnabled { get; set; }
-
-        /// <summary>
         /// Whether a phone number is required when running 3-D Secure.
         /// </summary>
         [JsonProperty("three_ds_phone_number_required", NullValueHandling = NullValueHandling.Ignore)]
@@ -420,7 +411,6 @@ namespace UnivaPay.Models
             toStringOutput.Add($"AllowDirectTokenCreation = {(this.AllowDirectTokenCreation == null ? "null" : this.AllowDirectTokenCreation.ToString())}");
             toStringOutput.Add($"ThreeDsRequired = {(this.ThreeDsRequired == null ? "null" : this.ThreeDsRequired.ToString())}");
             toStringOutput.Add($"ThreeDsAddressRequired = {(this.ThreeDsAddressRequired == null ? "null" : this.ThreeDsAddressRequired.ToString())}");
-            toStringOutput.Add($"ThreeDsSkipEnabled = {(this.ThreeDsSkipEnabled == null ? "null" : this.ThreeDsSkipEnabled.ToString())}");
             toStringOutput.Add($"ThreeDsPhoneNumberRequired = {(this.ThreeDsPhoneNumberRequired == null ? "null" : this.ThreeDsPhoneNumberRequired.ToString())}");
 
             additionalProperties?

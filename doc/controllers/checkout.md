@@ -69,7 +69,6 @@ catch (ApiException e)
     "allow_direct_token_creation": true,
     "three_ds_required": false,
     "three_ds_address_required": false,
-    "three_ds_skip_enabled": false,
     "three_ds_phone_number_required": true
   },
   "subscription_configuration": {
@@ -109,10 +108,6 @@ catch (ApiException e)
     "ec_products": {
       "enabled": false
     }
-  },
-  "qr_scan_configuration": {
-    "enabled": true,
-    "forbidden_qr_scan_gateways": null
   },
   "convenience_configuration": {
     "enabled": true,
@@ -180,21 +175,6 @@ catch (ApiException e)
       "supported_currencies": null,
       "cvv_auth": false,
       "installment_capable": true,
-      "mcp_capable": false,
-      "mcp_only": false
-    },
-    {
-      "payment_type": "qr_merchant",
-      "brand": "alipay_merchant_qr",
-      "qr_brand": "alipay_merchant_qr",
-      "dynamic_info": false,
-      "support_auth_capture": false,
-      "requires_full_name": false,
-      "requires_cvv": false,
-      "countries_allowed": null,
-      "supported_currencies": null,
-      "cvv_auth": false,
-      "installment_capable": false,
       "mcp_capable": false,
       "mcp_only": false
     }

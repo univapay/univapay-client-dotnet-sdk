@@ -96,10 +96,8 @@ namespace UnivaPay.Models
         /// <param name="customerManagementConfiguration">customer_management_configuration.</param>
         /// <param name="descriptorProvidedConfiguration">descriptor_provided_configuration.</param>
         /// <param name="cardConfiguration">card_configuration.</param>
-        /// <param name="qrScanConfiguration">qr_scan_configuration.</param>
         /// <param name="convenienceConfiguration">convenience_configuration.</param>
         /// <param name="paidyConfiguration">paidy_configuration.</param>
-        /// <param name="qrMerchantConfiguration">qr_merchant_configuration.</param>
         /// <param name="onlineConfiguration">online_configuration.</param>
         /// <param name="bankTransferConfiguration">bank_transfer_configuration.</param>
         /// <param name="platformCredentialsEnabled">platform_credentials_enabled.</param>
@@ -126,10 +124,8 @@ namespace UnivaPay.Models
             Models.MerchantWebhookCustomerManagementConfiguration customerManagementConfiguration = null,
             bool? descriptorProvidedConfiguration = null,
             Models.MerchantWebhookCardConfiguration cardConfiguration = null,
-            Models.MerchantWebhookQrScanConfiguration qrScanConfiguration = null,
             Models.MerchantWebhookConvenienceConfiguration convenienceConfiguration = null,
             Models.MerchantWebhookPaidyConfiguration paidyConfiguration = null,
-            Models.MerchantWebhookQrMerchantConfiguration qrMerchantConfiguration = null,
             Models.MerchantWebhookOnlineConfiguration onlineConfiguration = null,
             Models.MerchantWebhookBankTransferConfiguration bankTransferConfiguration = null,
             bool? platformCredentialsEnabled = null,
@@ -182,10 +178,8 @@ namespace UnivaPay.Models
                 this.DescriptorProvidedConfiguration = descriptorProvidedConfiguration;
             }
             this.CardConfiguration = cardConfiguration;
-            this.QrScanConfiguration = qrScanConfiguration;
             this.ConvenienceConfiguration = convenienceConfiguration;
             this.PaidyConfiguration = paidyConfiguration;
-            this.QrMerchantConfiguration = qrMerchantConfiguration;
             this.OnlineConfiguration = onlineConfiguration;
             this.BankTransferConfiguration = bankTransferConfiguration;
 
@@ -399,12 +393,6 @@ namespace UnivaPay.Models
         public Models.MerchantWebhookCardConfiguration CardConfiguration { get; set; }
 
         /// <summary>
-        /// QR scan payment settings.
-        /// </summary>
-        [JsonProperty("qr_scan_configuration", NullValueHandling = NullValueHandling.Ignore)]
-        public Models.MerchantWebhookQrScanConfiguration QrScanConfiguration { get; set; }
-
-        /// <summary>
         /// Convenience-store payment settings.
         /// </summary>
         [JsonProperty("convenience_configuration", NullValueHandling = NullValueHandling.Ignore)]
@@ -415,12 +403,6 @@ namespace UnivaPay.Models
         /// </summary>
         [JsonProperty("paidy_configuration", NullValueHandling = NullValueHandling.Ignore)]
         public Models.MerchantWebhookPaidyConfiguration PaidyConfiguration { get; set; }
-
-        /// <summary>
-        /// QR merchant payment settings.
-        /// </summary>
-        [JsonProperty("qr_merchant_configuration", NullValueHandling = NullValueHandling.Ignore)]
-        public Models.MerchantWebhookQrMerchantConfiguration QrMerchantConfiguration { get; set; }
 
         /// <summary>
         /// Online payment settings.
@@ -634,10 +616,8 @@ namespace UnivaPay.Models
             toStringOutput.Add($"CustomerManagementConfiguration = {(this.CustomerManagementConfiguration == null ? "null" : this.CustomerManagementConfiguration.ToString())}");
             toStringOutput.Add($"DescriptorProvidedConfiguration = {(this.DescriptorProvidedConfiguration == null ? "null" : this.DescriptorProvidedConfiguration.ToString())}");
             toStringOutput.Add($"CardConfiguration = {(this.CardConfiguration == null ? "null" : this.CardConfiguration.ToString())}");
-            toStringOutput.Add($"QrScanConfiguration = {(this.QrScanConfiguration == null ? "null" : this.QrScanConfiguration.ToString())}");
             toStringOutput.Add($"ConvenienceConfiguration = {(this.ConvenienceConfiguration == null ? "null" : this.ConvenienceConfiguration.ToString())}");
             toStringOutput.Add($"PaidyConfiguration = {(this.PaidyConfiguration == null ? "null" : this.PaidyConfiguration.ToString())}");
-            toStringOutput.Add($"QrMerchantConfiguration = {(this.QrMerchantConfiguration == null ? "null" : this.QrMerchantConfiguration.ToString())}");
             toStringOutput.Add($"OnlineConfiguration = {(this.OnlineConfiguration == null ? "null" : this.OnlineConfiguration.ToString())}");
             toStringOutput.Add($"BankTransferConfiguration = {(this.BankTransferConfiguration == null ? "null" : this.BankTransferConfiguration.ToString())}");
             toStringOutput.Add($"PlatformCredentialsEnabled = {(this.PlatformCredentialsEnabled == null ? "null" : this.PlatformCredentialsEnabled.ToString())}");

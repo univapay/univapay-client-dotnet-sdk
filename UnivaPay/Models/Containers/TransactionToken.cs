@@ -19,18 +19,14 @@ namespace UnivaPay.Models.Containers
             typeof(KonbiniTransactionTokenCase),
             typeof(OnlineTransactionTokenCase),
             typeof(BankTransferTransactionTokenCase),
-            typeof(PaidyTransactionTokenCase),
-            typeof(QrScanTransactionTokenCase),
-            typeof(QrMerchantTransactionTokenCase)
+            typeof(PaidyTransactionTokenCase)
         },
         new[] {
             "card",
             "konbini",
             "online",
             "bank_transfer",
-            "paidy",
-            "qr_scan",
-            "qr_merchant"
+            "paidy"
         },
         "payment_type",
         true
@@ -93,28 +89,6 @@ namespace UnivaPay.Models.Containers
         }
 
         /// <summary>
-        /// This is QrScanTransactionToken case.
-        /// </summary>
-        /// <returns>
-        /// The TransactionToken instance, wrapping the provided QrScanTransactionToken value.
-        /// </returns>
-        public static TransactionToken FromQrScanTransactionToken(QrScanTransactionToken qrScanTransactionToken)
-        {
-            return new QrScanTransactionTokenCase().Set(qrScanTransactionToken);
-        }
-
-        /// <summary>
-        /// This is QrMerchantTransactionToken case.
-        /// </summary>
-        /// <returns>
-        /// The TransactionToken instance, wrapping the provided QrMerchantTransactionToken value.
-        /// </returns>
-        public static TransactionToken FromQrMerchantTransactionToken(QrMerchantTransactionToken qrMerchantTransactionToken)
-        {
-            return new QrMerchantTransactionTokenCase().Set(qrMerchantTransactionToken);
-        }
-
-        /// <summary>
         /// Method to match from the provided one-of cases. Here parameters
         /// represents the callback functions for one-of type cases. All
         /// callback functions must have the same return type T. This typeparam T
@@ -127,9 +101,7 @@ namespace UnivaPay.Models.Containers
             Func<KonbiniTransactionToken, T> konbiniTransactionToken,
             Func<OnlineTransactionToken, T> onlineTransactionToken,
             Func<BankTransferTransactionToken, T> bankTransferTransactionToken,
-            Func<PaidyTransactionToken, T> paidyTransactionToken,
-            Func<QrScanTransactionToken, T> qrScanTransactionToken,
-            Func<QrMerchantTransactionToken, T> qrMerchantTransactionToken);
+            Func<PaidyTransactionToken, T> paidyTransactionToken);
 
         /// <summary>
         /// Method to match from the provided one-of cases. The parameters represent
@@ -145,10 +117,8 @@ namespace UnivaPay.Models.Containers
             Func<KonbiniTransactionToken, T> konbiniTransactionToken = null,
             Func<OnlineTransactionToken, T> onlineTransactionToken = null,
             Func<BankTransferTransactionToken, T> bankTransferTransactionToken = null,
-            Func<PaidyTransactionToken, T> paidyTransactionToken = null,
-            Func<QrScanTransactionToken, T> qrScanTransactionToken = null,
-            Func<QrMerchantTransactionToken, T> qrMerchantTransactionToken = null) =>
-                Match(cardTransactionToken, konbiniTransactionToken, onlineTransactionToken, bankTransferTransactionToken, paidyTransactionToken, qrScanTransactionToken, qrMerchantTransactionToken);
+            Func<PaidyTransactionToken, T> paidyTransactionToken = null) =>
+                Match(cardTransactionToken, konbiniTransactionToken, onlineTransactionToken, bankTransferTransactionToken, paidyTransactionToken);
 
         [JsonConverter(typeof(UnionTypeCaseConverter<CardTransactionTokenCase, CardTransactionToken>))]
         private sealed class CardTransactionTokenCase : TransactionToken, ICaseValue<CardTransactionTokenCase, CardTransactionToken>
@@ -160,9 +130,7 @@ namespace UnivaPay.Models.Containers
                 Func<KonbiniTransactionToken, T> konbiniTransactionToken,
                 Func<OnlineTransactionToken, T> onlineTransactionToken,
                 Func<BankTransferTransactionToken, T> bankTransferTransactionToken,
-                Func<PaidyTransactionToken, T> paidyTransactionToken,
-                Func<QrScanTransactionToken, T> qrScanTransactionToken,
-                Func<QrMerchantTransactionToken, T> qrMerchantTransactionToken) =>
+                Func<PaidyTransactionToken, T> paidyTransactionToken) =>
                    cardTransactionToken != null ? cardTransactionToken(Value) : default;
 
             public CardTransactionTokenCase Set(CardTransactionToken value)
@@ -192,9 +160,7 @@ namespace UnivaPay.Models.Containers
                 Func<KonbiniTransactionToken, T> konbiniTransactionToken,
                 Func<OnlineTransactionToken, T> onlineTransactionToken,
                 Func<BankTransferTransactionToken, T> bankTransferTransactionToken,
-                Func<PaidyTransactionToken, T> paidyTransactionToken,
-                Func<QrScanTransactionToken, T> qrScanTransactionToken,
-                Func<QrMerchantTransactionToken, T> qrMerchantTransactionToken) =>
+                Func<PaidyTransactionToken, T> paidyTransactionToken) =>
                    konbiniTransactionToken != null ? konbiniTransactionToken(Value) : default;
 
             public KonbiniTransactionTokenCase Set(KonbiniTransactionToken value)
@@ -224,9 +190,7 @@ namespace UnivaPay.Models.Containers
                 Func<KonbiniTransactionToken, T> konbiniTransactionToken,
                 Func<OnlineTransactionToken, T> onlineTransactionToken,
                 Func<BankTransferTransactionToken, T> bankTransferTransactionToken,
-                Func<PaidyTransactionToken, T> paidyTransactionToken,
-                Func<QrScanTransactionToken, T> qrScanTransactionToken,
-                Func<QrMerchantTransactionToken, T> qrMerchantTransactionToken) =>
+                Func<PaidyTransactionToken, T> paidyTransactionToken) =>
                    onlineTransactionToken != null ? onlineTransactionToken(Value) : default;
 
             public OnlineTransactionTokenCase Set(OnlineTransactionToken value)
@@ -256,9 +220,7 @@ namespace UnivaPay.Models.Containers
                 Func<KonbiniTransactionToken, T> konbiniTransactionToken,
                 Func<OnlineTransactionToken, T> onlineTransactionToken,
                 Func<BankTransferTransactionToken, T> bankTransferTransactionToken,
-                Func<PaidyTransactionToken, T> paidyTransactionToken,
-                Func<QrScanTransactionToken, T> qrScanTransactionToken,
-                Func<QrMerchantTransactionToken, T> qrMerchantTransactionToken) =>
+                Func<PaidyTransactionToken, T> paidyTransactionToken) =>
                    bankTransferTransactionToken != null ? bankTransferTransactionToken(Value) : default;
 
             public BankTransferTransactionTokenCase Set(BankTransferTransactionToken value)
@@ -288,9 +250,7 @@ namespace UnivaPay.Models.Containers
                 Func<KonbiniTransactionToken, T> konbiniTransactionToken,
                 Func<OnlineTransactionToken, T> onlineTransactionToken,
                 Func<BankTransferTransactionToken, T> bankTransferTransactionToken,
-                Func<PaidyTransactionToken, T> paidyTransactionToken,
-                Func<QrScanTransactionToken, T> qrScanTransactionToken,
-                Func<QrMerchantTransactionToken, T> qrMerchantTransactionToken) =>
+                Func<PaidyTransactionToken, T> paidyTransactionToken) =>
                    paidyTransactionToken != null ? paidyTransactionToken(Value) : default;
 
             public PaidyTransactionTokenCase Set(PaidyTransactionToken value)
@@ -300,70 +260,6 @@ namespace UnivaPay.Models.Containers
             }
 
             public PaidyTransactionToken Get()
-            {
-                return Value;
-            }
-
-            public override string ToString()
-            {
-                return Value?.ToString();
-            }
-        }
-
-        [JsonConverter(typeof(UnionTypeCaseConverter<QrScanTransactionTokenCase, QrScanTransactionToken>))]
-        private sealed class QrScanTransactionTokenCase : TransactionToken, ICaseValue<QrScanTransactionTokenCase, QrScanTransactionToken>
-        {
-            public QrScanTransactionToken Value;
-
-            public override T Match<T>(
-                Func<CardTransactionToken, T> cardTransactionToken,
-                Func<KonbiniTransactionToken, T> konbiniTransactionToken,
-                Func<OnlineTransactionToken, T> onlineTransactionToken,
-                Func<BankTransferTransactionToken, T> bankTransferTransactionToken,
-                Func<PaidyTransactionToken, T> paidyTransactionToken,
-                Func<QrScanTransactionToken, T> qrScanTransactionToken,
-                Func<QrMerchantTransactionToken, T> qrMerchantTransactionToken) =>
-                   qrScanTransactionToken != null ? qrScanTransactionToken(Value) : default;
-
-            public QrScanTransactionTokenCase Set(QrScanTransactionToken value)
-            {
-                Value = value;
-                return this;
-            }
-
-            public QrScanTransactionToken Get()
-            {
-                return Value;
-            }
-
-            public override string ToString()
-            {
-                return Value?.ToString();
-            }
-        }
-
-        [JsonConverter(typeof(UnionTypeCaseConverter<QrMerchantTransactionTokenCase, QrMerchantTransactionToken>))]
-        private sealed class QrMerchantTransactionTokenCase : TransactionToken, ICaseValue<QrMerchantTransactionTokenCase, QrMerchantTransactionToken>
-        {
-            public QrMerchantTransactionToken Value;
-
-            public override T Match<T>(
-                Func<CardTransactionToken, T> cardTransactionToken,
-                Func<KonbiniTransactionToken, T> konbiniTransactionToken,
-                Func<OnlineTransactionToken, T> onlineTransactionToken,
-                Func<BankTransferTransactionToken, T> bankTransferTransactionToken,
-                Func<PaidyTransactionToken, T> paidyTransactionToken,
-                Func<QrScanTransactionToken, T> qrScanTransactionToken,
-                Func<QrMerchantTransactionToken, T> qrMerchantTransactionToken) =>
-                   qrMerchantTransactionToken != null ? qrMerchantTransactionToken(Value) : default;
-
-            public QrMerchantTransactionTokenCase Set(QrMerchantTransactionToken value)
-            {
-                Value = value;
-                return this;
-            }
-
-            public QrMerchantTransactionToken Get()
             {
                 return Value;
             }
